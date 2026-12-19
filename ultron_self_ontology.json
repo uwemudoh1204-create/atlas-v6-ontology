@@ -1,0 +1,31 @@
+{
+  "metadata":{"name":"ULTRON Operational Self-Ontology","version":"7.0","status":"Architectural model of implemented modules and optional dependencies; not a conscious AI"},
+  "types":{"Agent":"Orchestration interface","Skill":"A callable implemented or optional capability","DataSource":"Information source or state store","Policy":"An enforced guardrail, review rule or logging boundary"},
+  "nodes":[
+    {"id":"agent:ultron-core","label":"ULTRON CORE","type":"Agent","purpose":"Receives instructions, routes analysis to local graph engine or optional server-side LLM"},
+    {"id":"skill:perception","label":"PERCEPTION","type":"Skill","purpose":"Accepts chat prompts, employer selections, text and URL submissions"},
+    {"id":"skill:extraction","label":"EXTRACTION","type":"Skill","purpose":"Parses pasted text; when backend enabled parses webpage metadata and JSON-LD; optional model suggestions"},
+    {"id":"data:knowledge-graph","label":"KNOWLEDGE GRAPH","type":"DataSource","purpose":"Sanitised original V4 source nodes and directed edges; derived relations tracked separately"},
+    {"id":"skill:reasoning","label":"REASONING","type":"Skill","purpose":"Deterministic evidence-aware search, aggregation and traversal; optional AI generation"},
+    {"id":"skill:geo-intel","label":"GEO INTEL","type":"Skill","purpose":"Renders researched city clusters separately from sourced office coordinates"},
+    {"id":"data:evidence-vault","label":"EVIDENCE VAULT","type":"DataSource","purpose":"Original source evidence nodes plus human-reviewed extracted research records"},
+    {"id":"policy:guardrails","label":"GUARDRAILS","type":"Policy","purpose":"No false live vacancies, guessed offices or admission probabilities; mandatory review of extracted claims"},
+    {"id":"skill:ai-gateway","label":"AI GATEWAY","type":"Skill","purpose":"Optional server-side OpenAI Responses API calls; disabled until private server and key configured"},
+    {"id":"policy:audit-trail","label":"AUDIT TRAIL","type":"Policy","purpose":"Research record creation dates and provenance; not a production immutable audit log"},
+    {"id":"data:session-state","label":"SESSION STATE","type":"DataSource","purpose":"Browser-local chat, watchlists and case notes; not cross-device memory or sentience"}
+  ],
+  "links":[
+    {"from":"agent:ultron-core","to":"skill:perception","type":"COLLECTS"},
+    {"from":"skill:perception","to":"skill:extraction","type":"HANDOFF"},
+    {"from":"skill:extraction","to":"data:evidence-vault","type":"PRODUCES"},
+    {"from":"data:evidence-vault","to":"data:knowledge-graph","type":"SUPPORTS"},
+    {"from":"agent:ultron-core","to":"data:knowledge-graph","type":"QUERIES"},
+    {"from":"agent:ultron-core","to":"skill:reasoning","type":"ORCHESTRATES"},
+    {"from":"skill:reasoning","to":"skill:ai-gateway","type":"OPTIONAL"},
+    {"from":"skill:reasoning","to":"policy:guardrails","type":"CONSTRAINED_BY"},
+    {"from":"skill:geo-intel","to":"data:knowledge-graph","type":"VISUALISES"},
+    {"from":"agent:ultron-core","to":"skill:geo-intel","type":"DISPATCHES"},
+    {"from":"agent:ultron-core","to":"policy:audit-trail","type":"LOGS"},
+    {"from":"agent:ultron-core","to":"data:session-state","type":"READS"}
+  ]
+}

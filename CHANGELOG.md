@@ -1,10 +1,11 @@
-# ATLAS V10 changes — 21 December 2026
+# ATLAS Research Studio — V11
 
-- New interactive **The Mind** workbench: six distinct specialist modules and a connected animated neural field.
-- User-triggered research for names outside the original 516 employers through Wikidata's public API, with disambiguation, source links and incomplete-data flags.
-- Clickable agents with distinct evidence-aware answers, research history, JSON dossier export and explicit status telemetry.
-- Preserved V9 622-object 685-relationship Neural Field, V8 source-aware UK office GeoGrid, existing ULTRON avatar, employer catalogue and Extraction Lab.
-- Python backend now includes `mind_service.py` for user-initiated public-entity discovery, optional Brave Search, and existing private AI/extraction/SQLite service.
-- Geographic correction: external source coordinate actions open the coordinate on OpenStreetMap rather than pretending an unknown company has a London office.
-- Clear separation between browser-local deterministic reasoning and real server-backed generative AI.
-- Avoids uploading candidate, contact, placement and private SQL data in the GitHub package.
+- Replaced dashboard-first UI with the full-width Neural Field and compact professional technical panels.
+- Added multiple selectable 3D-style classification projections and typed graph exploration.
+- Rebuilt The Mind as a particle-based digital coordinating silhouette surrounded by six selectable research agents.
+- Introduced a date-aware source chronicle and detailed evidence inspector.
+- Added universal search with a public-company Wikidata lookup and identity ambiguity flags.
+- Integrated source-aware chat, dossier export and local evidence extraction staging.
+- Added company corpus paging/export and safer approximate-location map with working offline fallback.
+- Added explicit optional private API connection dialogue and clear local-vs-model intelligence status.
+- Sanitised public graph excludes candidate/contact/placement records.

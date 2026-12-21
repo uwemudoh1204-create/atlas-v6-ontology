@@ -1,4 +1,4 @@
-"""ATLAS V8 ULTRON COSMOS OS — local-first API. Python standard library only.
+"""ATLAS Research Studio V11 — local-first API. Python standard library only.
 
 Security defaults: binds only to 127.0.0.1, does not expose the OpenAI key
 in the browser, and refuses LAN/private addresses when fetching websites.
@@ -20,8 +20,11 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import webbrowser
 from html.parser import HTMLParser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+from mind_service import investigate
 
 ROOT = pathlib.Path(__file__).resolve().parent
 DATA = json.loads((ROOT / 'data' / 'ontology_public.json').read_text(encoding='utf-8'))
@@ -322,7 +325,7 @@ def ai_extract_source(text, source):
 
 
 class APIHandler(BaseHTTPRequestHandler):
-    server_version='ATLAS-V8/1.0'
+    server_version='ATLAS-V11/1.0'
     def _send(self,status=200,payload=None,content_type='application/json; charset=utf-8',body=None):
         raw=body if body is not None else json.dumps(payload if payload is not None else {}).encode('utf-8')
         self.send_response(status)
@@ -365,14 +368,14 @@ class APIHandler(BaseHTTPRequestHandler):
             if not self._allowed():return
             if route=='/api/health':
                 with DB_LOCK,db() as cx: num=cx.execute('SELECT COUNT(*) FROM records').fetchone()[0]
-                self._send(200,{'ok':True,'service':'ATLAS ULTRON API','version':'8.0','ai_connected':bool(OPENAI_API_KEY),'model':OPENAI_MODEL if OPENAI_API_KEY else None,'database':'sqlite','saved_records':num,'time':now(),'privacy':'Local backend; online AI requires server configuration.'});return
+                self._send(200,{'ok':True,'service':'ATLAS ULTRON API','version':'11.0','ai_connected':bool(OPENAI_API_KEY),'model':OPENAI_MODEL if OPENAI_API_KEY else None,'database':'sqlite','saved_records':num,'public_company_discovery':True,'optional_brave_search':bool(os.environ.get('BRAVE_SEARCH_API_KEY')),'time':now(),'privacy':'Local backend; online AI requires server configuration.'});return
             if route=='/api/records':
                 with DB_LOCK,db() as cx: items=[dict(r) for r in cx.execute('SELECT * FROM records ORDER BY id DESC LIMIT 300')]
                 for item in items:item['payload']=json.loads(item['payload'])
                 self._send(200,{'records':items});return
             self._send(404,{'error':'Unknown API route'});return
         rel=route.lstrip('/') or 'index.html'
-        public_assets={'index.html','app.js','styles.css','atlas-data.js','atlas-offices.js','atlas-v8-graph-extension.js','v8-engine.js','v8-enhancements.css','cosmos-nebula.webp','uk-geography.svg','favicon.svg','data/ontology_public.json'}
+        public_assets={'index.html','studio.css','studio.js','atlas-data.js','atlas-offices.js','favicon.svg','assets/uk-geography.svg','data/ontology_public.json'}
         if rel not in public_assets:
             self._send(404,{'error':'Not found'});return
         file=(ROOT/rel).resolve()
@@ -386,7 +389,34 @@ class APIHandler(BaseHTTPRequestHandler):
         if not self._allowed():return
         try:
             data=self._post_data()
-            if route=='/api/extract/batch':
+            if route=='/api/mind/collective':
+                if not OPENAI_API_KEY: raise ValueError('AI collective unavailable. Set OPENAI_API_KEY on the private backend first.')
+                query=data.get('query','')
+                research=investigate(query)
+                context={'query':query,'wikidata_index':research.get('external'),
+                         'web_search_leads':research.get('web_hits',[])[:5],
+                         'sources':research.get('sources',[]),
+                         'uncertainty':research.get('gaps',[]),
+                         'warning':'Unreviewed public search content. Differentiate official sources, indexes and unverified search snippets.'}
+                prompts={
+                 'identity':'IDENTITY SPECIALIST: Summarise only source-backed corporate identity, sectors and services. Name unsupported fields explicitly.',
+                 'evidence':'EVIDENCE SPECIALIST: Critique quality of each supplied citation and highlight unresolved source gaps; do not imply search hits are verified.',
+                 'synthesis':'ULTRON SYNTHESIS: Integrate the source-backed findings into a useful research brief and next verification steps. No invented offices, logos or vacancies.'}
+                def run_role(item):
+                    role,role_prompt=item
+                    try:
+                        r=ask_model(role_prompt+' Target: '+query,context)
+                        return {'agent':role,'answer':r['answer'],'status':'COMPLETE','model':r['model']}
+                    except Exception as ex:
+                        return {'agent':role,'status':'ERROR','error':str(ex)[:160]}
+                with ThreadPoolExecutor(max_workers=3) as pool:
+                    outputs=list(pool.map(run_role,prompts.items()))
+                result={'query':query,'agents':outputs,'sources':context['sources'],'retrieved_at':now(),
+                        'mode':'THREE_EXPLICIT_SERVER_SIDE_LLM_CALLS',
+                        'notice':'Outputs may contain errors. Verify all claims against primary sources.'}
+            elif route=='/api/mind/research':
+                result=investigate(data.get('query',''),pick=data.get('entity_id'))
+            elif route=='/api/extract/batch':
                 result=extract_batch(data.get('urls',[]))
             elif route=='/api/extract/url':
                 result=fetch_public(data.get('url',''))
@@ -429,7 +459,9 @@ def main():
         raise SystemExit('Refusing public bind without ATLAS_ACCESS_TOKEN. Set a long random token first.')
     with db():pass
     http=ThreadingHTTPServer((HOST,PORT),APIHandler)
-    print('ATLAS V8 ULTRON COSMOS OS running at http://'+HOST+':'+str(PORT))
+    print('ATLAS Research Studio 11 running at http://'+HOST+':'+str(PORT))
+    if HOST in ('127.0.0.1', 'localhost') and os.environ.get('ATLAS_NO_BROWSER') != '1':
+        threading.Timer(1.3, lambda: webbrowser.open('http://127.0.0.1:'+str(PORT)+'/')).start()
     print('AI gateway:', 'configured (server-side)' if OPENAI_API_KEY else 'not configured — local ontology reasoning still available')
     print('Press Ctrl+C to stop. Never publish the private SQLite database or API key to GitHub.')
     try:http.serve_forever()

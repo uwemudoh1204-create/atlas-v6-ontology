@@ -1,45 +1,58 @@
-# ATLAS V12.2 — Google Maps Places Photos Integration
+# ATLAS V12.3 — ULTRON Dialogue
 
-This update addresses a concrete limitation of V12.1: **the GitHub Pages edition did not have direct access to Google Maps photos**. Its previous `LOAD PLACE PHOTOS` button required a separate private Python server and Google Maps API key. That is why office photographs did not automatically appear.
+## What this update fixes
 
-## What works now
+In V12.2, the conversation was trapped in a narrow right column and the message composer disappeared when you switched to Geospatial, Corpus or Ingest. V12.3 makes ULTRON **visible, typable and persistent** throughout the workbench.
 
-- **Without a key:** select an office in GEOGRID; click **SEE REAL PHOTOS IN GOOGLE MAPS** to open Google's own place/search interface. Photographs are shown by Google Maps, not embedded in ATLAS.
-- **With a browser API key:** select an office and click **LOAD GOOGLE PHOTOS INSIDE ATLAS**. A setup dialog allows you to enter a *website-restricted* Maps JavaScript API key. ATLAS loads Google's official Places library, searches for the selected firm at the reported address, and requests photo URLs using `Place.searchByText()` and `photo.getURI()`. It shows resulting place photos, Google attribution, image thumbnails and a fullscreen viewer. This works in the GitHub Pages edition **without a Python backend**, subject to key setup, quota, policies, and availability of a matching business listing.
-- **With the private Python API:** the pre-existing server-side Places photo route is also supported, and a bug in postcode matching has been fixed. It now provides per-photo Google Maps links when available.
-- The selected business must match the employer name, city and any provided postcode. Otherwise ATLAS refuses to show the wrong building's pictures. It does not automatically classify Photos as "interior" or "exterior" without verification.
+- **Visible conversation:** a wider inspector with 14 px readable messages and a proper chat interface.
+- **Persistent input:** the textarea remains in the right-hand conversation panel on every workspace, including the map.
+- **One-click full chat:** **ULTRON CHAT** in the top bar opens the conversation and expands it. **EXPAND / COMPACT** controls its width. On mobile the chat opens automatically; use the panel hide button to see the map.
+- **Keyboard:** click the large message field, type, **Enter** to send, **Shift+Enter** for a new line. **Ctrl+K** focuses the composer. **Ctrl+/** opens expanded chat.
+- **Conversation controls:** Send, Stop during a streamed model reply, New conversation, and Export conversation (.txt). Messages are restored from **sessionStorage within the same browser tab/session**; they are not published to GitHub.
+- **Depth settings:** **Quick, Balanced, Deep Analysis**. For reasoning-capable models the backend sends a reasoning-effort setting; for other models it uses answer-length/depth instructions. Deep mode may use more tokens and cost more. The activity timer reports actual elapsed response time, not a fabricated thought process.
+- **Clear connected-mode status:** without a model key the app uses local research data only. It does not invent answers to arbitrary general questions.
+- **Preserved features:** ontology Mind, employer research, source inspection, GeoGrid with source-aware office media, and optional Google Places photo integration.
 
-## Enable direct Google photos on your GitHub Pages website
+## Run the public website edition
 
-1. Create/sign in to a [Google Cloud project](https://console.cloud.google.com/), enable billing if required, and enable **Maps JavaScript API** and **Places API (New)**. These services may incur charges.
-2. Under **Google Maps Platform → Credentials**, create a **separate browser API key**. Apply *Website / HTTP referrer* restrictions for your published ATLAS domain `https://uwemudoh1204-create.github.io/*`, and limit API access to the needed Google Maps/Places APIs. **Do not use an unrestricted secret or your server API key.**
-3. Publish the V12.2 website ZIP contents to GitHub Pages. Navigate to **GEOGRID**, select **Gleeds / Oxford**, then click **LOAD GOOGLE PHOTOS INSIDE ATLAS**.
-4. Paste your website-restricted browser key into the connection dialog. ATLAS uses it for that browser session only; it is **not written to source code or saved to localStorage**. The key is still exposed to the browser/network as part of the official Google Maps JS SDK, which is why restrictions are essential.
-5. If Google has a matching listing with pictures, you should see them inside the gallery. Otherwise the interface explains the missing match and links to Google Maps. The images may not show the specific tenant's office interior.
+Unzip and open `index.html` in your browser. For a stable local test, use a simple web server (Python: `py -m http.server 8000`) and open `http://localhost:8000`.
 
-**Important:** The integrated photo service is implemented, but end-to-end retrieval of the real Gleeds Oxford listing has *not* been demonstrated here because no configured Google Maps API key is available. Do not interpret this ZIP as including or guaranteeing Google photographs. The legacy manually sourced photo entries still rely on their publishers allowing remote display.
+To update your already configured GitHub Pages repo, upload **the individual extracted contents**, not the ZIP. Replace `index.html`, `v12.js`, `v12.css`, etc. **Also upload the TWO NEW files `ultron-dialogue.css` and `ultron-dialogue.js`.** Commit the changes and wait for a successful GitHub Pages deployment. Your existing public website URL remains unchanged.
 
-## Backend edition
+GitHub Pages runs the frontend, **not** the private model server. Without that server and an API key, you can type and query the local ontology but cannot get open-ended generative AI responses.
 
-1. Extract the Full-Stack ZIP and install Python.
-2. Use a **separate server-restricted key** stored only in your shell/environment, and start the local service:
+## Activate real ULTRON AI (full-stack edition)
 
-```bat
-set GOOGLE_MAPS_API_KEY=YOUR_PRIVATE_SERVER_KEY
-py server.py
-```
+1. Download **Full AI Edition** and extract it to a private folder (not a public repo).
+2. Install Python 3.11 or later if necessary.
+3. Get an API key from [OpenAI Platform](https://platform.openai.com/api-keys). API costs are separate from ChatGPT subscription costs.
+4. Open **Command Prompt in the extracted folder** and run:
 
-3. Visit `http://127.0.0.1:8765/`. Clicking **LOAD GOOGLE PHOTOS INSIDE ATLAS** can call the private service without entering a browser key. For online deployment, require authentication, HTTPS and rate limits; do not expose it as an unauthenticated paid photo proxy.
+   ```bat
+   set OPENAI_API_KEY=your_private_key_here
+   set OPENAI_MODEL=gpt-4.1-mini
+   py server.py
+   ```
 
-## Compliance and attribution
+   The server launches `http://127.0.0.1:8765/` locally. If `py` isn't recognised, try `python server.py`.
 
-Google photo use is governed by Google Maps Platform policies and billing/region-specific terms. Original Google author credits and links are displayed where supplied. Photo URLs are temporary and must not be cached. Google Maps photos may be user contributions and are **not proof** of a particular employer's interior. Maps Platform EEA terms may restrict presenting Places content with non-Google maps; review your billing jurisdiction before production deployment.
+5. Click **API CONNECTION** in the interface, confirm `http://127.0.0.1:8765`, and click **TEST CONNECTION**. The status should switch to **PRIVATE AI / MODEL READY**. Your private API key stays on your computer; **never** put it in a GitHub repository or the public HTML.
+6. Ask a general question. You should now receive a streamed response from a real model. **Response depth** works as explained above. More advanced models can require different model identifiers and provider availability.
 
-Official documentation:
+If you want the public GitHub-hosted site to access real AI from anywhere, deploy the private server behind authentication and HTTPS (plus CORS restrictions, rate limits and cost limits). Do **not** expose an unauthenticated API endpoint or your API key in frontend JavaScript.
 
-- https://developers.google.com/maps/documentation/javascript/place-photos
-- https://developers.google.com/maps/documentation/javascript/place-search
-- https://developers.google.com/maps/documentation/places/web-service/policies
-- https://developers.google.com/maps/api-security-best-practices
+## Honest limits
 
-All previous graph, chat, geospatial fallback and source extraction modules remain in place.
+- No API credentials are included. We verified the streaming interface **with a simulated provider response** and 11 backend tests; we have **not** used a real paid model account from this environment.
+- Google Maps photos likewise require a correctly restricted Google Maps key and available verified business listing. V12.3 preserves the V12.2 media controls but doesn't guarantee office photographs for every company.
+- The six visual agent modules coordinate research workflows and do not represent independent conscious systems.
+- Source links and snapshots are not necessarily up-to-date employment opportunities. Verify before acting.
+
+## Source structure
+
+- `index.html` — accessible workbench and conversation layout
+- `v12.css`, `ultron-dialogue.css` — base and chat visual styles
+- `v12.js`, `ultron-dialogue.js` — ontology actions and chat controls
+- `engine.js`, `atlas-data.js`, `atlas-offices.js` — canvas projection, public research graph and office directory
+- `server.py`, `mind_service.py` — private HTTP API, source retrieval and real model streaming (full edition only)
+- `data/ontology_public.json` — sanitised ontology; no private candidate/contact records

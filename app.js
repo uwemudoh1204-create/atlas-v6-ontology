@@ -26,7 +26,7 @@ const sourceFor=n=>{if(!n)return[];if(n.type==='Employer'){const pathways=outgoi
 const highlighted=n=>n?.type==='Employer'&&app.watchlist.has(n.id);
 function notify(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.classList.remove('show'),3600)}
 function pulseBars(){return `<div class="signal-pulse" aria-hidden="true">${Array.from({length:43},(_,i)=>`<i style="height:${8+(i*17%37)}px;animation-delay:-${(i*.11).toFixed(2)}s"></i>`).join('')}</div>`}
-function head(title,desc,actions=''){return `<header class="section-head"><div><div class="section-eyebrow">ATLAS V7 / INTELLIGENCE OPERATIONS</div><h1>${title}</h1><p>${desc}</p></div>${actions}</header>`}
+function head(title,desc,actions=''){return `<header class="section-head"><div><div class="section-eyebrow">ATLAS V8 / INTELLIGENCE OPERATIONS</div><h1>${title}</h1><p>${desc}</p></div>${actions}</header>`}
 function panel(title,right,body,extra=''){return `<section class="panel ${extra}"><div class="panel-title"><h3>${title}</h3><span class="code">${right||''}</span></div>${body}</section>`}
 function badge(t,variant=''){return `<span class="pill ${variant}">${h(t)}</span>`}
 function route(n){return n?.attrs?.route||n?.attrs?.level||''}

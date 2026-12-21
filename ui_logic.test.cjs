@@ -1,0 +1,30 @@
+const fs=require('node:fs'), vm=require('node:vm'),assert=require('node:assert/strict');
+const code=fs.readFileSync(__dirname+'/../app.js','utf8').replace(/initEvents\(\);stars\(\);boot\(\);\s*$/,'');
+const data=JSON.parse(fs.readFileSync(__dirname+'/../data/ontology_public.json','utf8'));
+const storage=()=>({getItem:()=>null,setItem:()=>{},removeItem:()=>{}});
+const fake={console,URL,Math,Date,Set,Map,Number,String,Object,JSON,RegExp,Array,Promise,window:{ATLAS_V7_DATA:data},localStorage:storage(),sessionStorage:storage(),document:{querySelector:()=>null,querySelectorAll:()=>[]},matchMedia:()=>({matches:true})};
+vm.createContext(fake);vm.runInContext(code,fake,{timeout:5000});
+vm.runInContext('app.d=window.ATLAS_V7_DATA;app.map=new Map(app.d.nodes.map(n=>[n.id,n]));app.edges=app.d.edges;for(let e of app.edges){if(!app.byFrom.has(e.from))app.byFrom.set(e.from,[]);if(!app.byTo.has(e.to))app.byTo.set(e.to,[]);app.byFrom.get(e.from).push(e);app.byTo.get(e.to).push(e)}app.firms=app.d.nodes.filter(n=>n.type==="Employer");app.pathways=app.d.nodes.filter(n=>n.type==="Programme");app.sources=app.d.nodes.filter(n=>n.type==="Evidence");app.sectors=app.d.nodes.filter(n=>n.type==="Sector");',fake);
+const js=expr=>vm.runInContext(expr,fake,{timeout:5000});
+assert.equal(js('app.firms.length'),516);
+assert.equal(js('app.d.nodes.length'),564);
+assert.equal(js('app.edges.length'),571);
+assert.equal(js('app.sectors.length'),11);
+assert.equal(js('Object.keys(app.d.schema.linkRules).length'),17);
+assert.ok(js('pageCommand().includes("Your career intelligence")'));
+for(const name of ['pageCosmos','pageEnterprises','pageGeogrid','pageUltron','pageExtraction','pageEvidence','pageWorkbench','pageQuality','pageCases','pageSystems']){
+  assert.ok(js(`${name}().length>1000`),name);
+}
+assert.ok(js('reasonLocal("Which quantity surveying firms are in the dataset?").text.includes("SECTOR INTELLIGENCE")'));
+assert.ok(js('reasonLocal("How many employers?").text.includes("516")'));
+assert.ok(js('reasonLocal("What can ULTRON do?").text.includes("ULTRON")'));
+assert.ok(js('reasonLocal("Show London offices").text.includes("unverified research locations")'));
+assert.ok(js('reasonLocal("Compare Deloitte and KPMG").text.includes("COMPARATIVE")'));
+assert.ok(js('shortestPath("employer:F0161","evidence:F0161")?.length===1'));
+assert.ok(js('textExtractLocal("We offer degree apprenticeships. Applications close in October 2027.").findings.length>=1'));
+assert.ok(js('pageGeogrid().includes("id=\\"map\\"")'));
+assert.ok(js('derivedKnowledge().length>0'));
+assert.equal(js('auditGraph().duplicateIds.length'),0);
+assert.equal(js('auditGraph().danglingEdges.length'),0);
+assert.equal(js('auditGraph().domainRangeViolations.length'),0);
+console.log('PASS: V7 frontend logic, all pages, source graph, pathfinder, queries and extraction signals');

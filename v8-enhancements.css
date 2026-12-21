@@ -1,0 +1,133 @@
+/* ATLAS V8 — COSMOS DESIGN SYSTEM | V7 compatibility layer */
+:root{--cyan:#80f5f1;--violet:#a7a0ff;--white:#eaf6ff;--font:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;--mono:'DM Mono',ui-monospace,SFMono-Regular,Consolas,monospace}
+html{scrollbar-color:#31507a #060b1b}
+body{background:#030713;color:#d9eafb}
+#starfield{opacity:.85;mix-blend-mode:screen}
+.nebula-a{width:1200px;height:970px;right:-210px;top:-160px;background:radial-gradient(ellipse,#343c9930 1%,#2b3b8c16 35%,transparent 68%);filter:blur(80px)}
+.nebula-b{width:1100px;height:850px;left:5%;bottom:-420px;background:radial-gradient(ellipse,#3e166d30 4%,transparent 69%);filter:blur(76px)}
+.main{background:linear-gradient(170deg,#03091613,#0710230b 34%,transparent)}
+.sidebar{background:linear-gradient(177deg,#070e22f5,#061026f8 55%,#020715fd);border-right:1px solid #294667ad;box-shadow:8px 0 60px #0307138a}
+.sidebar:before{content:'';position:absolute;left:100%;top:10%;height:72%;width:1px;background:linear-gradient(transparent,#73edff90,transparent);pointer-events:none}
+.brand{border-bottom-color:#213b60;gap:14px}
+.brand-glyph{box-shadow:0 0 25px #439ef44b,inset 0 0 22px #1da6ff3b}
+.brand strong{letter-spacing:3px}
+.nav-item{border:1px solid transparent;border-radius:11px;transition:background .23s,border-color .23s,transform .23s}
+.nav-item.active{background:linear-gradient(96deg,#14587852,#18285a56);border:1px solid #4ac5e75d;box-shadow:inset 3px 0 #67f0ed,0 0 20px #3596c016}
+.nav-item:hover{transform:translateX(3px)}
+.topbar{background:#050d1be8;box-shadow:0 6px 42px #0106178a;border-bottom-color:#28476c83}
+.main-content{position:relative}
+.section-head h1{letter-spacing:-1.2px;text-shadow:0 0 30px #6cc1fd24}
+.section-eyebrow,.serial,.tiny-caps,.panel-title .code,.stat-label{letter-spacing:1.55px}
+.panel{background:linear-gradient(142deg,#0d1a31df,#070f21ed 75%);border-color:#31506f9c;box-shadow:0 12px 44px #0107155a,inset 0 1px #95d8ff10;backdrop-filter:blur(12px)}
+.panel:hover{border-color:#3c6484b0}
+.stats .stat-card,.stat-card{background:linear-gradient(145deg,#152846df,#091427eb 80%);border-color:#3b638083;box-shadow:inset 0 1px #a8f5ff17,0 12px 37px #0209157b}
+.stat-value{background:linear-gradient(180deg,#fff,#a4eafa);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero{min-height:440px;grid-template-columns:.99fr 1.01fr;border-radius:21px;border-color:#5381ad7d;box-shadow:0 26px 100px #0009,inset 0 1px #83aaff30;background:linear-gradient(105deg,#06142ef4,#0b1b3ad0 43%,#090f2a7a 75%),url('cosmos-nebula.webp') center 52%/cover}
+.hero:before{background:radial-gradient(circle at 78% 36%,#559ef61d,transparent 37%),linear-gradient(90deg,#030b1d60,transparent 66%)}
+.hero:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,transparent 55%,#c9e7ff12 56%,transparent 57%),repeating-linear-gradient(0deg,transparent 0 45px,#e6eeff05 46px 47px);mix-blend-mode:screen}
+.hero-copy{padding:50px 44px 39px}
+.hero h1{font-size:clamp(38px,4vw,63px);line-height:1.08;letter-spacing:-2.3px;max-width:620px}
+.hero h1 em{color:#a2f4ff;text-shadow:0 0 36px #15c6ed51;font-style:normal}
+.hero-copy p{color:#b6cce8;font-size:13px;line-height:1.85;max-width:515px}
+.hero-visual{min-height:440px;isolation:isolate}
+.hero-visual:before{content:'';position:absolute;inset:-22%;background:url('cosmos-nebula.webp') center/cover;opacity:.56;filter:saturate(1.6) contrast(1.2);animation:cosmic-drift 29s ease-in-out infinite alternate;z-index:-2}
+.hero-visual:after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 55% 46%,transparent 4%,#01071387 75%);z-index:-1}
+.hero-visual .universe{background:radial-gradient(ellipse at 55% 45%,#5a77ff28,transparent 55%)}
+.hero-visual .orbit-ring{border-color:#8bccff52;box-shadow:0 0 23px #1ee4ff15}
+.hero-visual .planet{box-shadow:inset -27px -17px 36px #040d35,0 0 45px #66d2ffc2,0 0 140px #5379ff32}
+.hero .serial{font-size:9px;border-left:2px solid #8aeeff;padding-left:13px}
+.hero .button.primary{box-shadow:0 0 28px #4be7f43d}
+.cosmic-ops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:-3px 0 19px}
+.cosmic-ops button{display:flex;align-items:center;gap:13px;text-align:left;padding:18px;background:linear-gradient(125deg,#10243fdc,#0a172cca);color:#d7ecfa;border:1px solid #365d82;border-radius:12px;cursor:pointer;transition:.2s}
+.cosmic-ops button:hover{border-color:#91e9f8;box-shadow:0 10px 38px #2c9fd62a;transform:translateY(-2px)}
+.cosmic-ops i{font-style:normal;font-size:25px;color:#8af7ed}
+.cosmic-ops b{display:block;letter-spacing:1px;font:11px var(--mono);color:#e8fbff}
+.cosmic-ops small{display:block;color:#88a6c1;font:9px/1.7 var(--mono);margin-top:4px}
+#cosmos-canvas{background:radial-gradient(ellipse at 52% 47%,#1b2469a8,#090d28e8 51%,#030715 95%),url('cosmos-nebula.webp') center/cover}
+.graph-frame{border:1px solid #40628b;border-radius:18px;overflow:hidden;box-shadow:inset 0 0 95px #05091d,0 26px 80px #010818a6}
+.graph-hud{z-index:2}
+/* ULTRON: an articulated retrofuturist pixel-operational avatar, not a stick figure */
+.avatar-stage.v8-stage{height:610px;background:radial-gradient(ellipse at 47% 49%,#123a7baa,#060d28d9 43%,#030718 85%),url('cosmos-nebula.webp') center/cover;isolation:isolate;border-color:#5997ca96;box-shadow:inset 0 0 100px #000a,0 22px 75px #0209178a}
+.avatar-stage.v8-stage:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#101f3d64 1px,transparent 1px),linear-gradient(0deg,#101f3d50 1px,transparent 1px);background-size:36px 36px;mask-image:radial-gradient(ellipse,black 6%,transparent 85%);z-index:0}
+.avatar-stage.v8-stage:after{content:'';position:absolute;inset:15px;pointer-events:none;border:1px solid #5ec8ec34;border-radius:14px;box-shadow:inset 0 0 40px #39b8fe12}
+.avatar-stage.v8-stage .aura{height:490px;width:490px;top:49%;border:1px dashed #5ec4fb38;box-shadow:0 0 90px #344caa2c;opacity:.72}
+.avatar-stage.v8-stage .aura:before{inset:32px;border-color:#64d7ff4e;animation:counter-spin 18s linear infinite}
+.avatar-stage.v8-stage .aura:after{inset:75px;border-color:#ac7afe7a}
+#ultron-viewport{position:absolute;z-index:3;top:4%;left:50%;transform:translateX(-50%);width:min(94%,500px);height:91%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 5px 32px #27d1ff73);cursor:crosshair}
+.avatar-hud{z-index:5;text-shadow:0 0 10px #020711;font-size:9px;letter-spacing:1.4px}
+.avatar-data{z-index:5;color:#b5e8ff;font:9px/1.95 var(--mono);text-align:right;text-shadow:0 2px 9px #020711}
+.avatar-footer{position:absolute;bottom:13px;left:15px;right:15px;z-index:5;background:#040a1ccb;border:1px solid #35679f;padding:10px 13px;border-radius:8px;display:flex;justify-content:space-between;gap:10px;color:#a5e6f8;font:9px var(--mono)}
+.avatar-footer b{color:#81f7e9}
+.ultron-mode-pills{position:absolute;z-index:8;bottom:62px;left:0;right:0;display:flex;gap:7px;justify-content:center;flex-wrap:wrap;padding:0 15px}
+.ultron-mode-pills button{font:9px var(--mono);border:1px solid #4b7bb0;background:#071a30e8;color:#c2eafd;box-shadow:inset 0 0 12px #45c2eb16;border-radius:100px;padding:8px 12px;cursor:pointer;transition:.2s}
+.ultron-mode-pills button:hover,.ultron-mode-pills button[aria-pressed="true"]{border-color:#91f8e9;background:#123d50;box-shadow:0 0 17px #3ae7d12c;color:#fff}
+.v8-avatar-banner{font:10px var(--mono);letter-spacing:1.5px;color:#b5eaff;margin:8px 0 15px}
+.v8-avatar-banner strong{color:#93f2ed}
+.avatar-stage.compact.v8-stage{height:310px;min-height:310px;max-width:400px}
+.avatar-stage.compact.v8-stage #ultron-viewport{width:min(88%,295px);top:-16%;height:126%}
+.avatar-stage.compact.v8-stage .avatar-data,.avatar-stage.compact.v8-stage .ultron-mode-pills,.avatar-stage.compact.v8-stage .avatar-hud{display:none}
+.avatar-stage.compact.v8-stage .avatar-footer{font-size:8px;bottom:8px}
+.chat-head .assistant-emblem{background:radial-gradient(circle,#56fbed 12%,#0e4b76 22%,#0a1b35 62%);border-radius:13px;animation:core-blink 3.3s ease-in-out infinite}
+/* Geospatial fallback + live map */
+#map{height:665px;min-height:540px;position:relative;background:#051127;border:1px solid #4b799eb8;border-radius:16px;overflow:hidden;box-shadow:inset 0 0 80px #001022,0 19px 55px #0008}
+#map .map-geo-svg{position:absolute;width:100%;height:100%;top:0;left:0;overflow:hidden}
+#map .map-geo-svg svg{width:100%;height:100%;display:block;touch-action:manipulation}
+#map .map-geo-svg [data-city]{cursor:pointer;outline:none}
+#map .map-geo-svg .city-dot{fill:#0a2336;stroke:#5deaf2;stroke-width:2.2;filter:drop-shadow(0 0 9px #36ddf0a6);transition:.15s}
+#map .map-geo-svg [data-city]:hover .city-dot,#map .map-geo-svg [data-city].selected .city-dot{fill:#2f7a95;stroke:#b7ffff;stroke-width:3.4}
+#map .map-geo-svg .city-name{fill:#d0f5ff;font-family:var(--mono);font-size:12px;letter-spacing:1.8px;paint-order:stroke;stroke:#061429;stroke-width:4px;pointer-events:none}
+#map .map-geo-svg .city-n{fill:#061727;font:700 12px var(--mono);text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+#map .map-geo-svg .grid-label{fill:#6599b4;font:10px var(--mono)}
+.geo-viewbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px;margin-bottom:10px;padding:10px 12px;border:1px solid #34577a;background:linear-gradient(110deg,#10233b,#0a1429);border-radius:12px}
+.geo-viewbar .mode-name{color:#b7eeff;font:10px var(--mono);letter-spacing:1px}
+.geo-actions{display:flex;gap:7px;flex-wrap:wrap}
+.geo-actions button{background:#0c2541;border:1px solid #365676;color:#bddeee;padding:8px 12px;font:9px var(--mono);border-radius:6px;cursor:pointer}
+.geo-actions button.active{background:#1c5364;border-color:#7ff1e9;color:#fff}
+#map-status-text{display:inline-block;color:#a5c6db;font:9px var(--mono);margin-left:5px}
+#map .map-offline-watermark{position:absolute;bottom:14px;left:14px;font:9px var(--mono);letter-spacing:1px;color:#a1cada;background:#041127c9;padding:9px 11px;border:1px solid #527298;border-radius:7px}
+#map .map-compass{position:absolute;right:14px;top:14px;width:50px;height:50px;border-radius:50%;border:1px solid #70a4c188;background:#051629a9;display:grid;place-items:center;color:#a5efff;font:20px var(--mono)}
+#map .map-compass:after{content:'N';font:8px var(--mono);position:absolute;top:5px}
+#map .map-map-legend{position:absolute;top:14px;left:14px;background:#061426cb;border:1px solid #426b8b;border-radius:8px;padding:11px;display:grid;gap:8px;color:#d7f4ff;font:10px var(--mono)}
+#map .map-map-legend span{display:flex;align-items:center;gap:8px}
+#map .map-map-legend i{display:inline-block;border:2px solid #77f0e6;border-radius:50%;width:9px;height:9px}
+#map .map-map-legend i.confirmed{background:#83e6ba;border-color:#d3fff1}
+#map .map-scanline{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#88dffc44,transparent);box-shadow:0 0 22px #45cffb29;pointer-events:none;animation:map-scan 16s linear infinite}
+#map .leaflet-container{height:100%;width:100%;background:#051c33}
+#map .leaflet-tile-pane{filter:grayscale(.5) saturate(.7) brightness(.76) contrast(1.12)}
+#map .leaflet-control-zoom a{background:#102944;color:#dcfaff;border-color:#3e6687}
+#map .leaflet-popup-content-wrapper{background:#08182e;color:#daefff;border:1px solid #5b8cb1}
+#map .leaflet-popup-tip{background:#08182e}
+.geo-citylist{max-height:430px;overflow:auto;padding-right:2px}
+.geo-citylist button{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;border:1px solid transparent;border-bottom-color:#263d5b;background:none;padding:10px 7px;color:#c3e9f8;font-size:11px;cursor:pointer}
+.geo-citylist button.active{background:#14324c;border-color:#4ccbd2;border-radius:6px}
+.geo-citylist b{font:10px var(--mono);color:#7cf6ec}
+.geo-metric{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.geo-metric>div{border:1px solid #345773;padding:12px;background:#091c33;border-radius:8px}
+.geo-metric b{font-size:19px;color:#ebfaff;display:block}
+.geo-metric span{font:8px/1.5 var(--mono);color:#8fb0c8}
+.v8-flag{display:inline-block;border:1px solid #b38e3a;font:8px var(--mono);color:#edc88a;padding:4px 6px;border-radius:4px;background:#3b28102d}
+.v8-flag.valid{border-color:#3ea693;color:#8bf6d1;background:#10382c39}
+.v8-vault-help{border-left:3px solid #64cbea;padding:11px 14px;background:#0c2138;margin:12px 0;color:#b9d2ed;font-size:11px;line-height:1.65}
+.v8-hud{text-align:center;position:relative;padding:9px 13px;background:#051227ad;border:1px solid #3b6382;border-radius:8px;font:9px var(--mono);color:#9deaff;letter-spacing:2px}
+@keyframes cosmic-drift{0%{transform:translate(-1%,1%) scale(1.04)}100%{transform:translate(2%,-2%) scale(1.12)}}
+@keyframes core-blink{50%{box-shadow:0 0 25px #2df9ea96,0 0 50px #5e8bf766}}
+@keyframes counter-spin{to{transform:rotate(-360deg)}}
+@keyframes map-scan{from{top:0}to{top:100%}}
+@media(max-width:1160px){.cosmic-ops{grid-template-columns:1fr}.hero-copy{padding:35px 29px}.hero h1{font-size:clamp(35px,4vw,52px)}}
+@media(max-width:700px){.hero{min-height:0}.hero-copy{padding:30px 20px}.hero-visual{min-height:290px}.hero h1{font-size:36px;letter-spacing:-1.3px}.cosmic-ops{gap:6px}.cosmic-ops button{padding:12px}.avatar-stage.v8-stage{height:490px}.avatar-stage.compact.v8-stage{height:250px;min-height:250px}#map{height:550px;min-height:550px}.geo-metric{gap:4px}.geo-metric>div{padding:7px}.geo-viewbar{align-items:stretch}.geo-actions button{padding:7px}}
+@media(prefers-reduced-motion:reduce){.hero-visual:before,.avatar-stage.v8-stage .aura:before,#map .map-scanline{animation:none!important}}
+
+.v8-office-card{padding:12px;margin:8px 0;background:linear-gradient(135deg,#102a40,#0a182c);border:1px solid #315875;border-radius:9px}
+.v8-office-card .v8-office-mark{width:39px;height:39px;display:grid;place-items:center;background:#ecf5ff;border:1px solid #789bb1;border-radius:8px;flex:none;overflow:hidden}
+.v8-office-card .logo-icon{width:29px;height:29px;object-fit:contain}
+.v8-office-card .placeholder-logo{color:#0e2746}
+.v8-office-card .small-sub{font-size:10px;line-height:1.6;color:#94adc5}
+.v8-office-card a{font:9px var(--mono);color:#81eced;text-decoration:none}
+.v8-office-card a:hover{text-decoration:underline}
+.v8-office-results{max-height:280px;overflow:auto;padding-right:2px}
+
+/* Stronger galaxy visuals rather than an opaque science-fiction tint. */
+.hero-visual{background:url('cosmos-nebula.webp') 56% 52% / cover no-repeat}
+.hero-visual:after{background:radial-gradient(ellipse at 55% 45%,transparent 0%,#01071359 80%)}
+.hero-visual .universe{background:radial-gradient(ellipse at 55% 45%,#5a77ff1c,transparent 60%)}
+.hero-visual .orbit-set{filter:drop-shadow(0 0 21px #3eafff88)}

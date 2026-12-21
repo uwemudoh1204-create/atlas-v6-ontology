@@ -1,49 +1,55 @@
-# ATLAS / Research Studio 11.0 — Full Python Edition
+# ATLAS V12.1 — Photo-Verified Office Map Upgrade
 
-This package contains the same browser application as the GitHub Pages edition, plus a **local Python research and AI gateway**. It uses Python's standard library and an SQLite database. It does not contain API keys or confidential candidate data.
+This is **an actual update** to the existing ATLAS V12 application. The original ontology, interactive Mind, AI chat and 38 city-level office entries are preserved.
 
-## Windows: easiest way to run
+## What changed
 
-1. Extract `ATLAS_V11_Full_Stack.zip` to a normal folder.
-2. Install Python from https://www.python.org/downloads/ if it is not already available.
-3. Double-click **START_ATLAS_WINDOWS.bat**. A terminal starts the local server and a browser opens `http://127.0.0.1:8765/`.
-4. Keep the terminal open while using ATLAS. To stop the service, close the terminal or press Ctrl+C.
+- Clicking an office record opens a prominent Google Maps-style gallery on the map with category tabs, thumbnails, image enlargement, keyboard navigation and source attribution.
+- An office's gallery distinguishes **exterior**, **interior**, **street**, and **unclassified** pictures. No image is automatically labelled an interior without evidence.
+- **Gleeds London HQ** has three externally hosted, publisher-attributed photos of the actual 58 Berners Street office. They are not bundled/downloaded; external publisher terms apply, and the image host might block them. The original project-page links remain available.
+- **Gleeds Oxford** is centred on the **postcode/building's approximate position** (51.753847, -1.261032), which is more accurate than a city centroid but not a verified suite entrance. Its exact street address is confirmed by Gleeds. The panel displays an externally hosted Savills property photo showing Threeways House itself, explicitly labelled as the **building exterior, not Gleeds interior**. The panel also links to Savills/Rightmove photo galleries; these property listings do not establish what Gleeds' occupied suite looks like.
+- A **Photos on Google Maps** link works without any API key; users may explore the place's own gallery and public Street View coverage there.
+- The optional **Full Stack** backend now includes a `POST /api/office/photos` endpoint. With a user-provided `GOOGLE_MAPS_API_KEY` on the *private backend*, this requests matching Places photo metadata on demand without shipping the API key to the website. The match checks business name, city and postcode; mismatched place photos are refused rather than passed off as the correct office.
+- Photo classification from Google Places remains UNCLASSIFIED. It is not automatically possible to tell if a photo shows this employer's interior from the API metadata alone. All results include source/author labels.
+- Browser-only GitHub Pages cannot run this Python photo endpoint. Google Maps links and the verified editorial gallery are still accessible.
 
-For command-line users: open a terminal in the extracted directory and run `py server.py` on Windows or `python3 server.py` on macOS/Linux. The server binds to `127.0.0.1:8765` by default. No `pip install` is required.
+## Open the public website edition
 
-### Optional: connect a real generative AI
+1. Extract the website ZIP.
+2. Open `index.html` in Chrome or Edge. Select **GEOGRID**, then filter `Gleeds` and click **Gleeds / Oxford** or **Gleeds / London**.
+3. The photo drawer appears over the map. Select tabs, thumbnails, or click the large photograph to enlarge it.
+4. For the exact Oxford building's publisher photographs, use the Savills or Rightmove links shown inside the panel. `Photos on Maps` opens Google's own live photo gallery.
+5. To publish, upload the unzipped files into your existing GitHub Pages repository and commit. Do **not** upload the full-stack ZIP or private API keys.
 
-Provide an OpenAI-compatible configuration **only on the private Python server side**. For example, in a Windows Command Prompt session before running `py server.py`:
+## Run the private photo API
 
-```cmd
-set OPENAI_API_KEY=YOUR_KEY
-set OPENAI_MODEL=gpt-4.1-mini
+1. Extract the full-stack ZIP and install Python.
+2. Set up your Google Maps Platform project with **Places API (New)** enabled, billing as required, and a restricted API key. Read the official [Place Photos API docs](https://developers.google.com/maps/documentation/places/web-service/place-photos) and [attribution policy](https://developers.google.com/maps/documentation/places/web-service/policies).
+3. In Windows Command Prompt, inside the extracted folder:
+
+```bat
+set GOOGLE_MAPS_API_KEY=YOUR_PRIVATE_KEY
 py server.py
 ```
 
-Do not copy keys into source files, public GitHub, screenshots or browser prompts. Model usage may incur separate API charges. The example model identifier may need changing to a model your API account can use. Without a key the application still supports local graph search, rules-based specialist answers, pasted-text analysis, and other offline workflows.
+4. Open `http://127.0.0.1:8765/` and select an office. Click **LOAD PLACE PHOTOS**. The private server calls Places, filters likely mismatches, returns temporary photo URIs, and neither writes nor caches Google photos. Charges may apply.
+5. If the matched listing has no images or cannot be confidently matched, the gallery says so instead of inventing photos.
 
-### What changes with the local server
+**Security:** Never copy a Places server API key into GitHub or a public HTML/JS file. For production use, secure the backend, restrict the provider key, rate-limit lookups and comply with Google's current Maps Platform terms. The provided backend is local development software, not a public production-ready proxy.
 
-- Website fetching of explicitly requested public URLs with extraction into unreviewed facts.
-- Optional model-backed conversational answers and a three-role specialist analysis request when the API key is configured.
-- Local SQLite records for user-reviewed source evidence.
-- A `/api/health` endpoint showing service status.
+## Notes on precise coordinates
 
-### Security and production disclaimer
+Most of the 38 historical office references have only employer-reported *city* information in the research graph. ATLAS still uses city centroids for those entries. The Gleeds Oxford building point is sourced from postcode-geography data and is explicitly marked approximate; no image or photo is claimed to prove the occupied suite.
 
-This edition defaults to localhost and is **not** an internet-ready authenticated multi-user deployment. To host it publicly, use a separate managed service with HTTPS, server-side secrets, strong login controls, rate limits, request logging safeguards and strict CORS; public binding is refused unless `ATLAS_ACCESS_TOKEN` is supplied, but a token alone does not make it production-safe. Do **not** upload `server.py`, your private database, local configuration or environment variables into the public GitHub Pages repository.
+## Original application
 
-### How to connect a separate hosted backend from GitHub Pages
+All original V12 features remain, including the 564 public graph objects, 571 relations, streamed AI gateway (when configured), corpus and source ingestion.
 
-On the static site click **CONNECT API**, enter your trusted HTTPS backend URL, enter an access token if required, and select **TEST CONNECTION**. If connected, the service status changes. A localhost backend usually cannot be accessed from a public HTTPS site without additional secure configuration; for the simplest full experience, use the local Python edition.
+## Sources
 
-## Visualisation and provenance
-
-The app renders the sanitised source graph (564 public objects and 571 relationships). The GeoGrid carries 38 employer-published city references across five firms, **not guaranteed street-level locations**. Wikidata research is supplementary, unreviewed data. The corporate research snapshot dates to **7 November 2026**, not live vacancy information. Six agents are specialist modules; they are not sentient AI entities.
-
-## Files
-
-`server.py`, `mind_service.py`, `START_ATLAS_WINDOWS.bat`, `index.html`, `studio.css`, `studio.js`, `atlas-data.js`, `atlas-offices.js`, `data/ontology_public.json`, `assets/uk-geography.svg`, `.nojekyll`.
-
-Version 11.0 · 21 December 2026
+- Gleeds official address: https://www.gleeds.com/en/contact/
+- Oxford building / building-photo reference: https://search.savills.com/property-detail/gb0395l352968
+- Oxford postcode geography: https://www.doogal.co.uk/ShowMap?postcode=OX1+2BJ
+- Gleeds London HQ project images: https://www.makearchitects.com/projects/gleeds-fit-out-global-headquarters/
+- Google Places photo documentation: https://developers.google.com/maps/documentation/places/web-service/place-photos
+- Google Maps URLs (no key needed): https://developers.google.com/maps/documentation/urls/get-started

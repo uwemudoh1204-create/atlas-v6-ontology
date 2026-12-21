@@ -1,15 +1,25 @@
 @echo off
-setlocal
 cd /d "%~dp0"
-title ATLAS Research Studio - Private Server
-where py >nul 2>&1
-if %ERRORLEVEL% EQU 0 (
-  echo Launching ATLAS at http://127.0.0.1:8765/
-  py server.py
-) else (
-  echo Launching ATLAS at http://127.0.0.1:8765/
-  python server.py
-)
+title ATLAS V12 - MIND CORE
+color 0B
+echo =====================================================
+echo    ATLAS V12 / ULTRON MIND CORE
+echo    Private local intelligence service
+echo =====================================================
 echo.
-echo ATLAS server has stopped. Review any error messages above.
+where py >nul 2>nul
+if not errorlevel 1 goto runpy
+where python >nul 2>nul
+if not errorlevel 1 goto runpython
+echo Python was not detected on this PC.
+echo Download Python from https://www.python.org/downloads/
+goto stopped
+:runpy
+py server.py
+goto stopped
+:runpython
+python server.py
+:stopped
+echo.
+echo ATLAS server stopped or could not start. Check any messages above.
 pause

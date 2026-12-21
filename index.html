@@ -1,22 +1,23 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#060b1c"><meta name="description" content="ATLAS V8 — space-themed ontology intelligence platform with ULTRON agent, graph analysis, evidence and geo intelligence">
-<title>ATLAS V8 — ULTRON Intelligence OS</title>
+<meta name="theme-color" content="#060b1c"><meta name="description" content="ATLAS V10 — multi-agent ontology intelligence platform with ULTRON agent, graph analysis, evidence and geo intelligence">
+<title>ATLAS V10 — The Mind / ULTRON Intelligence OS</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoB2T0xN4n7+3k0=" crossorigin="">
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="v8-enhancements.css"></head>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="v8-enhancements.css"><link rel="stylesheet" href="neural-field.css"><link rel="stylesheet" href="mind-network.css"></head>
 <body>
 <canvas id="starfield" aria-hidden="true"></canvas>
 <div class="nebula nebula-a" aria-hidden="true"></div><div class="nebula nebula-b" aria-hidden="true"></div>
 <div class="app-shell">
   <aside class="sidebar">
-    <div class="brand" role="banner"><div class="brand-glyph"><span class="glyph-orbit"></span><span class="glyph-letter">A</span></div><div><strong>ATLAS<span class="brand-version">/V8</span></strong><small>ONTOLOGY INTELLIGENCE OS</small></div></div>
+    <div class="brand" role="banner"><div class="brand-glyph"><span class="glyph-orbit"></span><span class="glyph-letter">A</span></div><div><strong>ATLAS<span class="brand-version">/V10</span></strong><small>ONTOLOGY INTELLIGENCE OS</small></div></div>
     <div class="sidebar-scroll"><div class="menu-caption">MISSION SYSTEMS <span>01—07</span></div>
       <nav aria-label="Primary navigation" id="primary-nav">
         <button class="nav-item active" data-page="command"><span class="nav-icon">⌘</span><span>Mission Control</span><span class="nav-index">01</span></button>
-        <button class="nav-item" data-page="cosmos"><span class="nav-icon">◈</span><span>Ontology Cosmos</span><span class="nav-index">02</span></button>
+        <button class="nav-item" data-page="cosmos"><span class="nav-icon">◈</span><span>Neural Field / Cosmos</span><span class="nav-index">02</span></button>
+        <button class="nav-item mi-nav-link" data-page="mind"><span class="nav-icon">⎔</span><span>The Mind / Agent Network</span><span class="nav-index">03</span></button>
         <button class="nav-item" data-page="enterprises"><span class="nav-icon">▦</span><span>Enterprise Intel</span><span class="nav-index">03</span></button>
         <button class="nav-item" data-page="geogrid"><span class="nav-icon">⌖</span><span>GeoGrid / Offices</span><span class="nav-index">04</span></button>
         <button class="nav-item" data-page="ultron"><span class="nav-icon">⎔</span><span>ULTRON Core</span><span class="nav-index">05</span></button>
@@ -29,10 +30,10 @@
     <div class="sidebar-footer"><div class="tiny-caps">SENTINEL STATUS</div><div class="footer-status"><i class="status-lamp"></i><span id="sidebar-status">Ontology engine online</span></div><div class="foot-micro">CATALOGUE · NOV 2026<br>PUBLIC RESEARCH SNAPSHOT</div></div>
   </aside>
   <main class="main">
-    <header class="topbar"><div class="top-left"><div class="crumb"><span class="crumb-symbol">ATLAS //</span><span id="page-crumb">MISSION CONTROL</span></div><div class="top-tag">INTELLIGENCE / OPERATIONS / V8.0</div></div>
+    <header class="topbar"><div class="top-left"><div class="crumb"><span class="crumb-symbol">ATLAS //</span><span id="page-crumb">MISSION CONTROL</span></div><div class="top-tag">INTELLIGENCE / OPERATIONS / V10.0</div></div>
       <div class="top-right"><span class="connection-dot" id="connection-dot"></span><span class="connection-label" id="connection-label">LOCAL REASONING</span><button class="top-mini" title="Search employers" data-page="enterprises">⌕ <span class="hide-mobile">SEARCH</span></button><button class="top-cta" id="open-ultron">⎔ INITIATE ULTRON <span>↗</span></button></div></header>
     <div class="main-content" id="content" aria-live="polite"><div class="loading-screen"><div class="spinner"></div>INITIALISING ATLAS ONTOLOGY…</div></div>
-    <footer class="main-foot"><span>ATLAS / V8 // DATA-TO-DECISION ARCHITECTURE</span><span>VERIFIED ≠ INFERRED ≠ UNREVIEWED</span></footer>
+    <footer class="main-foot"><span>ATLAS / V9 // DATA-TO-DECISION ARCHITECTURE</span><span>VERIFIED ≠ INFERRED ≠ UNREVIEWED</span></footer>
   </main>
 </div>
 <div id="detail-drawer" class="detail-drawer" aria-label="Entity details" aria-hidden="true"><div class="drawer-head"><span class="tiny-caps">ENTITY INTELLIGENCE // INSPECTOR</span><button id="close-detail" class="icon-button" aria-label="Close details">✕</button></div><div id="detail-content" class="drawer-body"></div></div>
@@ -44,4 +45,5 @@
 <script src="atlas-v8-graph-extension.js"></script>
 <script src="app.js" defer></script>
 <script src="v8-engine.js" defer></script>
+<script src="neural-field.js" defer></script><script src="mind-network.js" defer></script>
 </body></html>

@@ -1,12 +1,10 @@
-# ATLAS V8 release notes
+# ATLAS V10 changes — 21 December 2026
 
-- Procedurally generated deep-space asset with 2,100 stars and subtle galactic structure, responsive cockpit panels and refined typographic hierarchy.
-- Original ULTRON canvas-art agent with head plating, eyes tracking pointer, articulated limbs, reactor and scanning/analysis/idle modes.
-- Graph schema extension with 38 employer-published office/hub entries, 15 UK Regions and five source pages, represented as 58 new objects and 114 traceable relationships.
-- ULTRON local questions can traverse employer → office links and answer office-region searches with source dates.
-- Leaflet/OSM online-map path improved with resize recalculation, tile failure detection and 10-second fallback timeout.
-- Real geographic UK fallback from Natural Earth vector geometry prevents empty maps when CDN/tiles fail.
-- Employer official directory links, published office address when available, plus live OpenStreetMap address search.
-- Python batch extraction of 1–5 public HTML webpages with at most three concurrent workers and no automatic approvals.
-- No private candidate, contact or placement data shipped in public packages.
-- Static application and core Python backend tests passed; full live tile retrieval not available in this environment.
+- New interactive **The Mind** workbench: six distinct specialist modules and a connected animated neural field.
+- User-triggered research for names outside the original 516 employers through Wikidata's public API, with disambiguation, source links and incomplete-data flags.
+- Clickable agents with distinct evidence-aware answers, research history, JSON dossier export and explicit status telemetry.
+- Preserved V9 622-object 685-relationship Neural Field, V8 source-aware UK office GeoGrid, existing ULTRON avatar, employer catalogue and Extraction Lab.
+- Python backend now includes `mind_service.py` for user-initiated public-entity discovery, optional Brave Search, and existing private AI/extraction/SQLite service.
+- Geographic correction: external source coordinate actions open the coordinate on OpenStreetMap rather than pretending an unknown company has a London office.
+- Clear separation between browser-local deterministic reasoning and real server-backed generative AI.
+- Avoids uploading candidate, contact, placement and private SQL data in the GitHub package.

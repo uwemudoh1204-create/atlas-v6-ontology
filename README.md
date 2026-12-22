@@ -1,3 +1,11 @@
+# ATLAS V13.4 / 1,000 COMPANY MILESTONE
+
+22 December 2026. 1,000 employer records across 60 research classifications; 2,107 objects, 2,462 links, 377 programmes, 599 evidence records and 64 office records. Preserves all 754 earlier employers. 246 new employer records, of which 24 have newly researched pathways; 68 new programme records and 4 strengthened. 78 enriched dossiers total, 317 directory-only profiles, 605 legacy records. 196 employers have a linked pathway (19.6%). The 60 classifications include specialist subdivisions, not official independent SIC industries. New employer leads use official trade directories and employer publications plus secondary listed-company references; they do not establish live hiring. See the two audit CSVs in data/. No new full-logo or dossier media references; prior assets remain. Existing model service requires private credentials; live AI, external imagery and published website not independently verified.
+
+Validation: all 11 inherited backend tests and isolated Chromium interactions passed, including all 2,462 network links, company and tier filters, Greencore programme dossier, prior company gallery and local ULTRON. No reported JavaScript errors.
+
+## Previous releases and setup
+
 # ATLAS V13.3 / COMPANY INTELLIGENCE
 
 ## New in this release — 22 December 2026

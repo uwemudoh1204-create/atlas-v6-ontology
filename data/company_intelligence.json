@@ -1,0 +1,4709 @@
+{
+  "employer:v133-palantir-technologies": {
+    "name": "Palantir Technologies",
+    "sector": "Software, AI & Semiconductors",
+    "summary": "Develops platforms for integrating data and supporting operational decisions, including Foundry, Gotham, Apollo and AIP.",
+    "interpretation": "A software-product business with customer-facing deployment engineering; research software, data engineering and domain-facing roles separately.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.palantir.com/",
+    "sources": [
+      {
+        "url": "https://www.palantir.com/about/",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://jobs.lever.co/palantir/76a60923-bb49-40f5-b061-7c7eb1299602",
+        "title": "Software Engineer Internship — London",
+        "kind": "Employer careers publication",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://jobs.lever.co/palantir/40840cef-bbd7-4557-bb21-cbdcf4be616e",
+        "title": "Sovereign AI Systems Software Engineering Internship",
+        "kind": "Employer careers publication",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.palantir.com/careers/students-and-early-talent/",
+        "title": "Year at Palantir",
+        "kind": "Employer careers publication",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.england.nhs.uk/digitaltechnology/nhs-federated-data-platform/security-privacy/contract-explainer/",
+        "title": "NHS Federated Data Platform",
+        "kind": "Project source",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.palantir.com/platforms/",
+        "title": "Foundry / Gotham / Apollo / AIP",
+        "kind": "Project source",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://locatelondon.cushmanwakefield.co.uk/case-studies/palantir/",
+        "title": "London office",
+        "kind": "Property adviser case study (2018)",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://my.rusi.org/events/rusi-land-warfare-conference-2025-event/sponsors.html",
+        "title": "Brand artwork source",
+        "kind": "Image provenance",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.glassdoor.co.uk/Interview/Palantir-Technologies-Interview-Questions-E236375.htm?filter.jobTitleExact=Software+Engineer%28Internship%29",
+        "title": "Software engineering internship — reported process",
+        "kind": "Applicant-reported, anecdotal",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-9c810d6782b1069e",
+        "title": "Software Engineer Internship — London",
+        "route": "Internship",
+        "routeType": "Internship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "London, UK",
+        "education": "Engineering-related background, e.g. computing, maths, software engineering or physics",
+        "experience": "Coding experience (e.g. Java, Python, C++, JavaScript); final internship before graduation",
+        "age": "Not stated — check the advert",
+        "eligibility": "Engineering-related background, e.g. computing, maths, software engineering or physics; Check graduation cohort in current advert",
+        "duration": "Typical London internships: 12 weeks",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://jobs.lever.co/palantir/76a60923-bb49-40f5-b061-7c7eb1299602",
+        "deadline": "Check original source"
+      },
+      {
+        "id": "programme:v133-1d72671eb57d8f8f",
+        "title": "Sovereign AI Systems Software Engineering Internship",
+        "route": "Internship",
+        "routeType": "Internship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "London, UK",
+        "education": "Currently pursuing a bachelor’s or master’s in relevant technical subject",
+        "experience": "Programming experience in a relevant language",
+        "age": "Not stated — check the advert",
+        "eligibility": "Currently pursuing a bachelor’s or master’s in relevant technical subject; Check eligibility, right to work and current opening",
+        "duration": "Not specified",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://jobs.lever.co/palantir/40840cef-bbd7-4557-bb21-cbdcf4be616e",
+        "deadline": "Check original source"
+      },
+      {
+        "id": "programme:v133-d236b37caa0760bd",
+        "title": "Year at Palantir",
+        "route": "Industrial placement",
+        "routeType": "Industrial placement",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "Confirm location in posting",
+        "education": "Student seeking time away from studies",
+        "experience": "Not specified in reviewed source",
+        "age": "Not stated — check the advert",
+        "eligibility": "Student seeking time away from studies; Check eligibility, right to work and current opening",
+        "duration": "Full year",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.palantir.com/careers/students-and-early-talent/",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [
+      {
+        "id": "project:v133-28b72474ff231870",
+        "title": "NHS Federated Data Platform",
+        "description": "NHS England awarded a consortium led by Palantir the FDP contract in November 2023.",
+        "url": "https://www.england.nhs.uk/digitaltechnology/nhs-federated-data-platform/security-privacy/contract-explainer/",
+        "scope": "Publicly documented project / product"
+      },
+      {
+        "id": "project:v133-6583894f66b3472d",
+        "title": "Foundry / Gotham / Apollo / AIP",
+        "description": "Software platforms for data integration, analytical workflows, deployment management and AI-enabled operations.",
+        "url": "https://www.palantir.com/platforms/",
+        "scope": "Product family"
+      }
+    ],
+    "media": [
+      {
+        "url": "https://locatelondon.cushmanwakefield.co.uk/wp-content/uploads/2018/07/Soho-4.jpg",
+        "source": "https://locatelondon.cushmanwakefield.co.uk/case-studies/palantir/",
+        "label": "Soho acquisition case-study photograph (2018; current occupancy not verified)",
+        "type": "OFFICE / HISTORICAL",
+        "publisher": "Cushman & Wakefield",
+        "office_id": "employer:v133-palantir-technologies:london",
+        "rights": "Externally hosted; commercial reuse permission not established"
+      }
+    ],
+    "logo": {
+      "url": "https://my.rusi.org/static/d9be68b0-57ac-43eb-9e5680dd512e4e5a/453x111_highestperformance__4a7c7e45a350/palantir-logo.png",
+      "source": "https://my.rusi.org/events/rusi-land-warfare-conference-2025-event/sponsors.html",
+      "dark": false,
+      "kind": "Published brand artwork; trademark belongs to owner"
+    },
+    "interviews": [
+      {
+        "title": "Software engineering internship — reported process",
+        "description": "Candidate reports describe recruiter screening, coding tasks and additional problem-solving interviews. This suggests technical preparation is important; reports are self-selected, not a measured acceptance rate.",
+        "kind": "Applicant-reported, anecdotal",
+        "url": "https://www.glassdoor.co.uk/Interview/Palantir-Technologies-Interview-Questions-E236375.htm?filter.jobTitleExact=Software+Engineer%28Internship%29"
+      },
+      {
+        "title": "Official interview guidance",
+        "description": "Process differs between software engineering and forward-deployed roles.",
+        "kind": "Employer guidance",
+        "url": "https://www.palantir.com/careers/students-and-early-talent/"
+      }
+    ],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-lockheed-martin": {
+    "name": "Lockheed Martin",
+    "sector": "Aerospace, Defence & Space",
+    "summary": "Aerospace, space and defence technology company; UK operations include engineering, manufacturing and support services.",
+    "interpretation": "Explore engineering, business support and project management roles; clearance and location requirements vary substantially by vacancy.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.lockheedmartin.com/",
+    "sources": [
+      {
+        "url": "https://www.lockheedmartin.com/en-gb/who-we-are-uk.html",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.lockheedmartin.com/en-gb/careers/early-careers.html",
+        "title": "UK Graduate Programme",
+        "kind": "Employer careers publication",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://my.rusi.org/events/rusi-land-warfare-conference-2025-event/sponsors.html",
+        "title": "Brand artwork source",
+        "kind": "Image provenance",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.alanmak.org.uk/news/local-mp-alan-mak-opens-revamped-and-growing-lockheed-martin-havant-hybrid-office-and-welcomes",
+        "title": "Havant hybrid workplace opening — reception signage, dated event photograph",
+        "kind": "Image provenance",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-0b3c86163d54e359",
+        "title": "UK Graduate Programme",
+        "route": "Graduate",
+        "routeType": "Graduate",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "UK; role-specific",
+        "education": "Check discipline and degree criteria in advert",
+        "experience": "Not specified in reviewed source",
+        "age": "Not stated — check the advert",
+        "eligibility": "Check discipline and degree criteria in advert; Many positions require HM Government security clearance; read individual specification",
+        "duration": "Two years",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.lockheedmartin.com/en-gb/careers/early-careers.html",
+        "deadline": "Check original source"
+      },
+      {
+        "id": "programme:v133-d777c0afe4f0478e",
+        "title": "UK Apprenticeships",
+        "route": "Apprenticeship",
+        "routeType": "Apprenticeship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "UK; role-specific",
+        "education": "Minimum education criteria stated in the individual apprenticeship advert",
+        "experience": "Not specified in reviewed source",
+        "age": "Not stated — check the advert",
+        "eligibility": "Minimum education criteria stated in the individual apprenticeship advert; Check security vetting criteria and training-provider entry rules",
+        "duration": "Not specified",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.lockheedmartin.com/en-gb/careers/early-careers.html",
+        "deadline": "Check original source"
+      },
+      {
+        "id": "programme:v133-e40b2a31c7fafcec",
+        "title": "UK Placement Students Programme",
+        "route": "Industrial placement",
+        "routeType": "Industrial placement",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "UK; role-specific",
+        "education": "Undergraduate placement route; verify programme-specific requirements",
+        "experience": "Not specified in reviewed source",
+        "age": "Not stated — check the advert",
+        "eligibility": "Undergraduate placement route; verify programme-specific requirements; Security clearance may be required",
+        "duration": "Not specified",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.lockheedmartin.com/en-gb/careers/early-careers.html",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [
+      {
+        "id": "project:v133-72585d87d95b9cae",
+        "title": "Royal Mail sorting technology",
+        "description": "UK company history describes involvement in mail sorting technology.",
+        "url": "https://www.lockheedmartin.com/en-gb/who-we-are-uk.html",
+        "scope": "Publicly documented project / product"
+      }
+    ],
+    "media": [
+      {
+        "url": "https://www.alanmak.org.uk/sites/www.alanmak.org.uk/files/styles/gallery_large/public/news-gallery/IMG_5812.JPG?itok=Jg-mn8yC",
+        "source": "https://www.alanmak.org.uk/news/local-mp-alan-mak-opens-revamped-and-growing-lockheed-martin-havant-hybrid-office-and-welcomes",
+        "label": "Havant hybrid workplace opening — reception signage, dated event photograph",
+        "type": "INTERIOR",
+        "publisher": "Alan Mak MP website",
+        "office_id": "employer:v133-lockheed-martin:havant",
+        "rights": "Externally hosted; commercial reuse permission not established"
+      }
+    ],
+    "logo": {
+      "url": "https://my.rusi.org/static/07be25c4-76a2-47bf-a526061d64b99446/600x308_highestperformance__4a7c7e45a350/lockheed-martin-cropped.jpg",
+      "source": "https://my.rusi.org/events/rusi-land-warfare-conference-2025-event/sponsors.html",
+      "dark": false,
+      "kind": "Published brand artwork; trademark belongs to owner"
+    },
+    "interviews": [
+      {
+        "title": "Employer selection process",
+        "description": "The early-careers guide refers to an assessment day and security-clearance requirements for many vacancies. No comparable acceptance-rate evidence was found.",
+        "kind": "Employer guidance",
+        "url": "https://www.lockheedmartin.com/en-gb/careers/early-careers.html"
+      }
+    ],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-nvidia": {
+    "name": "NVIDIA",
+    "sector": "Software, AI & Semiconductors",
+    "summary": "Designs accelerated computing hardware and software for AI, graphics and high-performance computing.",
+    "interpretation": "Hardware, systems software and AI research roles require different skill sets.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.nvidia.com/",
+    "sources": [
+      {
+        "url": "https://www.nvidia.com/en-gb/about-nvidia/careers/university-recruiting/",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-faa1cf21153c29ed",
+        "title": "Global university internship",
+        "route": "Internship",
+        "routeType": "Internship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "Global; check UK postings",
+        "education": "Students pursuing BS, MS, PhD or MBA",
+        "experience": "Programme-specific; review advert",
+        "age": "Not stated — check the advert",
+        "eligibility": "Students pursuing BS, MS, PhD or MBA; Check eligibility, right to work and current opening",
+        "duration": "Minimum 12 weeks",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.nvidia.com/en-gb/about-nvidia/careers/university-recruiting/",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-microsoft": {
+    "name": "Microsoft",
+    "sector": "Software, AI & Semiconductors",
+    "summary": "Develops productivity software, cloud infrastructure and AI products.",
+    "interpretation": "Check UK right to work and programme-specific eligibility.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.microsoft.com/",
+    "sources": [
+      {
+        "url": "https://careers.microsoft.com/v2/global/en/internship_eligibility",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-a2e3054b6fe9b50b",
+        "title": "UK university internship eligibility",
+        "route": "Internship",
+        "routeType": "Internship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "UK",
+        "education": "Full-time student; check UK-specific remaining-study rules",
+        "experience": "Role-specific technical or business experience",
+        "age": "Not stated — check the advert",
+        "eligibility": "Full-time student; check UK-specific remaining-study rules; Check eligibility, right to work and current opening",
+        "duration": "Check role",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://careers.microsoft.com/v2/global/en/internship_eligibility",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-google": {
+    "name": "Google",
+    "sector": "Software, AI & Semiconductors",
+    "summary": "Builds search, advertising, cloud and software products.",
+    "interpretation": "Technical project experience can be relevant even without employment history.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.google.com/",
+    "sources": [
+      {
+        "url": "https://www.google.com/about/careers/applications/jobs/results/100028133205254854-software-engineering/",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-1214cd261dc9710b",
+        "title": "2027 SWE / SRE BS/MS internship",
+        "route": "Internship",
+        "routeType": "Internship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "EMEA; check role locations",
+        "education": "Penultimate/final-year student on accredited bachelor’s or master’s degree in EMEA",
+        "experience": "Data structures or algorithms through coursework, projects, research or work",
+        "age": "Not stated — check the advert",
+        "eligibility": "Penultimate/final-year student on accredited bachelor’s or master’s degree in EMEA; Check eligibility, right to work and current opening",
+        "duration": "Check advert",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.google.com/about/careers/applications/jobs/results/100028133205254854-software-engineering/",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-google-deepmind": {
+    "name": "Google DeepMind",
+    "sector": "Software, AI & Semiconductors",
+    "summary": "Researches AI and develops machine-learning systems.",
+    "interpretation": "Research route rather than a generic software internship.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://deepmind.google/",
+    "sources": [
+      {
+        "url": "https://deepmind.google/student-researcher-program/",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-a3b1db64bab27f95",
+        "title": "Student Researcher Programme",
+        "route": "Internship",
+        "routeType": "Internship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "Location depends on team",
+        "education": "Student researcher; verify degree stage in advert",
+        "experience": "Research and technical experience varies by team",
+        "age": "Not stated — check the advert",
+        "eligibility": "Student researcher; verify degree stage in advert; Check eligibility, right to work and current opening",
+        "duration": "Check advert",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://deepmind.google/student-researcher-program/",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-apple": {
+    "name": "Apple",
+    "sector": "Software, AI & Semiconductors",
+    "summary": "Develops consumer hardware, operating systems and digital services.",
+    "interpretation": "Distinguish hardware, software, operations and retail careers.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.apple.com/uk/",
+    "sources": [
+      {
+        "url": "https://www.apple.com/careers/uk/work-at-apple/students.html",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-8b5249e786bf8c01",
+        "title": "Student internships and placements",
+        "route": "Internship",
+        "routeType": "Internship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "Role-specific",
+        "education": "Students; exact degree subject depends on position",
+        "experience": "Not specified",
+        "age": "Not stated — check the advert",
+        "eligibility": "Students; exact degree subject depends on position; Check eligibility, right to work and current opening",
+        "duration": "Summer or academic-year placement",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.apple.com/careers/uk/work-at-apple/students.html",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-openai": {
+    "name": "OpenAI",
+    "sector": "Software, AI & Semiconductors",
+    "summary": "AI research and deployment company developing general-purpose AI systems.",
+    "interpretation": "Research residency is a distinct pathway; do not assume all programmes are in London.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://openai.com/",
+    "sources": [
+      {
+        "url": "https://openai.com/careers/emerging-talent/",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://openai.com/careers/researcher-training-london-london-uk/",
+        "title": "London office",
+        "kind": "Published employer or exhibitor location",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-f664c85f04946d22",
+        "title": "Emerging Talent internships",
+        "route": "Internship",
+        "routeType": "Internship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "Global; UK availability unverified",
+        "education": "Programme-specific",
+        "experience": "Programme-specific",
+        "age": "Not stated — check the advert",
+        "eligibility": "Programme-specific; Check eligibility, right to work and current opening",
+        "duration": "Check advert",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://openai.com/careers/emerging-talent/",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-anthropic": {
+    "name": "Anthropic",
+    "sector": "Software, AI & Semiconductors",
+    "summary": "Develops AI systems and conducts AI safety research.",
+    "interpretation": "Research fellowship, not a generic undergraduate internship.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.anthropic.com/",
+    "sources": [
+      {
+        "url": "https://job-boards.greenhouse.io/anthropic/jobs/5183051008",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-edd7e6d675536f83",
+        "title": "ML Systems & Reinforcement Learning Fellows",
+        "route": "Fellowship",
+        "routeType": "Fellowship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "London among listed locations",
+        "education": "Check fellowship eligibility",
+        "experience": "Check research and technical criteria",
+        "age": "Not stated — check the advert",
+        "eligibility": "Check fellowship eligibility; Check eligibility, right to work and current opening",
+        "duration": "Check advert",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://job-boards.greenhouse.io/anthropic/jobs/5183051008",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-spacex": {
+    "name": "SpaceX",
+    "sector": "Aerospace, Defence & Space",
+    "summary": "Space transportation and satellite connectivity company.",
+    "interpretation": "International target; check US export-control and employment eligibility in the advert.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.spacex.com/",
+    "sources": [
+      {
+        "url": "https://job-boards.greenhouse.io/spacex/jobs/8621740002",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-65b61ed52fd20696",
+        "title": "Summer 2027 engineering internship / co-op",
+        "route": "Internship",
+        "routeType": "Internship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "United States; no UK internship claim",
+        "education": "Enrolled on bachelor’s in engineering, physics or maths by start",
+        "experience": "Advert specifies six or more months applying technical skills outside class, including projects",
+        "age": "Not stated — check the advert",
+        "eligibility": "Enrolled on bachelor’s in engineering, physics or maths by start; Check eligibility, right to work and current opening",
+        "duration": "Check advert",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://job-boards.greenhouse.io/spacex/jobs/8621740002",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-airbus": {
+    "name": "Airbus",
+    "sector": "Aerospace, Defence & Space",
+    "summary": "Aircraft manufacturing, aviation services and space systems.",
+    "interpretation": "UK adverts can carry specific right-to-work or vetting conditions.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.airbus.com/",
+    "sources": [
+      {
+        "url": "https://www.airbus.com/en/careers/FAQs",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-3a3c92a26041ca5c",
+        "title": "Student internship / placement",
+        "route": "Internship",
+        "routeType": "Internship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "Country and role-specific",
+        "education": "Eligibility varies by programme",
+        "experience": "Check advert",
+        "age": "Not stated — check the advert",
+        "eligibility": "Eligibility varies by programme; Check eligibility, right to work and current opening",
+        "duration": "Check advert",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.airbus.com/en/careers/FAQs",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-boeing": {
+    "name": "Boeing",
+    "sector": "Aerospace, Defence & Space",
+    "summary": "Manufactures commercial aircraft and provides aviation and engineering services.",
+    "interpretation": "Separate UK apprenticeships, internships and graduate rotations.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.boeing.co.uk/",
+    "sources": [
+      {
+        "url": "https://www.boeing.co.uk/working-at-boeing/graduates-apprentices-internships",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://jobs.boeing.com/entry-level/",
+        "title": "UK graduate rotation",
+        "kind": "Employer careers publication",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-642bc97dcbee1ea5",
+        "title": "UK early careers internship",
+        "route": "Internship",
+        "routeType": "Internship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "UK",
+        "education": "Check posting",
+        "experience": "Check posting",
+        "age": "Not stated — check the advert",
+        "eligibility": "Check posting; Check eligibility, right to work and current opening",
+        "duration": "Check posting",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.boeing.co.uk/working-at-boeing/graduates-apprentices-internships",
+        "deadline": "Check original source"
+      },
+      {
+        "id": "programme:v133-ad3b8bbf72a35a64",
+        "title": "UK apprenticeship",
+        "route": "Apprenticeship",
+        "routeType": "Apprenticeship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "UK or listed EMEA locations; check advert",
+        "education": "Not specified in reviewed source",
+        "experience": "Not specified in reviewed source",
+        "age": "Not stated — check the advert",
+        "eligibility": "Not specified in reviewed source; Check eligibility, right to work and current opening",
+        "duration": "Not specified",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.boeing.co.uk/working-at-boeing/graduates-apprentices-internships",
+        "deadline": "Check original source"
+      },
+      {
+        "id": "programme:v133-a7dd344b6e9854e2",
+        "title": "UK graduate rotation",
+        "route": "Graduate",
+        "routeType": "Graduate",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "UK or listed EMEA locations; check advert",
+        "education": "Not specified in reviewed source",
+        "experience": "Not specified in reviewed source",
+        "age": "Not stated — check the advert",
+        "eligibility": "Not specified in reviewed source; Check eligibility, right to work and current opening",
+        "duration": "Not specified",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://jobs.boeing.com/entry-level/",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-thales": {
+    "name": "Thales",
+    "sector": "Aerospace, Defence & Space",
+    "summary": "Technology business spanning aerospace, security and digital systems.",
+    "interpretation": "Vetting includes employment/education history and UK right to work.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.thalesgroup.com/",
+    "sources": [
+      {
+        "url": "https://careers.thalesgroup.com/global/en/job/TGPTGWGLOBALR0337829EXTERNALENGLOBAL",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://careers.thalesgroup.com/global/en/uk-graduate-apprenticeships",
+        "title": "UK apprenticeships",
+        "kind": "Employer careers publication",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-11fff2e3393ffb63",
+        "title": "2027 Bid & Project Management Office Graduate",
+        "route": "Graduate",
+        "routeType": "Graduate",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "Crawley, UK",
+        "education": "Entry-level graduate; check subject/grade in posting",
+        "experience": "Entry-level professional career",
+        "age": "Not stated — check the advert",
+        "eligibility": "Entry-level graduate; check subject/grade in posting; Check eligibility, right to work and current opening",
+        "duration": "Two years",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://careers.thalesgroup.com/global/en/job/TGPTGWGLOBALR0337829EXTERNALENGLOBAL",
+        "deadline": "Check original source"
+      },
+      {
+        "id": "programme:v133-9837e55d2ced7601",
+        "title": "UK apprenticeships",
+        "route": "Apprenticeship",
+        "routeType": "Apprenticeship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "UK or listed EMEA locations; check advert",
+        "education": "Not specified in reviewed source",
+        "experience": "Not specified in reviewed source",
+        "age": "Not stated — check the advert",
+        "eligibility": "Not specified in reviewed source; Check eligibility, right to work and current opening",
+        "duration": "Not specified",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://careers.thalesgroup.com/global/en/uk-graduate-apprenticeships",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-leonardo": {
+    "name": "Leonardo",
+    "sector": "Aerospace, Defence & Space",
+    "summary": "Aerospace and high-technology engineering, including electronics and helicopters.",
+    "interpretation": "Engineering specialisms include software, hardware and mechanical disciplines.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://uk.leonardo.com/",
+    "sources": [
+      {
+        "url": "https://careers.uk.leonardo.com/gb/en/early-careers/graduates/opportunities",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://careers.uk.leonardo.com/gb/en/engineering-landing-page",
+        "title": "UK engineering internships and summer placements",
+        "kind": "Employer careers publication",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-0135cdb5d8aa7e4c",
+        "title": "Electronics Engineering Graduate Programme",
+        "route": "Graduate",
+        "routeType": "Graduate",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "UK",
+        "education": "Graduates; role-specific degree",
+        "experience": "Check advert",
+        "age": "Not stated — check the advert",
+        "eligibility": "Graduates; role-specific degree; Check eligibility, right to work and current opening",
+        "duration": "18 months",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://careers.uk.leonardo.com/gb/en/early-careers/graduates/opportunities",
+        "deadline": "Check original source"
+      },
+      {
+        "id": "programme:v133-6059518d4ae3d339",
+        "title": "UK engineering internships and summer placements",
+        "route": "Internship",
+        "routeType": "Internship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "UK or listed EMEA locations; check advert",
+        "education": "Not specified in reviewed source",
+        "experience": "Not specified in reviewed source",
+        "age": "Not stated — check the advert",
+        "eligibility": "Not specified in reviewed source; Check eligibility, right to work and current opening",
+        "duration": "Not specified",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://careers.uk.leonardo.com/gb/en/engineering-landing-page",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-mbda": {
+    "name": "MBDA",
+    "sector": "Aerospace, Defence & Space",
+    "summary": "Defence engineering and systems company.",
+    "interpretation": "The employer publishes an online strengths-assessment stage; exact clearance depends on role.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.mbda-systems.com/",
+    "sources": [
+      {
+        "url": "https://www.mbdacareers.co.uk/early-careers/summer-placements",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.mbdacareers.co.uk/early-careers/work-experience",
+        "title": "UK work experience",
+        "kind": "Employer careers publication",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-2c1449d245178121",
+        "title": "UK Summer Placement",
+        "route": "Internship",
+        "routeType": "Internship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "UK; advert-specific",
+        "education": "Relevant undergraduate degree; on track for at least 2:2",
+        "experience": "Check role-specific requirements",
+        "age": "Not stated — check the advert",
+        "eligibility": "Relevant undergraduate degree; on track for at least 2:2; Check eligibility, right to work and current opening",
+        "duration": "Summer placement",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.mbdacareers.co.uk/early-careers/summer-placements",
+        "deadline": "Check original source"
+      },
+      {
+        "id": "programme:v133-dd7316c06d13c75a",
+        "title": "UK work experience",
+        "route": "Work experience",
+        "routeType": "Work experience",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "UK or listed EMEA locations; check advert",
+        "education": "Not specified in reviewed source",
+        "experience": "Not specified in reviewed source",
+        "age": "Not stated — check the advert",
+        "eligibility": "Not specified in reviewed source; Check eligibility, right to work and current opening",
+        "duration": "Not specified",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.mbdacareers.co.uk/early-careers/work-experience",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-qinetiq": {
+    "name": "QinetiQ",
+    "sector": "Aerospace, Defence & Space",
+    "summary": "Science and engineering research and testing services for defence and security.",
+    "interpretation": "Research technical consultancy, testing and engineering roles separately.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.qinetiq.com/",
+    "sources": [
+      {
+        "url": "https://www.qinetiq.com/en-gb/careers/early-careers/undergraduate-placements",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.qinetiq.com/en-gb/careers/early-careers/apprenticeships",
+        "title": "UK apprenticeships",
+        "kind": "Employer careers publication",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-4f3263244884b5a4",
+        "title": "Year in Industry",
+        "route": "Industrial placement",
+        "routeType": "Industrial placement",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "UK",
+        "education": "Undergraduate; check degree discipline",
+        "experience": "Check advert",
+        "age": "Not stated — check the advert",
+        "eligibility": "Undergraduate; check degree discipline; Check eligibility, right to work and current opening",
+        "duration": "Year in industry",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.qinetiq.com/en-gb/careers/early-careers/undergraduate-placements",
+        "deadline": "Check original source"
+      },
+      {
+        "id": "programme:v133-fe8311f62a97ec97",
+        "title": "UK apprenticeships",
+        "route": "Apprenticeship",
+        "routeType": "Apprenticeship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "UK or listed EMEA locations; check advert",
+        "education": "Not specified in reviewed source",
+        "experience": "Not specified in reviewed source",
+        "age": "Not stated — check the advert",
+        "eligibility": "Not specified in reviewed source; Check eligibility, right to work and current opening",
+        "duration": "Not specified",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.qinetiq.com/en-gb/careers/early-careers/apprenticeships",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-babcock": {
+    "name": "Babcock",
+    "sector": "Aerospace, Defence & Space",
+    "summary": "Engineering support, asset management and technical services.",
+    "interpretation": "Apprenticeship levels differ across national education systems.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.babcockinternational.com/",
+    "sources": [
+      {
+        "url": "https://www.babcockgraduates.com/emerging-talent/apprenticeships/",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-2a4535e71cf47456",
+        "title": "Degree and graduate apprenticeships",
+        "route": "Degree apprenticeship",
+        "routeType": "Degree apprenticeship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "UK; varies by site",
+        "education": "Training level and qualifications vary by role",
+        "experience": "Check advert",
+        "age": "Not stated — check the advert",
+        "eligibility": "Training level and qualifications vary by role; Check eligibility, right to work and current opening",
+        "duration": "Check advert",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.babcockgraduates.com/emerging-talent/apprenticeships/",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-jane-street": {
+    "name": "Jane Street",
+    "sector": "Asset Management & Quantitative Trading",
+    "summary": "Quantitative trading and market-making firm.",
+    "interpretation": "Expect role-specific reasoning, coding or quantitative problem solving rather than a single corporate entry test.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.janestreet.com/",
+    "sources": [
+      {
+        "url": "https://www.janestreet.com/join-jane-street/internships/",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-fbb57f6e476da2da",
+        "title": "Trading / technology internship",
+        "route": "Internship",
+        "routeType": "Internship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "London, New York, Hong Kong",
+        "education": "Check specific programme",
+        "experience": "Check specific programme",
+        "age": "Not stated — check the advert",
+        "eligibility": "Check specific programme; Check eligibility, right to work and current opening",
+        "duration": "Summer or off-cycle",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.janestreet.com/join-jane-street/internships/",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-blackrock": {
+    "name": "BlackRock",
+    "sector": "Asset Management & Quantitative Trading",
+    "summary": "Investment management, portfolio risk and financial technology.",
+    "interpretation": "One programme and up to two functions per the referenced advert; confirm current rules.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.blackrock.com/",
+    "sources": [
+      {
+        "url": "https://careers.blackrock.com/en/job/london/2027-off-cycle-internship-program-emea/45831/97104654800",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://careers.blackrock.com/job/london/2027-summer-internship-program-emea/45831/97150826672",
+        "title": "2027 EMEA Summer Internship",
+        "kind": "Employer careers publication",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://careers.blackrock.com/en/job/london/2027-placement-program-emea/45831/97150826704",
+        "title": "2027 EMEA Placement",
+        "kind": "Employer careers publication",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-f8e2c0e6fe14ddfe",
+        "title": "2027 EMEA Off-cycle Internship",
+        "route": "Internship",
+        "routeType": "Internship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "London among listed locations",
+        "education": "Penultimate-year undergraduate or master’s student, graduating July 2027–2028",
+        "experience": "Check function-specific criteria",
+        "age": "Not stated — check the advert",
+        "eligibility": "Penultimate-year undergraduate or master’s student, graduating July 2027–2028; Check eligibility, right to work and current opening",
+        "duration": "Off-cycle",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://careers.blackrock.com/en/job/london/2027-off-cycle-internship-program-emea/45831/97104654800",
+        "deadline": "Check original source"
+      },
+      {
+        "id": "programme:v133-aae7881125bd3fa2",
+        "title": "2027 EMEA Summer Internship",
+        "route": "Internship",
+        "routeType": "Internship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "UK or listed EMEA locations; check advert",
+        "education": "Not specified in reviewed source",
+        "experience": "Not specified in reviewed source",
+        "age": "Not stated — check the advert",
+        "eligibility": "Not specified in reviewed source; Check eligibility, right to work and current opening",
+        "duration": "Not specified",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://careers.blackrock.com/job/london/2027-summer-internship-program-emea/45831/97150826672",
+        "deadline": "Check original source"
+      },
+      {
+        "id": "programme:v133-ed545e1bbf95fb99",
+        "title": "2027 EMEA Placement",
+        "route": "Industrial placement",
+        "routeType": "Industrial placement",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "UK or listed EMEA locations; check advert",
+        "education": "Not specified in reviewed source",
+        "experience": "Not specified in reviewed source",
+        "age": "Not stated — check the advert",
+        "eligibility": "Not specified in reviewed source; Check eligibility, right to work and current opening",
+        "duration": "Not specified",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://careers.blackrock.com/en/job/london/2027-placement-program-emea/45831/97150826704",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-bp": {
+    "name": "bp",
+    "sector": "Energy & Utilities",
+    "summary": "Integrated energy business operating across oil, gas and lower-carbon energy.",
+    "interpretation": "Commercial, technical and digital career routes have different requirements.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.bp.com/",
+    "sources": [
+      {
+        "url": "https://careers.bp.com/early-careers/internships",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-a95ebcf386d39a8e",
+        "title": "UK internship pathways",
+        "route": "Internship",
+        "routeType": "Internship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "UK / global",
+        "education": "Use employer eligibility checker and individual advert",
+        "experience": "Function-specific",
+        "age": "Not stated — check the advert",
+        "eligibility": "Use employer eligibility checker and individual advert; Check eligibility, right to work and current opening",
+        "duration": "Check advert",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://careers.bp.com/early-careers/internships",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-shell": {
+    "name": "Shell",
+    "sector": "Energy & Utilities",
+    "summary": "Energy business operating across fuels, gas, trading and low-carbon activities.",
+    "interpretation": "Employer describes a virtual job try-out; evidence of assessment format, not acceptance odds.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.shell.co.uk/",
+    "sources": [
+      {
+        "url": "https://www.shell.co.uk/about-us/careers/shell-assessed-internship-programme.html",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-ec02e730a79db4de",
+        "title": "UK Assessed Internship",
+        "route": "Internship",
+        "routeType": "Internship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "UK",
+        "education": "Check individual advert",
+        "experience": "Not specified in reviewed excerpt",
+        "age": "Not stated — check the advert",
+        "eligibility": "Check individual advert; Check eligibility, right to work and current opening",
+        "duration": "Check advert",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.shell.co.uk/about-us/careers/shell-assessed-internship-programme.html",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-edf": {
+    "name": "EDF",
+    "sector": "Energy & Utilities",
+    "summary": "Electricity generation and energy supply with nuclear and low-carbon operations.",
+    "interpretation": "Multiple discipline streams and technical qualifications vary.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.edfenergy.com/",
+    "sources": [
+      {
+        "url": "https://careers.edfenergy.com/graduate-careers",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-aa1d64ebf1e0140b",
+        "title": "UK Graduate Programme",
+        "route": "Graduate",
+        "routeType": "Graduate",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "UK",
+        "education": "Graduates across engineering, finance, data and other disciplines; role-specific",
+        "experience": "Check role",
+        "age": "Not stated — check the advert",
+        "eligibility": "Graduates across engineering, finance, data and other disciplines; role-specific; Check eligibility, right to work and current opening",
+        "duration": "Check advert",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://careers.edfenergy.com/graduate-careers",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-sse": {
+    "name": "SSE",
+    "sector": "Energy & Utilities",
+    "summary": "Electricity infrastructure and renewable energy business.",
+    "interpretation": "Grid and renewables careers include engineering and business work.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.sse.com/",
+    "sources": [
+      {
+        "url": "https://careers.sse.com/summer-placements",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-fa4992e6f33431f8",
+        "title": "Undergraduate Summer Placement",
+        "route": "Internship",
+        "routeType": "Internship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "UK / Ireland; check advert",
+        "education": "Studying a relevant degree",
+        "experience": "Check advert",
+        "age": "Not stated — check the advert",
+        "eligibility": "Studying a relevant degree; Check eligibility, right to work and current opening",
+        "duration": "Summer",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://careers.sse.com/summer-placements",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-pfizer": {
+    "name": "Pfizer",
+    "sector": "Life Sciences & Pharmaceuticals",
+    "summary": "Pharmaceutical research, development, manufacturing and commercialisation.",
+    "interpretation": "Laboratory and commercial routes have different skills and qualifications.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.pfizer.co.uk/",
+    "sources": [
+      {
+        "url": "https://www.pfizer.co.uk/responsibility/science-education/developing-science-talent",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-bc11476796a936ab",
+        "title": "Paid undergraduate placement",
+        "route": "Industrial placement",
+        "routeType": "Industrial placement",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "UK",
+        "education": "Undergraduate degree student",
+        "experience": "Check discipline-specific requirements",
+        "age": "Not stated — check the advert",
+        "eligibility": "Undergraduate degree student; Check eligibility, right to work and current opening",
+        "duration": "12 months",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.pfizer.co.uk/responsibility/science-education/developing-science-talent",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-roche": {
+    "name": "Roche",
+    "sector": "Life Sciences & Pharmaceuticals",
+    "summary": "Pharmaceuticals and diagnostics, including drug development and personalised healthcare.",
+    "interpretation": "Distinguish diagnostics, pharma and postgraduate research fellowships.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.roche.com/",
+    "sources": [
+      {
+        "url": "https://careers.roche.com/global/en/early-careers-uk-generationext",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-6b9ee6135ada5e39",
+        "title": "UK GeneratioNext Graduate routes",
+        "route": "Graduate",
+        "routeType": "Graduate",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "Burgess Hill / Welwyn Garden City",
+        "education": "Recent bachelor’s, master’s or PhD graduate depending on route",
+        "experience": "Designed for early career / limited experience",
+        "age": "Not stated — check the advert",
+        "eligibility": "Recent bachelor’s, master’s or PhD graduate depending on route; Check eligibility, right to work and current opening",
+        "duration": "Check advert",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://careers.roche.com/global/en/early-careers-uk-generationext",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-sanofi": {
+    "name": "Sanofi",
+    "sector": "Life Sciences & Pharmaceuticals",
+    "summary": "Medicines and vaccines research, production and commercial operations.",
+    "interpretation": "UK early careers also describes apprenticeships, industrial placements and graduate programmes.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.sanofi.com/",
+    "sources": [
+      {
+        "url": "https://jobs.sanofi.com/en/early-careers-uk",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-f9f5139ade7ad915",
+        "title": "UK Early Careers internships",
+        "route": "Internship",
+        "routeType": "Internship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "UK",
+        "education": "Programme-specific",
+        "experience": "Programme-specific",
+        "age": "Not stated — check the advert",
+        "eligibility": "Programme-specific; Check eligibility, right to work and current opening",
+        "duration": "Check advert",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://jobs.sanofi.com/en/early-careers-uk",
+        "deadline": "Check original source"
+      },
+      {
+        "id": "programme:v133-d5d4b7e99bffbea9",
+        "title": "UK Apprenticeships",
+        "route": "Apprenticeship",
+        "routeType": "Apprenticeship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "UK or listed EMEA locations; check advert",
+        "education": "Not specified in reviewed source",
+        "experience": "Not specified in reviewed source",
+        "age": "Not stated — check the advert",
+        "eligibility": "Not specified in reviewed source; Check eligibility, right to work and current opening",
+        "duration": "Not specified",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://jobs.sanofi.com/en/early-careers-uk",
+        "deadline": "Check original source"
+      },
+      {
+        "id": "programme:v133-42924db182ab6709",
+        "title": "UK Graduate Programmes",
+        "route": "Graduate",
+        "routeType": "Graduate",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "UK or listed EMEA locations; check advert",
+        "education": "Not specified in reviewed source",
+        "experience": "Not specified in reviewed source",
+        "age": "Not stated — check the advert",
+        "eligibility": "Not specified in reviewed source; Check eligibility, right to work and current opening",
+        "duration": "Not specified",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://jobs.sanofi.com/en/early-careers-uk",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-the-walt-disney-company": {
+    "name": "The Walt Disney Company",
+    "sector": "Media & Creative Industries",
+    "summary": "Entertainment, film, television, streaming and experiences.",
+    "interpretation": "Internships are developmental, not a guarantee of a permanent job.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://thewaltdisneycompany.com/",
+    "sources": [
+      {
+        "url": "https://www.disneycareers.com/en/internships-united-kingdom-programme",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-082f7579ffdccd6a",
+        "title": "UK 12-month internship",
+        "route": "Industrial placement",
+        "routeType": "Industrial placement",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "UK",
+        "education": "Check role-specific student eligibility",
+        "experience": "Check advert",
+        "age": "Not stated — check the advert",
+        "eligibility": "Check role-specific student eligibility; Check eligibility, right to work and current opening",
+        "duration": "12 months",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.disneycareers.com/en/internships-united-kingdom-programme",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-samsung": {
+    "name": "Samsung",
+    "sector": "Software, AI & Semiconductors",
+    "summary": "Electronics, semiconductors, devices and consumer technology.",
+    "interpretation": "Placement functions include corporate and technical roles.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.samsung.com/uk/",
+    "sources": [
+      {
+        "url": "https://www.samsung.com/uk/aboutsamsung/careers/emerging-talent/placement-opportunities/",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-eb1c43ca7b2ba32e",
+        "title": "UK Emerging Talent work placement",
+        "route": "Industrial placement",
+        "routeType": "Industrial placement",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "UK",
+        "education": "Student returning to university to complete studies",
+        "experience": "Check vacancy",
+        "age": "Not stated — check the advert",
+        "eligibility": "Student returning to university to complete studies; Check eligibility, right to work and current opening",
+        "duration": "One year",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.samsung.com/uk/aboutsamsung/careers/emerging-talent/placement-opportunities/",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-sony-music-uk": {
+    "name": "Sony Music UK",
+    "sector": "Media & Creative Industries",
+    "summary": "Recorded music, artists, labels, creative and commercial operations.",
+    "interpretation": "Paid, full-time pathway across labels and central functions; verify current application status.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.sonymusic.co.uk/",
+    "sources": [
+      {
+        "url": "https://www.sonymusic.co.uk/applications-now-open-for-sony-music-uks-2027-internship-programme/",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-cd5e29612c6bf80b",
+        "title": "2027 UK internship programme",
+        "route": "Internship",
+        "routeType": "Internship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "London",
+        "education": "Open to students, recent graduates and other backgrounds according to announcement",
+        "experience": "No universal experience threshold established",
+        "age": "Not stated — check the advert",
+        "eligibility": "Open to students, recent graduates and other backgrounds according to announcement; Check eligibility, right to work and current opening",
+        "duration": "12 months",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.sonymusic.co.uk/applications-now-open-for-sony-music-uks-2027-internship-programme/",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-quantexa": {
+    "name": "Quantexa",
+    "sector": "Software, AI & Semiconductors",
+    "summary": "Decision-intelligence software combining data integration, entity resolution, graph analytics and AI.",
+    "interpretation": "Compare product engineering, data science and customer deployment roles.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.quantexa.com/",
+    "sources": [
+      {
+        "url": "https://www.quantexa.com/careers/graduates/",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.quantexa.com/get-in-touch/",
+        "title": "London office",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.quantexa.com/press/quantexa-to-establish-new-global-headquarters-in-london-at-the-delft-gpe-s-landmark-building-on-the-south-bank//",
+        "title": "The Delft headquarters",
+        "kind": "Project source",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.fintechfutures.com/partnerships/quantexa-lands-175m-hmrc-contract-for-data-infrastructure-overhaul",
+        "title": "Brand artwork source",
+        "kind": "Image provenance",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-5f79a6cb515c7e8d",
+        "title": "Graduate programme",
+        "route": "Graduate",
+        "routeType": "Graduate",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "Check individual location",
+        "education": "Graduates or equivalent qualifications per careers guidance",
+        "experience": "Check role",
+        "age": "Not stated — check the advert",
+        "eligibility": "Graduates or equivalent qualifications per careers guidance; Check eligibility, right to work and current opening",
+        "duration": "Check advert",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.quantexa.com/careers/graduates/",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [
+      {
+        "id": "project:v133-733ee789aa6bcb05",
+        "title": "The Delft headquarters",
+        "description": "Announced relocation to new London headquarters on the South Bank, planned for 2027; not an occupied office record.",
+        "url": "https://www.quantexa.com/press/quantexa-to-establish-new-global-headquarters-in-london-at-the-delft-gpe-s-landmark-building-on-the-south-bank//",
+        "scope": "Publicly documented project / product"
+      }
+    ],
+    "media": [],
+    "logo": {
+      "url": "https://eu-images.contentstack.com/v3/assets/blt7dacf616844cf077/bltc86416b57be88093/6a0599ee0fe3321c937b706e/Quantexa_1280.png?auto=webp&disable=upscale&format=jpg&quality=80&width=1280",
+      "source": "https://www.fintechfutures.com/partnerships/quantexa-lands-175m-hmrc-contract-for-data-infrastructure-overhaul",
+      "dark": false,
+      "kind": "Published brand artwork; trademark belongs to owner"
+    },
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:F0346": {
+    "name": "Core Five",
+    "sector": "Quantity Surveying & Cost Consulting",
+    "summary": "Independent construction cost consultancy and employer’s agent services.",
+    "interpretation": "Cost planning, quantity surveying and project advisory are different from general management consultancy.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://corefive.co.uk/",
+    "sources": [
+      {
+        "url": "https://corefive.co.uk/apprenticeships/",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.hlw.com/project/core-five-london/",
+        "title": "Reception and brand wall — Core Five Southbank",
+        "kind": "Image provenance",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://corefive.co.uk/project/1-appold-street/",
+        "title": "1 Appold Street",
+        "kind": "Project source",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://corefive.co.uk/project/mediaworks-grow-on-labs/",
+        "title": "MediaWorks Grow On Labs",
+        "kind": "Project source",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-a5b63832a670addd",
+        "title": "Degree apprenticeship",
+        "route": "Degree apprenticeship",
+        "routeType": "Degree apprenticeship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "Check individual office",
+        "education": "Degree study alongside employment; current entry grades require advert",
+        "experience": "Check advert",
+        "age": "Not stated — check the advert",
+        "eligibility": "Degree study alongside employment; current entry grades require advert; Check eligibility, right to work and current opening",
+        "duration": "Check advert",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://corefive.co.uk/apprenticeships/",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [
+      {
+        "id": "project:v133-32587327d441dad8",
+        "title": "1 Appold Street",
+        "description": "Cost consultancy including life-cycle cost and embodied-carbon analysis for an office redevelopment.",
+        "url": "https://corefive.co.uk/project/1-appold-street/",
+        "scope": "Publicly documented project / product"
+      },
+      {
+        "id": "project:v133-69bad1904237954a",
+        "title": "MediaWorks Grow On Labs",
+        "description": "Cost consultancy for conversion of office space to laboratory-enabled workspace.",
+        "url": "https://corefive.co.uk/project/mediaworks-grow-on-labs/",
+        "scope": "Publicly documented project / product"
+      }
+    ],
+    "media": [
+      {
+        "url": "https://www.hlw.com/wp-content/uploads/2025/07/HLW_CoreFive_London_Commercial_Workplace_InteriorDesign_03-scaled.jpg",
+        "source": "https://www.hlw.com/project/core-five-london/",
+        "label": "Reception and brand wall — Core Five Southbank",
+        "type": "INTERIOR",
+        "publisher": "HLW",
+        "office_id": "employer:F0346:london",
+        "rights": "Externally hosted; commercial reuse permission not established"
+      },
+      {
+        "url": "https://www.hlw.com/wp-content/uploads/2025/07/HLW_CoreFive_London_Commercial_Workplace_InteriorDesign_04-scaled.jpg",
+        "source": "https://www.hlw.com/project/core-five-london/",
+        "label": "Collaboration corridor — Core Five Southbank",
+        "type": "INTERIOR",
+        "publisher": "HLW",
+        "office_id": "employer:F0346:london",
+        "rights": "Externally hosted; commercial reuse permission not established"
+      },
+      {
+        "url": "https://www.hlw.com/wp-content/uploads/2025/07/HLW_CoreFive_London_Commercial_Workplace_InteriorDesign_07-scaled.jpg",
+        "source": "https://www.hlw.com/project/core-five-london/",
+        "label": "Workspace overlooking London — Core Five Southbank",
+        "type": "INTERIOR",
+        "publisher": "HLW",
+        "office_id": "employer:F0346:london",
+        "rights": "Externally hosted; commercial reuse permission not established"
+      }
+    ],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:F0345": {
+    "name": "Quantem",
+    "sector": "Quantity Surveying & Cost Consulting",
+    "summary": "Cost management, building surveying, employer’s agent and principal designer services.",
+    "interpretation": "Employer describes a work-and-study route; check whether specific vacancies are formally funded degree apprenticeships.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.quantem.co.uk/",
+    "sources": [
+      {
+        "url": "https://www.quantem.co.uk/careers/",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://www.quantem.co.uk/commercial-office/",
+        "title": "Commercial office portfolio",
+        "kind": "Project source",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-4c01dfeacab49bdd",
+        "title": "Work and part-time quantity surveying degree route",
+        "route": "Work and study (funding unverified)",
+        "routeType": "Work and study (funding unverified)",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "Check London / Birmingham opportunities",
+        "education": "Part-time QS degree route described; exact qualification requirements unverified",
+        "experience": "Check advert",
+        "age": "Not stated — check the advert",
+        "eligibility": "Part-time QS degree route described; exact qualification requirements unverified; Check eligibility, right to work and current opening",
+        "duration": "Check advert",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.quantem.co.uk/careers/",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [
+      {
+        "id": "project:v133-49829b59f629481c",
+        "title": "Commercial office portfolio",
+        "description": "Cost and surveying consultancy across office refurbishments and developments.",
+        "url": "https://www.quantem.co.uk/commercial-office/",
+        "scope": "Publicly documented project / product"
+      }
+    ],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v13-bae-systems": {
+    "name": "BAE Systems",
+    "sector": "Aerospace, Defence & Space",
+    "summary": "Aerospace, defence and security engineering.",
+    "interpretation": "Check eligibility and vetting against each role.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.baesystems.com/",
+    "sources": [
+      {
+        "url": "https://careers.baesystems.com/locations/uk/internships",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://careers.baesystems.com/locations/uk/graduates",
+        "title": "UK graduate routes",
+        "kind": "Employer careers publication",
+        "checked": "2026-12-22"
+      },
+      {
+        "url": "https://my.rusi.org/events/rusi-land-warfare-conference-2025-event/sponsors.html",
+        "title": "Brand artwork source",
+        "kind": "Image provenance",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-144214805bc50c9d",
+        "title": "UK industrial placements and internships",
+        "route": "Internship",
+        "routeType": "Internship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "UK",
+        "education": "Undergraduates; exact subject and year depend on role",
+        "experience": "Check advert",
+        "age": "Not stated — check the advert",
+        "eligibility": "Undergraduates; exact subject and year depend on role; Check eligibility, right to work and current opening",
+        "duration": "Summer or industrial placement",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://careers.baesystems.com/locations/uk/internships",
+        "deadline": "Check original source"
+      },
+      {
+        "id": "programme:v133-f4e51058a6996ff0",
+        "title": "UK graduate routes",
+        "route": "Graduate",
+        "routeType": "Graduate",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "UK or listed EMEA locations; check advert",
+        "education": "Not specified in reviewed source",
+        "experience": "Not specified in reviewed source",
+        "age": "Not stated — check the advert",
+        "eligibility": "Not specified in reviewed source; Check eligibility, right to work and current opening",
+        "duration": "Not specified",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://careers.baesystems.com/locations/uk/graduates",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": {
+      "url": "https://my.rusi.org/static/da69461a-aa6c-42b2-9aaf5abbecc1e20b/1536x237_highestperformance__4a7c7e45a350/BAES-logo.jpg",
+      "source": "https://my.rusi.org/events/rusi-land-warfare-conference-2025-event/sponsors.html",
+      "dark": false,
+      "kind": "Published brand artwork; trademark belongs to owner"
+    },
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v13-rolls-royce": {
+    "name": "Rolls-Royce",
+    "sector": "Aerospace & Advanced Manufacturing",
+    "summary": "Civil aerospace engines, power systems and engineering technology.",
+    "interpretation": "Not Rolls-Royce Motor Cars; distinguish divisions and degree disciplines.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.rolls-royce.com/",
+    "sources": [
+      {
+        "url": "https://careers.rolls-royce.co.uk/en/students-and-graduates/united-kingdom/internships-and-graduates",
+        "title": "Employer identity / research source",
+        "kind": "Employer publication",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-d449a0aa23647a7c",
+        "title": "UK engineering and technology internship",
+        "route": "Internship",
+        "routeType": "Internship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "UK",
+        "education": "Check current engineering/business programme criteria",
+        "experience": "Check advert",
+        "age": "Not stated — check the advert",
+        "eligibility": "Check current engineering/business programme criteria; Check eligibility, right to work and current opening",
+        "duration": "Year-long option published",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://careers.rolls-royce.co.uk/en/students-and-graduates/united-kingdom/internships-and-graduates",
+        "deadline": "Check original source"
+      },
+      {
+        "id": "programme:v133-b1eec07ecdf25873",
+        "title": "UK graduate routes",
+        "route": "Graduate",
+        "routeType": "Graduate",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "UK or listed EMEA locations; check advert",
+        "education": "Not specified in reviewed source",
+        "experience": "Not specified in reviewed source",
+        "age": "Not stated — check the advert",
+        "eligibility": "Not specified in reviewed source; Check eligibility, right to work and current opening",
+        "duration": "Not specified",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://careers.rolls-royce.co.uk/en/students-and-graduates/united-kingdom/internships-and-graduates",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-ttp": {
+    "name": "TTP",
+    "sector": "Technology & Digital Consulting",
+    "summary": "Technology consultancy developing new products in science and engineering.",
+    "interpretation": "University society exhibitor evidence is a lead for targeted employer research; it does not establish current availability.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.ttp.com/careers/early-careers",
+    "sources": [
+      {
+        "url": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+        "title": "Employer identity / research source",
+        "kind": "University engineering society exhibitor directory",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-e5b86a57554bcad1",
+        "title": "2026 careers fair — Internship",
+        "route": "Internship",
+        "routeType": "Internship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "Location varies; check employer",
+        "education": "Fair describes engineering, physics, cyber and AI disciplines; formal criteria not verified",
+        "experience": "Not specified in reviewed source",
+        "age": "Not stated — check the advert",
+        "eligibility": "Fair describes engineering, physics, cyber and AI disciplines; formal criteria not verified; Check eligibility, right to work and current opening",
+        "duration": "Not specified",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-awerian": {
+    "name": "Awerian",
+    "sector": "Technology & Digital Consulting",
+    "summary": "Technical research and technology development consultancy.",
+    "interpretation": "University society exhibitor evidence is a lead for targeted employer research; it does not establish current availability.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.ttp.com/careers/early-careers",
+    "sources": [
+      {
+        "url": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+        "title": "Employer identity / research source",
+        "kind": "University engineering society exhibitor directory",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-08c55d46502817e9",
+        "title": "2026 careers fair — Graduate",
+        "route": "Graduate",
+        "routeType": "Graduate",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "Location varies; check employer",
+        "education": "Shared TTP/Awerian exhibitor profile; check employing entity and vacancy",
+        "experience": "Not specified in reviewed source",
+        "age": "Not stated — check the advert",
+        "eligibility": "Shared TTP/Awerian exhibitor profile; check employing entity and vacancy; Check eligibility, right to work and current opening",
+        "duration": "Not specified",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-aquaterra-energy": {
+    "name": "Aquaterra Energy",
+    "sector": "Energy & Utilities",
+    "summary": "Offshore energy engineering and equipment services.",
+    "interpretation": "University society exhibitor evidence is a lead for targeted employer research; it does not establish current availability.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://aquaterraenergy.com/",
+    "sources": [
+      {
+        "url": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+        "title": "Employer identity / research source",
+        "kind": "University engineering society exhibitor directory",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-e54f51208a71fe21",
+        "title": "2026 careers fair — Graduate",
+        "route": "Graduate",
+        "routeType": "Graduate",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "Location varies; check employer",
+        "education": "Fair audience: final-year, master’s and PhD students; formal criteria not verified",
+        "experience": "Not specified in reviewed source",
+        "age": "Not stated — check the advert",
+        "eligibility": "Fair audience: final-year, master’s and PhD students; formal criteria not verified; Check eligibility, right to work and current opening",
+        "duration": "Not specified",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [
+      {
+        "url": "https://www.cues.org.uk/wp-content/plugins/cues-careers-fair-media/assets/aquaterra-photo-1.webp",
+        "source": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+        "label": "Offshore platform from company exhibitor profile",
+        "type": "PROJECT",
+        "publisher": "CUES / employer",
+        "office_id": null,
+        "rights": "Externally hosted; commercial reuse permission not established"
+      }
+    ],
+    "logo": {
+      "url": "https://www.cues.org.uk/wp-content/plugins/cues-careers-fair/assets/aquaterra-logo.webp",
+      "source": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+      "dark": false,
+      "kind": "Published brand artwork; trademark belongs to owner"
+    },
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-bulgin": {
+    "name": "Bulgin",
+    "sector": "Industrial Technology & Materials",
+    "summary": "Sealed connectors and electronic components for industrial environments.",
+    "interpretation": "University society exhibitor evidence is a lead for targeted employer research; it does not establish current availability.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.bulgin.com/",
+    "sources": [
+      {
+        "url": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+        "title": "Employer identity / research source",
+        "kind": "University engineering society exhibitor directory",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-30c0809c3dad3c57",
+        "title": "2026 careers fair — Internship",
+        "route": "Internship",
+        "routeType": "Internship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "Location varies; check employer",
+        "education": "Fair audience: first- to third-year students; engineering focus, not formal eligibility",
+        "experience": "Not specified in reviewed source",
+        "age": "Not stated — check the advert",
+        "eligibility": "Fair audience: first- to third-year students; engineering focus, not formal eligibility; Check eligibility, right to work and current opening",
+        "duration": "Not specified",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [
+      {
+        "url": "https://www.cues.org.uk/wp-content/plugins/cues-careers-fair-media/assets/bulgin-photo-1.webp",
+        "source": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+        "label": "Vitalis connector product artwork",
+        "type": "PRODUCT",
+        "publisher": "CUES / employer",
+        "office_id": null,
+        "rights": "Externally hosted; commercial reuse permission not established"
+      }
+    ],
+    "logo": {
+      "url": "https://www.cues.org.uk/wp-content/plugins/cues-careers-fair/assets/bulgin-logo.webp",
+      "source": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+      "dark": false,
+      "kind": "Published brand artwork; trademark belongs to owner"
+    },
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-sentec-xylem": {
+    "name": "Sentec / Xylem",
+    "sector": "Industrial Technology & Materials",
+    "summary": "Product development consultancy working on sensing, water and energy technologies.",
+    "interpretation": "University society exhibitor evidence is a lead for targeted employer research; it does not establish current availability.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.xylem.com/",
+    "sources": [
+      {
+        "url": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+        "title": "Employer identity / research source",
+        "kind": "University engineering society exhibitor directory",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-tait": {
+    "name": "TAIT",
+    "sector": "Media & Creative Industries",
+    "summary": "Creative engineering, staging and live-event production.",
+    "interpretation": "University society exhibitor evidence is a lead for targeted employer research; it does not establish current availability.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://careers.taittowers.com/",
+    "sources": [
+      {
+        "url": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+        "title": "Employer identity / research source",
+        "kind": "University engineering society exhibitor directory",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-80cac5b8712a05eb",
+        "title": "2026 careers fair — Industrial placement",
+        "route": "Industrial placement",
+        "routeType": "Industrial placement",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "Location varies; check employer",
+        "education": "Fair audience: second- to fourth-year students; check vacancy",
+        "experience": "Not specified in reviewed source",
+        "age": "Not stated — check the advert",
+        "eligibility": "Fair audience: second- to fourth-year students; check vacancy; Check eligibility, right to work and current opening",
+        "duration": "Not specified",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-optiver": {
+    "name": "Optiver",
+    "sector": "Asset Management & Quantitative Trading",
+    "summary": "Technology-enabled market maker and quantitative trading firm.",
+    "interpretation": "University society exhibitor evidence is a lead for targeted employer research; it does not establish current availability.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.optiver.com/",
+    "sources": [
+      {
+        "url": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+        "title": "Employer identity / research source",
+        "kind": "University engineering society exhibitor directory",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-26298d82b8db140a",
+        "title": "2026 careers fair — Internship",
+        "route": "Internship",
+        "routeType": "Internship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "Location varies; check employer",
+        "education": "Fair audience spans undergraduate and postgraduate students; no formal threshold established",
+        "experience": "Not specified in reviewed source",
+        "age": "Not stated — check the advert",
+        "eligibility": "Fair audience spans undergraduate and postgraduate students; no formal threshold established; Check eligibility, right to work and current opening",
+        "duration": "Not specified",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": {
+      "url": "https://www.cues.org.uk/wp-content/plugins/cues-careers-fair/assets/optiver-logo.webp",
+      "source": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+      "dark": false,
+      "kind": "Published brand artwork; trademark belongs to owner"
+    },
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-morse-micro": {
+    "name": "Morse Micro",
+    "sector": "Software, AI & Semiconductors",
+    "summary": "Fabless semiconductor designer specialising in Wi-Fi HaLow.",
+    "interpretation": "University society exhibitor evidence is a lead for targeted employer research; it does not establish current availability.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.morsemicro.com/",
+    "sources": [
+      {
+        "url": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+        "title": "Employer identity / research source",
+        "kind": "University engineering society exhibitor directory",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-e214e3bc77aa6b2e",
+        "title": "2026 careers fair — Graduate",
+        "route": "Graduate",
+        "routeType": "Graduate",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "Location varies; check employer",
+        "education": "Check programme-specific eligibility",
+        "experience": "Not specified in reviewed source",
+        "age": "Not stated — check the advert",
+        "eligibility": "Check programme-specific eligibility; Check eligibility, right to work and current opening",
+        "duration": "Not specified",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-alloyed": {
+    "name": "Alloyed",
+    "sector": "Industrial Technology & Materials",
+    "summary": "Metal component development using software, metallurgy and additive manufacturing.",
+    "interpretation": "University society exhibitor evidence is a lead for targeted employer research; it does not establish current availability.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://careers.alloyed.com/",
+    "sources": [
+      {
+        "url": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+        "title": "Employer identity / research source",
+        "kind": "University engineering society exhibitor directory",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-4917f6beb9d9e97e",
+        "title": "2026 careers fair — Internship",
+        "route": "Internship",
+        "routeType": "Internship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "Location varies; check employer",
+        "education": "Fair audience: third- and fourth-year, master’s students; check vacancy",
+        "experience": "Not specified in reviewed source",
+        "age": "Not stated — check the advert",
+        "eligibility": "Fair audience: third- and fourth-year, master’s students; check vacancy; Check eligibility, right to work and current opening",
+        "duration": "Not specified",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": {
+      "url": "https://www.cues.org.uk/wp-content/plugins/cues-careers-fair/assets/alloyed-logo.webp",
+      "source": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+      "dark": true,
+      "kind": "Published brand artwork; trademark belongs to owner"
+    },
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-cellxica": {
+    "name": "cellXica",
+    "sector": "Telecommunications & Networks",
+    "summary": "Wireless communications engineering.",
+    "interpretation": "University society exhibitor evidence is a lead for targeted employer research; it does not establish current availability.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.cellxica.com/",
+    "sources": [
+      {
+        "url": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+        "title": "Employer identity / research source",
+        "kind": "University engineering society exhibitor directory",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-a8c2fc3829b3e3a2",
+        "title": "2026 careers fair — Internship",
+        "route": "Internship",
+        "routeType": "Internship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "Location varies; check employer",
+        "education": "Check advert",
+        "experience": "Not specified in reviewed source",
+        "age": "Not stated — check the advert",
+        "eligibility": "Check advert; Check eligibility, right to work and current opening",
+        "duration": "Not specified",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-conisbee": {
+    "name": "Conisbee",
+    "sector": "Engineering, Infrastructure & Construction",
+    "summary": "Structural and civil engineering consultancy.",
+    "interpretation": "University society exhibitor evidence is a lead for targeted employer research; it does not establish current availability.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.conisbee.co.uk/",
+    "sources": [
+      {
+        "url": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+        "title": "Employer identity / research source",
+        "kind": "University engineering society exhibitor directory",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-cf65252cd4cb78f2",
+        "title": "2026 careers fair — Internship",
+        "route": "Internship",
+        "routeType": "Internship",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "Location varies; check employer",
+        "education": "Fair audience: third- and fourth-year students; check role",
+        "experience": "Not specified in reviewed source",
+        "age": "Not stated — check the advert",
+        "eligibility": "Fair audience: third- and fourth-year students; check role; Check eligibility, right to work and current opening",
+        "duration": "Not specified",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-link-engineering-mha": {
+    "name": "Link Engineering / MHA",
+    "sector": "Engineering, Infrastructure & Construction",
+    "summary": "Civil, structural and geotechnical consultancy and transport planning.",
+    "interpretation": "University society exhibitor evidence is a lead for targeted employer research; it does not establish current availability.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://linkeng.co.uk/",
+    "sources": [
+      {
+        "url": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+        "title": "Employer identity / research source",
+        "kind": "University engineering society exhibitor directory",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-4ca009b30695ed4d",
+        "title": "2026 careers fair — Graduate",
+        "route": "Graduate",
+        "routeType": "Graduate",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "Location varies; check employer",
+        "education": "Check specific employer and advert",
+        "experience": "Not specified in reviewed source",
+        "age": "Not stated — check the advert",
+        "eligibility": "Check specific employer and advert; Check eligibility, right to work and current opening",
+        "duration": "Not specified",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-matta": {
+    "name": "Matta",
+    "sector": "Software, AI & Semiconductors",
+    "summary": "AI software for industrial inspection and quality monitoring.",
+    "interpretation": "University society exhibitor evidence is a lead for targeted employer research; it does not establish current availability.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://matta.ai/",
+    "sources": [
+      {
+        "url": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+        "title": "Employer identity / research source",
+        "kind": "University engineering society exhibitor directory",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-a7dc17c182c288c8",
+        "title": "2026 careers fair — Graduate",
+        "route": "Graduate",
+        "routeType": "Graduate",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "Location varies; check employer",
+        "education": "Fair audience: later-year undergraduate and postgraduate students; check vacancy",
+        "experience": "Not specified in reviewed source",
+        "age": "Not stated — check the advert",
+        "eligibility": "Fair audience: later-year undergraduate and postgraduate students; check vacancy; Check eligibility, right to work and current opening",
+        "duration": "Not specified",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": {
+      "url": "https://www.cues.org.uk/wp-content/plugins/cues-careers-fair/assets/matta-logo.webp",
+      "source": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+      "dark": false,
+      "kind": "Published brand artwork; trademark belongs to owner"
+    },
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-waymont": {
+    "name": "Waymont",
+    "sector": "Technology & Digital Consulting",
+    "summary": "Hardware and software technical consultancy.",
+    "interpretation": "University society exhibitor evidence is a lead for targeted employer research; it does not establish current availability.",
+    "level": "ENRICHED / SOURCE-LINKED",
+    "website": "https://www.waymont.com/",
+    "sources": [
+      {
+        "url": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+        "title": "Employer identity / research source",
+        "kind": "University engineering society exhibitor directory",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [
+      {
+        "id": "programme:v133-96d8757623bf0265",
+        "title": "2026 careers fair — Graduate",
+        "route": "Graduate",
+        "routeType": "Graduate",
+        "status": "PUBLISHED ROUTE / ADVERT SNAPSHOT — LIVE STATUS UNVERIFIED",
+        "location": "Location varies; check employer",
+        "education": "Exhibitor describes first/2:1/PhD in numerate subject; programming experience desirable but not essential",
+        "experience": "Not specified in reviewed source",
+        "age": "Not stated — check the advert",
+        "eligibility": "Exhibitor describes first/2:1/PhD in numerate subject; programming experience desirable but not essential; Check eligibility, right to work and current opening",
+        "duration": "Not specified",
+        "cycle": "Not confirmed",
+        "sourceChecked": "2026-12-22",
+        "url": "https://www.cues.org.uk/cues-engineering-careers-fair-2026/",
+        "deadline": "Check original source"
+      }
+    ],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-amd": {
+    "name": "AMD",
+    "sector": "Software, AI & Semiconductors",
+    "summary": "Industry classification: Software, AI & Semiconductors",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-intel": {
+    "name": "Intel",
+    "sector": "Software, AI & Semiconductors",
+    "summary": "Industry classification: Software, AI & Semiconductors",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-oracle": {
+    "name": "Oracle",
+    "sector": "Software, AI & Semiconductors",
+    "summary": "Industry classification: Software, AI & Semiconductors",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-hewlett-packard-enterprise": {
+    "name": "Hewlett Packard Enterprise",
+    "sector": "Software, AI & Semiconductors",
+    "summary": "Industry classification: Software, AI & Semiconductors",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-imagination-technologies": {
+    "name": "Imagination Technologies",
+    "sector": "Software, AI & Semiconductors",
+    "summary": "Industry classification: Software, AI & Semiconductors",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-meta": {
+    "name": "Meta",
+    "sector": "Software, AI & Semiconductors",
+    "summary": "Industry classification: Software, AI & Semiconductors",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-tiktok": {
+    "name": "TikTok",
+    "sector": "Software, AI & Semiconductors",
+    "summary": "Industry classification: Software, AI & Semiconductors",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-dyson": {
+    "name": "Dyson",
+    "sector": "Software, AI & Semiconductors",
+    "summary": "Industry classification: Software, AI & Semiconductors",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-g-research": {
+    "name": "G-Research",
+    "sector": "Asset Management & Quantitative Trading",
+    "summary": "Industry classification: Asset Management & Quantitative Trading",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-legal-general": {
+    "name": "Legal & General",
+    "sector": "Asset Management & Quantitative Trading",
+    "summary": "Industry classification: Asset Management & Quantitative Trading",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-london-stock-exchange-group": {
+    "name": "London Stock Exchange Group",
+    "sector": "Asset Management & Quantitative Trading",
+    "summary": "Industry classification: Asset Management & Quantitative Trading",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-bank-of-america": {
+    "name": "Bank of America",
+    "sector": "Banking & Consumer Finance",
+    "summary": "Industry classification: Banking & Consumer Finance",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-bank-of-england": {
+    "name": "Bank of England",
+    "sector": "Banking & Consumer Finance",
+    "summary": "Industry classification: Banking & Consumer Finance",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-santander": {
+    "name": "Santander",
+    "sector": "Banking & Consumer Finance",
+    "summary": "Industry classification: Banking & Consumer Finance",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-deutsche-bank": {
+    "name": "Deutsche Bank",
+    "sector": "Banking & Consumer Finance",
+    "summary": "Industry classification: Banking & Consumer Finance",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-nationwide-building-society": {
+    "name": "Nationwide Building Society",
+    "sector": "Banking & Consumer Finance",
+    "summary": "Industry classification: Banking & Consumer Finance",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-standard-chartered": {
+    "name": "Standard Chartered",
+    "sector": "Banking & Consumer Finance",
+    "summary": "Industry classification: Banking & Consumer Finance",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-wells-fargo": {
+    "name": "Wells Fargo",
+    "sector": "Banking & Consumer Finance",
+    "summary": "Industry classification: Banking & Consumer Finance",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-visa": {
+    "name": "Visa",
+    "sector": "Payments & Fintech",
+    "summary": "Industry classification: Payments & Fintech",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-mastercard": {
+    "name": "Mastercard",
+    "sector": "Payments & Fintech",
+    "summary": "Industry classification: Payments & Fintech",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-american-express": {
+    "name": "American Express",
+    "sector": "Payments & Fintech",
+    "summary": "Industry classification: Payments & Fintech",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-cisco": {
+    "name": "Cisco",
+    "sector": "Telecommunications & Networks",
+    "summary": "Industry classification: Telecommunications & Networks",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-bt-group": {
+    "name": "BT Group",
+    "sector": "Telecommunications & Networks",
+    "summary": "Industry classification: Telecommunications & Networks",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-vodafone": {
+    "name": "Vodafone",
+    "sector": "Telecommunications & Networks",
+    "summary": "Industry classification: Telecommunications & Networks",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-virgin-media-o2": {
+    "name": "Virgin Media O2",
+    "sector": "Telecommunications & Networks",
+    "summary": "Industry classification: Telecommunications & Networks",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-bmw-group": {
+    "name": "BMW Group",
+    "sector": "Automotive & Mobility",
+    "summary": "Industry classification: Automotive & Mobility",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-mclaren": {
+    "name": "McLaren",
+    "sector": "Automotive & Mobility",
+    "summary": "Industry classification: Automotive & Mobility",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-mercedes-amg-high-performance-powertrains": {
+    "name": "Mercedes AMG High Performance Powertrains",
+    "sector": "Automotive & Mobility",
+    "summary": "Industry classification: Automotive & Mobility",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-toyota": {
+    "name": "Toyota",
+    "sector": "Automotive & Mobility",
+    "summary": "Industry classification: Automotive & Mobility",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-aston-martin-lagonda": {
+    "name": "Aston Martin Lagonda",
+    "sector": "Automotive & Mobility",
+    "summary": "Industry classification: Automotive & Mobility",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-ford": {
+    "name": "Ford",
+    "sector": "Automotive & Mobility",
+    "summary": "Industry classification: Automotive & Mobility",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-volkswagen-group": {
+    "name": "Volkswagen Group",
+    "sector": "Automotive & Mobility",
+    "summary": "Industry classification: Automotive & Mobility",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-nissan": {
+    "name": "Nissan",
+    "sector": "Automotive & Mobility",
+    "summary": "Industry classification: Automotive & Mobility",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-honda": {
+    "name": "Honda",
+    "sector": "Automotive & Mobility",
+    "summary": "Industry classification: Automotive & Mobility",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-exxonmobil": {
+    "name": "ExxonMobil",
+    "sector": "Energy & Utilities",
+    "summary": "Industry classification: Energy & Utilities",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-scottishpower": {
+    "name": "ScottishPower",
+    "sector": "Energy & Utilities",
+    "summary": "Industry classification: Energy & Utilities",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-national-gas": {
+    "name": "National Gas",
+    "sector": "Energy & Utilities",
+    "summary": "Industry classification: Energy & Utilities",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-ovo-energy": {
+    "name": "OVO Energy",
+    "sector": "Energy & Utilities",
+    "summary": "Industry classification: Energy & Utilities",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-thames-water": {
+    "name": "Thames Water",
+    "sector": "Energy & Utilities",
+    "summary": "Industry classification: Energy & Utilities",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-slb": {
+    "name": "SLB",
+    "sector": "Energy & Utilities",
+    "summary": "Industry classification: Energy & Utilities",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-johnson-johnson": {
+    "name": "Johnson & Johnson",
+    "sector": "Life Sciences & Pharmaceuticals",
+    "summary": "Industry classification: Life Sciences & Pharmaceuticals",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-thermo-fisher-scientific": {
+    "name": "Thermo Fisher Scientific",
+    "sector": "Life Sciences & Pharmaceuticals",
+    "summary": "Industry classification: Life Sciences & Pharmaceuticals",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-bayer": {
+    "name": "Bayer",
+    "sector": "Life Sciences & Pharmaceuticals",
+    "summary": "Industry classification: Life Sciences & Pharmaceuticals",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-illumina": {
+    "name": "Illumina",
+    "sector": "Life Sciences & Pharmaceuticals",
+    "summary": "Industry classification: Life Sciences & Pharmaceuticals",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-msd-uk": {
+    "name": "MSD UK",
+    "sector": "Life Sciences & Pharmaceuticals",
+    "summary": "Industry classification: Life Sciences & Pharmaceuticals",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-adidas": {
+    "name": "Adidas",
+    "sector": "Retail & Consumer Goods",
+    "summary": "Industry classification: Retail & Consumer Goods",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-marks-spencer": {
+    "name": "Marks & Spencer",
+    "sector": "Retail & Consumer Goods",
+    "summary": "Industry classification: Retail & Consumer Goods",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-asos": {
+    "name": "ASOS",
+    "sector": "Retail & Consumer Goods",
+    "summary": "Industry classification: Retail & Consumer Goods",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-boots": {
+    "name": "Boots",
+    "sector": "Retail & Consumer Goods",
+    "summary": "Industry classification: Retail & Consumer Goods",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-l-ore-al": {
+    "name": "L’Oréal",
+    "sector": "Retail & Consumer Goods",
+    "summary": "Industry classification: Retail & Consumer Goods",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-coca-cola": {
+    "name": "Coca-Cola",
+    "sector": "Retail & Consumer Goods",
+    "summary": "Industry classification: Retail & Consumer Goods",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-nestle": {
+    "name": "Nestlé",
+    "sector": "Retail & Consumer Goods",
+    "summary": "Industry classification: Retail & Consumer Goods",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-next": {
+    "name": "Next",
+    "sector": "Retail & Consumer Goods",
+    "summary": "Industry classification: Retail & Consumer Goods",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-lidl": {
+    "name": "Lidl",
+    "sector": "Retail & Consumer Goods",
+    "summary": "Industry classification: Retail & Consumer Goods",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-asda": {
+    "name": "Asda",
+    "sector": "Retail & Consumer Goods",
+    "summary": "Industry classification: Retail & Consumer Goods",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-sainsbury-s": {
+    "name": "Sainsbury’s",
+    "sector": "Retail & Consumer Goods",
+    "summary": "Industry classification: Retail & Consumer Goods",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-tjx-europe": {
+    "name": "TJX Europe",
+    "sector": "Retail & Consumer Goods",
+    "summary": "Industry classification: Retail & Consumer Goods",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-aldi": {
+    "name": "Aldi",
+    "sector": "Retail & Consumer Goods",
+    "summary": "Industry classification: Retail & Consumer Goods",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-co-op": {
+    "name": "Co-op",
+    "sector": "Retail & Consumer Goods",
+    "summary": "Industry classification: Retail & Consumer Goods",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-pepsico": {
+    "name": "PepsiCo",
+    "sector": "Retail & Consumer Goods",
+    "summary": "Industry classification: Retail & Consumer Goods",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-mondelez-international": {
+    "name": "Mondelez International",
+    "sector": "Retail & Consumer Goods",
+    "summary": "Industry classification: Retail & Consumer Goods",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-morrisons": {
+    "name": "Morrisons",
+    "sector": "Retail & Consumer Goods",
+    "summary": "Industry classification: Retail & Consumer Goods",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-ocado-group": {
+    "name": "Ocado Group",
+    "sector": "Retail & Consumer Goods",
+    "summary": "Industry classification: Retail & Consumer Goods",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-vinted": {
+    "name": "Vinted",
+    "sector": "Retail & Consumer Goods",
+    "summary": "Industry classification: Retail & Consumer Goods",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-just-eat": {
+    "name": "Just Eat",
+    "sector": "Retail & Consumer Goods",
+    "summary": "Industry classification: Retail & Consumer Goods",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-bbc": {
+    "name": "BBC",
+    "sector": "Media & Creative Industries",
+    "summary": "Industry classification: Media & Creative Industries",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-sony": {
+    "name": "Sony",
+    "sector": "Media & Creative Industries",
+    "summary": "Industry classification: Media & Creative Industries",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-rockstar-games": {
+    "name": "Rockstar Games",
+    "sector": "Gaming & Interactive Media",
+    "summary": "Industry classification: Gaming & Interactive Media",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-ubisoft": {
+    "name": "Ubisoft",
+    "sector": "Gaming & Interactive Media",
+    "summary": "Industry classification: Gaming & Interactive Media",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-british-airways": {
+    "name": "British Airways",
+    "sector": "Hospitality, Travel & Leisure",
+    "summary": "Industry classification: Hospitality, Travel & Leisure",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-hilton": {
+    "name": "Hilton",
+    "sector": "Hospitality, Travel & Leisure",
+    "summary": "Industry classification: Hospitality, Travel & Leisure",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-marriott-international": {
+    "name": "Marriott International",
+    "sector": "Hospitality, Travel & Leisure",
+    "summary": "Industry classification: Hospitality, Travel & Leisure",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-merlin-entertainments": {
+    "name": "Merlin Entertainments",
+    "sector": "Hospitality, Travel & Leisure",
+    "summary": "Industry classification: Hospitality, Travel & Leisure",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-mcdonald-s": {
+    "name": "McDonald’s",
+    "sector": "Hospitality, Travel & Leisure",
+    "summary": "Industry classification: Hospitality, Travel & Leisure",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-cancer-research-uk": {
+    "name": "Cancer Research UK",
+    "sector": "Healthcare & Social Impact",
+    "summary": "Industry classification: Healthcare & Social Impact",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-bupa": {
+    "name": "Bupa",
+    "sector": "Healthcare & Social Impact",
+    "summary": "Industry classification: Healthcare & Social Impact",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-british-council": {
+    "name": "British Council",
+    "sector": "Public Sector & Education",
+    "summary": "Industry classification: Public Sector & Education",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-met-office": {
+    "name": "Met Office",
+    "sector": "Public Sector & Education",
+    "summary": "Industry classification: Public Sector & Education",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-stfc": {
+    "name": "STFC",
+    "sector": "Public Sector & Education",
+    "summary": "Industry classification: Public Sector & Education",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-financial-conduct-authority": {
+    "name": "Financial Conduct Authority",
+    "sector": "Public Sector & Education",
+    "summary": "Industry classification: Public Sector & Education",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-national-audit-office": {
+    "name": "National Audit Office",
+    "sector": "Public Sector & Education",
+    "summary": "Industry classification: Public Sector & Education",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-cern": {
+    "name": "CERN",
+    "sector": "Public Sector & Education",
+    "summary": "Industry classification: Public Sector & Education",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-transport-for-london": {
+    "name": "Transport for London",
+    "sector": "Transport & Logistics",
+    "summary": "Industry classification: Transport & Logistics",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-royal-mail-group": {
+    "name": "Royal Mail Group",
+    "sector": "Transport & Logistics",
+    "summary": "Industry classification: Transport & Logistics",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-dhl": {
+    "name": "DHL",
+    "sector": "Transport & Logistics",
+    "summary": "Industry classification: Transport & Logistics",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-siemens-mobility": {
+    "name": "Siemens Mobility",
+    "sector": "Transport & Logistics",
+    "summary": "Industry classification: Transport & Logistics",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-bosch": {
+    "name": "Bosch",
+    "sector": "Industrial Technology & Materials",
+    "summary": "Industry classification: Industrial Technology & Materials",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-jcb": {
+    "name": "JCB",
+    "sector": "Industrial Technology & Materials",
+    "summary": "Industry classification: Industrial Technology & Materials",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-caterpillar": {
+    "name": "Caterpillar",
+    "sector": "Industrial Technology & Materials",
+    "summary": "Industry classification: Industrial Technology & Materials",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-ineos": {
+    "name": "INEOS",
+    "sector": "Industrial Technology & Materials",
+    "summary": "Industry classification: Industrial Technology & Materials",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-white-case": {
+    "name": "White & Case",
+    "sector": "Legal Services",
+    "summary": "Industry classification: Legal Services",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-clyde-co": {
+    "name": "Clyde & Co",
+    "sector": "Legal Services",
+    "summary": "Industry classification: Legal Services",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-bird-bird": {
+    "name": "Bird & Bird",
+    "sector": "Legal Services",
+    "summary": "Industry classification: Legal Services",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-hogan-lovells": {
+    "name": "Hogan Lovells",
+    "sector": "Legal Services",
+    "summary": "Industry classification: Legal Services",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-osborne-clarke": {
+    "name": "Osborne Clarke",
+    "sector": "Legal Services",
+    "summary": "Industry classification: Legal Services",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-kirkland-ellis": {
+    "name": "Kirkland & Ellis",
+    "sector": "Legal Services",
+    "summary": "Industry classification: Legal Services",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-reed-smith": {
+    "name": "Reed Smith",
+    "sector": "Legal Services",
+    "summary": "Industry classification: Legal Services",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-kennedys": {
+    "name": "Kennedys",
+    "sector": "Legal Services",
+    "summary": "Industry classification: Legal Services",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  },
+  "employer:v133-morgan-lewis": {
+    "name": "Morgan Lewis",
+    "sector": "Legal Services",
+    "summary": "Industry classification: Legal Services",
+    "interpretation": "",
+    "level": "INDEXED RESEARCH TARGET",
+    "website": "",
+    "sources": [
+      {
+        "url": "https://www.cibyl.com/rankings/uk-300",
+        "title": "Graduate employer discovery index",
+        "kind": "Cibyl student/graduate employer survey — identity only",
+        "checked": "2026-12-22"
+      }
+    ],
+    "programmes": [],
+    "projects": [],
+    "media": [],
+    "logo": null,
+    "interviews": [],
+    "checked": "2026-12-22"
+  }
+}

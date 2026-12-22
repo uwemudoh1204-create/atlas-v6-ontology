@@ -28,6 +28,7 @@ from mind_service import investigate
 
 ROOT = pathlib.Path(__file__).resolve().parent
 DATA = json.loads((ROOT / 'data' / 'ontology_public.json').read_text(encoding='utf-8'))
+DOSSIERS = json.loads((ROOT / 'data' / 'company_intelligence.json').read_text(encoding='utf-8'))
 DB_PATH = pathlib.Path(os.environ.get('ATLAS_DB_PATH', str(ROOT / 'atlas_private.sqlite3')))
 HOST = os.environ.get('ATLAS_HOST', '127.0.0.1')
 PORT = int(os.environ.get('ATLAS_PORT', os.environ.get('PORT', '8765')))
@@ -454,7 +455,7 @@ class APIHandler(BaseHTTPRequestHandler):
         needle=normalized(target or '')
         selected=next((n for n in DATA['nodes'] if n['id']==object_id),None) if object_id else None
         matches=[]
-        if selected: matches.append(selected)
+        if selected and (needle or re.search(r'\b(this company|this firm|its |their |selected company)\b', normalized(prompt))): matches.append(selected)
         if needle:
             exact=[n for n in DATA['nodes'] if n.get('type')=='Employer' and normalized(n['label'])==needle]
             fuzzy=[n for n in DATA['nodes'] if n.get('type')=='Employer' and (needle in normalized(n['label']) or normalized(n['label']) in needle) and n not in exact]
@@ -467,7 +468,8 @@ class APIHandler(BaseHTTPRequestHandler):
                 name=set(normalized(n['label']).split())
                 if not name or len(name)>6:continue
                 overlap=len(name & words)
-                if overlap and overlap/len(name) >= .7:scored.append((overlap/len(name),n))
+                if n.get('label')=='Palantir Technologies' and 'palantir' in words:scored.append((1.0,n))
+                elif overlap and overlap/len(name) >= .7:scored.append((overlap/len(name),n))
             matches.extend(n for _,n in sorted(scored,key=lambda t:-t[0])[:4])
         seen=set()
         for n in matches:
@@ -475,6 +477,10 @@ class APIHandler(BaseHTTPRequestHandler):
             seen.add(n['id'])
             rows=[{'predicate':e['type'],'to':e['to']} for e in DATA['edges'] if e['from']==n['id']][:12]
             info={'id':n['id'],'label':n['label'],'type':n['type'],'attributes':n.get('attrs',{}),'trust':n.get('trust'), 'links':rows}
+            dossier=DOSSIERS.get(n['id'])
+            if dossier:
+                info['company_dossier']={k:dossier[k] for k in ('summary','interpretation','level','programmes','projects','interviews','checked') if k in dossier}
+                context['source_urls'].extend(x['url'] for x in dossier.get('sources',[])[:8])
             context['local_objects'].append(info)
             if n.get('attrs',{}).get('website'):context['source_urls'].append(n['attrs']['website'])
         # Wikidata search is a user-initiated candidate lookup, not accepted verification.
@@ -564,14 +570,14 @@ class APIHandler(BaseHTTPRequestHandler):
             if not self._allowed():return
             if route=='/api/health':
                 with DB_LOCK,db() as cx: num=cx.execute('SELECT COUNT(*) FROM records').fetchone()[0]
-                self._send(200,{'ok':True,'service':'ATLAS ULTRON API','version':'13.0','ai_connected':bool(OPENAI_API_KEY),'model':OPENAI_MODEL if OPENAI_API_KEY else None,'database':'sqlite','saved_records':num,'public_company_discovery':True,'optional_brave_search':bool(os.environ.get('BRAVE_SEARCH_API_KEY')),'place_photos_configured':bool(GOOGLE_MAPS_API_KEY),'time':now(),'privacy':'Local backend; online AI requires server configuration.'});return
+                self._send(200,{'ok':True,'service':'ATLAS ULTRON API','version':'13.3','ai_connected':bool(OPENAI_API_KEY),'model':OPENAI_MODEL if OPENAI_API_KEY else None,'database':'sqlite','saved_records':num,'public_company_discovery':True,'optional_brave_search':bool(os.environ.get('BRAVE_SEARCH_API_KEY')),'place_photos_configured':bool(GOOGLE_MAPS_API_KEY),'time':now(),'privacy':'Local backend; online AI requires server configuration.'});return
             if route=='/api/records':
                 with DB_LOCK,db() as cx: items=[dict(r) for r in cx.execute('SELECT * FROM records ORDER BY id DESC LIMIT 300')]
                 for item in items:item['payload']=json.loads(item['payload'])
                 self._send(200,{'records':items});return
             self._send(404,{'error':'Unknown API route'});return
         rel=route.lstrip('/') or 'index.html'
-        public_assets={'index.html','v12.css','v12.js','engine.js','atlas-data.js','atlas-offices.js','favicon.svg','assets/uk-geography.svg','data/ontology_public.json','ultron-dialogue.css','ultron-dialogue.js','universe.css','universe.js'}
+        public_assets={'index.html','v12.css','v12.js','engine.js','atlas-data.js','atlas-offices.js','favicon.svg','assets/uk-geography.svg','data/ontology_public.json','ultron-dialogue.css','ultron-dialogue.js','universe.css','universe.js','celestial-assets.js','workspace.css','workspace.js','company-intelligence.js','company-profiles.js','company-intelligence.css','data/company_intelligence.json'}
         if rel not in public_assets:
             self._send(404,{'error':'Not found'});return
         file=(ROOT/rel).resolve()

@@ -1,3 +1,17 @@
+# ATLAS V13.3 / COMPANY INTELLIGENCE
+
+## New in this release — 22 December 2026
+
+- 754 employers across 30 classifications, 1,470 graph objects, 1,776 relationships, 309 programme objects, 57 office records and 7 individually documented new project objects. Preserves all 611 prior employers; 143 new identities, including 99 directory-only research targets. 48 enriched dossiers (44 new, four existing), 63 new programme records and 14 new office records. Existing employer research is not newly verified across the entire catalogue.
+- Company inspector: brand header directly beneath the title, expanded dossier, photo gallery with original publisher links, business interpretation, source register, office navigation, specific programme education/experience/age/location/eligibility/deadline, project objects and recruitment evidence. 9 publisher-sourced brand asset URLs, 7 added image URLs, plus the existing Gleeds office imagery. All other companies use a nameplate and website icon when available, not a fabricated full logo.
+- Use Companies → search Palantir, Lockheed Martin, Core Five, Quantexa, or another employer. Filter by industry/research tier. Click the row, then Expand Company Dossier. For the complete network switch Universe to Network with filters cleared and Members enabled.
+- The Full AI edition adds dossier context to the existing model retrieval. It still requires your private API configuration; no model credentials are bundled. Website and private editions use the same source data. See previous setup instructions below.
+- Programme facts are dated evidence, NOT current vacancy confirmation; missing requirements remain unknown. Recruitment difficulty evidence is limited and anecdotal where labelled. No fabricated acceptance probabilities. Historical office imagery is not evidence of current occupancy. Map positions remain city-level unless separately labelled. Confirm requirements on the original employer advert.
+- Images and logos reference source-published external URLs and may be blocked by hosting policies, offline access or later changes. Live asset delivery was not verified in this environment. Image and trademark permissions must be reviewed before commercial republication. No Google image scraping or copyrighted image files bundled. Existing Google Places feature requires authorised configuration.
+- Tests: isolated Chromium verified Palantir and Lockheed dossiers, Core Five gallery controls and map handoff, all 1,776 network links, catalogue filters, local ULTRON programme response; no JS errors. 11 backend regression tests passed, including simulated provider response, not live model calls.
+
+## Older release history and setup
+
 # ATLAS V13.2 / WORKSPACE CLARITY
 
 22 December 2026 · UK-first career and commercial research workspace.

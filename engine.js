@@ -6,7 +6,7 @@ const nodes=data.nodes||[],edges=data.edges||[],byId=new Map(nodes.map(n=>[n.id,
 const links=new Map();for(const e of edges){if(!links.has(e.from))links.set(e.from,[]);if(!links.has(e.to))links.set(e.to,[]);links.get(e.from).push({node:e.to,edge:e});links.get(e.to).push({node:e.from,edge:e});}
 let seed=719743;const rnd=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
 function noise(x){let k=0;for(let i=0;i<x.length;i++)k=(k*31+x.charCodeAt(i))>>>0;return k/4294967296}
-const types={Employer:'#b4a59c',Sector:'#deb69a',Programme:'#a1a6cb',Evidence:'#91bac1'};
+const types={Employer:'#b4a59c',Sector:'#deb69a',Programme:'#a1a6cb',Evidence:'#91bac1',Office:'#80c6bc',Project:'#dc987e'};
 const sectors=nodes.filter(n=>n.type==='Sector');const assignments=new Map(),sectorCenters=new Map();
 const centers=[[-2.6,1.05,.12],[-1.66,1.88,.35],[-.43,2.13,-.25],[1.08,1.91,-.4],[2.45,1.12,.12],[2.75,-.25,.37],[1.8,-1.56,-.28],[.46,-2,.32],[-.98,-1.9,-.3],[-2.32,-1.1,.4],[.08,.0,-.95]];
 sectors.forEach((s,i)=>{let a=2*Math.PI*i/sectors.length;sectorCenters.set(s.id,[2.7*Math.cos(a),2.0*Math.sin(a),.5*Math.sin(a*3)])});

@@ -40,12 +40,12 @@ class TestAPI(unittest.TestCase):
         r=conn.getresponse();result=r.read().decode();status=r.status;conn.close();return status,result
     def test_dataset_private_exclusion(self):
         d=json.loads((ROOT/'data/ontology_public.json').read_text())
-        self.assertEqual(len(d['nodes']),1060)
-        self.assertEqual(len(d['edges']),1289)
+        self.assertEqual(len(d['nodes']),1470)
+        self.assertEqual(len(d['edges']),1776)
         self.assertFalse(any(n['type'] in ('Candidate','Contact','Placement','Application') for n in d['nodes']))
     def test_health(self):
         status,text=self.req('/api/health')
-        self.assertEqual(status,200);self.assertEqual(json.loads(text)['version'],'13.0')
+        self.assertEqual(status,200);self.assertEqual(json.loads(text)['version'],'13.3')
     def test_photo_lookup_requires_private_key(self):
         prior=server.GOOGLE_MAPS_API_KEY
         server.GOOGLE_MAPS_API_KEY=''

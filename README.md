@@ -1,3 +1,25 @@
+# ATLAS V13.6 — Cinematic Intelligence
+
+## This release
+
+- A new size-prioritised orbital layout, directional lighting and collision-aware, clickable labels. Hover a record for actual counts and linked pathway coverage. Background and planet surfaces remain illustrative.
+- Select a visible node or directory record to travel toward it, then enter its linked system. Motion off or the operating system reduced-motion setting bypasses the flight. The camera control switches between a flatter survey view and an angled perspective. Esc cancels flight; Back, Core and Recenter remain available.
+- Network morphs into a spatially distributed analytical constellation. At the overview level only stored ontology relationships are drawn; hover highlights actual linked edges. The central reticle is a visual reference, not a graph object.
+- Mind evidence, office and programme positions use actual linked owners. Reduced decorative filaments and improved label priority. Existing chat, offices, research and local storage keys preserved.
+- Private server static-file allowlist corrected to serve the new styles and existing spectral assets; backend health version updated. The catalogue and research data are byte-for-byte unchanged. No new AI or image credentials included.
+
+## Getting started
+
+Extract the entire ZIP. Double-click `index.html` for local preview. Use Universe → Expand, Camera / Perspective, View / Network, Motion and the directory search. Select objects or labels for navigation. Full AI edition: use `START_ATLAS_WINDOWS.bat` and the existing private API setup. Upload only the website edition to GitHub. Live AI is not activated by this visual release.
+
+## Verification and limitations
+
+All 12 backend tests, including the rendering asset test, passed. Isolated Chromium tests covered 60 sector hubs, 1,000 employers, 2,462 stored links, camera preset, flight completion, pause, view switching, company lookup, office gallery and mobile chat. No JavaScript errors were reported. WebGL could not initialise in the test environment; the tested visual renderer is the Canvas perspective fallback. No claim of full native GPU 3D, measured frame rate or independently validated aesthetic score. Live external services were not exercised.
+
+---
+
+## Previous release documentation (historical)
+
 # ATLAS V13.5 — Spectral Intelligence
 
 ## Visual refinement release

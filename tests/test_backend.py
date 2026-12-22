@@ -45,7 +45,13 @@ class TestAPI(unittest.TestCase):
         self.assertFalse(any(n['type'] in ('Candidate','Contact','Placement','Application') for n in d['nodes']))
     def test_health(self):
         status,text=self.req('/api/health')
-        self.assertEqual(status,200);self.assertEqual(json.loads(text)['version'],'13.4')
+        self.assertEqual(status,200);self.assertEqual(json.loads(text)['version'],'13.6')
+    def test_rendering_assets_are_served(self):
+        for asset in ('spectral-renderer.js','spectral.css','cinematic.css','universe.js','engine.js'):
+            status,body=self.req('/'+asset)
+            self.assertEqual(status,200,asset)
+            self.assertTrue(body.strip(),asset)
+        self.assertEqual(self.req('/server.py')[0],404)
     def test_photo_lookup_requires_private_key(self):
         prior=server.GOOGLE_MAPS_API_KEY
         server.GOOGLE_MAPS_API_KEY=''

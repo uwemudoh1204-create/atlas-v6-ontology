@@ -4,7 +4,7 @@
 const data=window.ATLAS_V7_DATA, nodes=data.nodes, edges=data.edges, by=new Map(nodes.map((n,i)=>[n.id,i]));
 const N=nodes.length, kinds=['Sector','Employer','Programme','Evidence','Office','Project'], counts=Object.fromEntries(kinds.map(k=>[k,nodes.filter(n=>n.type===k).length]));
 const palettes={ember:['#ffe0aa','#e98261','#c2b3e4','#b2c7c9','#8bcbb8','#f9d98b'],verdant:['#d1f8a1','#6bba8a','#c2db99','#9bcbc0','#8dd3d5','#dceba9'],spectrum:['#e0ac70','#91a8da','#d29cba','#91c6bb','#c7db9b','#f7c9a3'],ice:['#d8f3ff','#86b4d6','#c3b5e2','#a3cad2','#b2e0dd','#f2e2c0']};
-const sectorColors=['#f1a473','#dc7466','#c7999f','#a3c9b0','#f2c391','#92a7d2','#de9074','#baa7cb','#8fc5be','#e2b295','#d9bf85','#c4d4cc'];
+const sectorColors=['#ffbc59','#f47586','#c999fa','#67d9ad','#f1d584','#81b8ff','#ff8e68','#b8a2ff','#60d9e8','#e4ab61','#e6eaa0','#9ed2ca'];
 let rng=81731;const r=()=>((rng=(1664525*rng+1013904223)>>>0)/4294967296);const mix=(a,b,t)=>a+(b-a)*t;const tau=Math.PI*2;const v=(x,y,z)=>[x,y,z];const clamp=(a,l,h)=>Math.max(l,Math.min(h,a));
 function sphere(){const y=2*r()-1,a=tau*r(),q=Math.sqrt(1-y*y),k=Math.cbrt(r());return [Math.cos(a)*q*k,y*k,Math.sin(a)*q*k]}
 function hash(s){let a=2166136261;for(let i=0;i<s.length;i++)a=Math.imul(a^s.charCodeAt(i),16777619);return(a>>>0)/4294967296}
@@ -19,7 +19,7 @@ function envelope(x,y,z){return Math.max(ell(x,y,z,-.63,-.39,0,1.04,.91,.74),ell
 function volumePoint(){for(let k=0;k<400;k++){const x=(r()*2-1)*1.82,y=-1.53+r()*2.52,z=(r()*2-1)*.96;if(envelope(x,y,z)>0)return [x,y,z];}return [0,0,0]}
 const scaffoldGroups=Array.from({length:16},()=>[]), fibers=[];
 const islands=[[-1.13,-.36,-.32],[-.65,-.91,.22],[-.11,-.46,-.55],[.47,-1.03,.08],[1.1,-.33,.04],[.51,.13,-.4],[-.7,.13,.26],[.91,.49,.28],[-.12,-.85,-.31],[.29,-.14,.5],[-1.25,-.22,.22],[.28,-.65,.45]];
-const scColors=['#e5c287','#e4a08a','#e8c16c','#bbb9ee','#9bdc9e','#91c7e5','#b7a4ec','#d7d78f','#e6a4b4','#b6d8dd','#e3d4ba','#9ec9d0','#9ca9a8','#b1bdb4','#d3d9d1','#c8b8a7'];
+const scColors=['#ffc471','#ff997f','#f8d17b','#c6b3ff','#83e5a8','#86d6ff','#bca8fa','#e1e89c','#ffa8c5','#a0e6e7','#ffdfaa','#a1dbe2','#91a6b9','#a2bfb8','#bfcfd7','#b3a28b'];
 function zone(p){let min=Infinity,ix=0;for(let j=0;j<islands.length;j++){const q=islands[j],d=(p[0]-q[0])**2+(p[1]-q[1])**2+(p[2]-q[2])**2;if(d<min){min=d;ix=j}}return min<.32?ix:12+Math.floor(r()*4)}
 for(let j=0;j<72000;j++){let p;if(j<63000){p=volumePoint();if(Math.abs(p[2])<.045&&r()<.82)continue;const fissure=p[1]-.19*Math.sin(p[0]*4.3+p[2]*2)-.06;if(Math.abs(fissure)<.044&&p[0]<.7&&r()<.73)continue;}else{const u=r(),a=r()*tau,rad=(.19*(1-u)+.025)*Math.sqrt(r());p=[.43-.12*u+.13*Math.sin(u*3.1)+Math.cos(a)*rad,.59+u*.99,Math.sin(a)*rad*.8]}const z=zone(p);scaffoldGroups[z].push({p,a:r(),size:.42+r()*.55});}
 // HD: preserve original seeded graph coordinates; count accepted samples.
@@ -67,47 +67,203 @@ for(let i=0;i<N;i++){
 }
 // Record-linked micro clouds: one visual cloud per source record, not invented records.
 const samples=[];for(let i=0;i<N;i++){const k=kinds.indexOf(nodes[i].type),num=k===0?28:k===1?12:7;for(let j=0;j<num;j++){const u=sphere(),radius=k===0?.19:k===1?.12:.10;samples.push({i,off:u.map(x=>x*radius),a:.08+r()*.31,s:.35+r()*.70})}}
-let prefs={form:'anatomy',palette:'spectrum',colour:'sector',density:'full',labels:'focus',speed:1,filter:'All',shell:true,material:'hybrid'};let old='anatomy',next='anatomy',transition=1,last=0,clock=0,lastStats=null,fromPositions=null,fromShell=1,fromAngle=1,fromScale=3.65,currentAngle=1,currentScale=3.65,currentShell=1;
-const get=id=>document.getElementById(id);const el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt)n.textContent=txt;if(cls)n.className=cls;return n};
-function changeForm(form){if(!locs[form]||form===next)return;const m=transition*transition*(3-2*transition);fromPositions=locs[next].map((b,i)=>{const a=fromPositions?.[i]||locs[old][i];return a.map((x,k)=>mix(x,b[k],m))});fromShell=currentShell;fromAngle=currentAngle;fromScale=currentScale;old=next;next=form;transition=0;prefs.form=form;const d=get('cortex-mode');if(d)d.textContent=({anatomy:'01 / NEURAL SILHOUETTE',axis:'02 / NEURAL AXIS',clusters:'03 / SECTOR CONSTELLATION',flow:'04 / RELATIONSHIP FLOW'})[form]}
-function configure(){get('cortex-export')?.addEventListener('click',capture);const form=get('cortex-form');if(!form)return;if(innerWidth<600){get('cortex-controls').hidden=true;get('cortex-settings').setAttribute('aria-expanded','false')}form.onchange=()=>changeForm(form.value);for(const [id,key] of [['cortex-palette','palette'],['cortex-colour','colour'],['cortex-density','density'],['cortex-labels','labels'],['cortex-filter','filter'],['cortex-material','material']])get(id).onchange=e=>prefs[key]=e.target.value;get('cortex-speed').oninput=e=>{prefs.speed=+e.target.value;get('cortex-speed-label').textContent=prefs.speed.toFixed(1)+'×'};get('cortex-shell').onchange=e=>prefs.shell=e.target.checked;get('cortex-settings').onclick=()=>{const p=get('cortex-controls');p.hidden=!p.hidden;get('cortex-settings').setAttribute('aria-expanded',String(!p.hidden))};get('cortex-search').addEventListener('keydown',e=>{if(e.key==='Enter'){const n=window.ATLAS_NEURAL.find(e.target.value,1)[0];if(n)window.ATLAS_NEURAL.selectNode(n);get('cortex-search-result').textContent=n?'Selected / '+n.label:'No matching object'}});get('cortex-clear').onclick=()=>{prefs.filter='All';get('cortex-filter').value='All';window.ATLAS_NEURAL.clearMindSelection();get('cortex-search-result').textContent='Selection cleared'};const box=get('cortex-legend');for(let k of kinds){let row=el('div',null,'cx-key');let sw=el('i');sw.dataset.kind=k;row.append(sw,el('span',k),el('b',String(counts[k])));box.append(row)}updateLegend();get('cortex-palette').addEventListener('change',updateLegend);get('cortex-colour').addEventListener('change',updateLegend)}
-function updateLegend(){document.querySelectorAll('#cortex-legend i').forEach(x=>x.style.background=prefs.colour==='sector'?'#829099':palettes[prefs.palette][kinds.indexOf(x.dataset.kind)])}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',configure);else configure();
-// Fine, transparent, batched point rendering. No opaque geometry.
-let rendererName='Canvas / volumetric';
-const tint={ember:['#b5a18b','#d6ab87','#e7b18d','#b7a5b5','#c1b59e','#bdaea1'],verdant:['#9fb5a0','#b5cfa2','#86b4a2','#c0d1b2','#9aaea6','#c1d5ae'],ice:['#abc4d2','#8eaccc','#aec4df','#bad3dc','#9abac0','#cfdee7']};
-function renderCortex(c,w,h,proj,R,alpha,palette,density,exporting){
- const step=density==='full'?1:3,px=Math.max(.75,Math.min(3.5,h/590)),mode=prefs.material;
- const isAxis=next==='axis';const project=isAxis?p=>proj(axisTransform(p)):proj;
- const colors=palette==='spectrum'?scColors:scColors.map((_,i)=>tint[palette][i%6]);
- c.save();c.globalCompositeOperation='source-over';
- if(mode!=='particles'){c.lineWidth=.40*px;c.globalAlpha=alpha*(mode==='surface'?.46:.18);for(let j=0;j<fibers.length;j++){let [a,m,b,k]=fibers[j],A=project(a),M=project(m),B=project(b);c.strokeStyle=colors[k];c.beginPath();c.moveTo(A.x,A.y);c.quadraticCurveTo(M.x,M.y,B.x,B.y);c.stroke();}}
- if(mode!=='surface')for(let k=0;k<scaffoldGroups.length;k++){c.fillStyle=colors[k];const list=scaffoldGroups[k];for(let tier=0;tier<2;tier++){c.globalAlpha=alpha*(tier?.84:.43);c.beginPath();for(let j=0;j<list.length;j+=step){const a=list[j];if((a.a>.87)!==Boolean(tier))continue;const p=project(a.p);if(p.x<0||p.x>w||p.y<0||p.y>h)continue;const size=px*a.size*p.depth*(tier?1.13:.80);c.rect(p.x,p.y,size,size)}c.fill();}}
- if(isAxis){c.strokeStyle='#c5d3ce';c.globalAlpha=alpha*.24;c.lineWidth=.42*px;for(const path of axisFibers){c.beginPath();path.forEach((v,i)=>{const p=proj(v);i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y)});c.stroke()}if(mode!=='surface'){c.globalAlpha=alpha*.58;c.fillStyle='#c0c8bb';c.beginPath();for(let j=0;j<axisPoints.length;j+=step){const p=proj(axisPoints[j]);c.rect(p.x,p.y,.64*px,.64*px)}c.fill()}}
- c.restore();
+// V14 / Dynamic morphology: one source graph, independent viewport state.
+// The scaffold, long structural threads and travelling signals are visual encodings;
+// they are not facts, new relationships, or live agent activity.
+const get=id=>document.getElementById(id), reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const fmt=n=>n.toLocaleString('en-GB'), kindIndex=nodes.map(n=>kinds.indexOf(n.type));
+const members=sectors.map((_,j)=>cluster.reduce((n,c)=>n+(c===j?1:0),0));
+const employerCounts=sectors.map((_,j)=>cluster.reduce((n,c,i)=>n+(c===j&&nodes[i].type==='Employer'?1:0),0));
+const indexedEdges=edges.map(e=>({a:by.get(e.from),b:by.get(e.to),type:e.type,phase:hash(e.id)})).filter(e=>e.a!==undefined&&e.b!==undefined);
+const ranks=sectors.map((id,i)=>({id,i,n:members[i]})).sort((a,b)=>b.n-a.n);
+const centers=new Array(sectors.length);
+// A spatial catalogue, not a map: larger clusters get more radial separation.
+ranks.forEach(({i},j)=>{const a=j*2.3999632297,rad=.45+2.05*Math.sqrt((j+.5)/ranks.length);centers[i]=[Math.cos(a)*rad*1.28,Math.sin(a)*rad*.83,.46*Math.sin(a*1.7)]});
+locs.orbit=new Array(N);locs.flow=new Array(N);locs.clusters=new Array(N);
+const ordered=nodes.map((n,i)=>i).sort((a,b)=>(cluster[a]-cluster[b])||nodes[a].label.localeCompare(nodes[b].label));
+const laneIndex=new Array(N),laneCounts=new Array(kinds.length).fill(0);for(const i of ordered)laneIndex[i]=laneCounts[kindIndex[i]]++;
+for(let i=0;i<N;i++){
+ const k=kindIndex[i],j=cluster[i],b=centers[j]||[0,0,.4],seed=hash(nodes[i].id),a=seed*tau,rad=nodes[i].type==='Sector'?0:.09+Math.sqrt(hash(nodes[i].id+'radius'))*(.17+.020*Math.sqrt(members[j]||1));
+ const z=(hash(nodes[i].id+'depth')-.5)*rad*1.6;
+ locs.clusters[i]=[b[0]+Math.cos(a)*rad,b[1]+Math.sin(a)*rad*.78,b[2]+z];
+ const ring=k===0?.82:k===1?1.65:k===2?2.22:k===3?2.84:3.1;
+ const theta=((j<0?0:j)/sectors.length)*tau+(seed-.5)*.23;
+ locs.orbit[i]=[Math.cos(theta)*ring,Math.sin(theta)*ring*.7,z];
+ const u=(laneIndex[i]+.5)/Math.max(1,laneCounts[k]),x=(u-.5)*5.6;
+ locs.flow[i]=[x,(k-2.5)*.65+.105*Math.sin(x*1.4+k*.45),(seed-.5)*.14];
 }
+// Stable geometric bundles around the transparent silhouette. Each thread is explicitly
+// a decorative scaffold; only indexedEdges is used for analytical relationship lines.
+const bundles=[];
+for(let j=0;j<340;j++){
+ const a=islands[j%islands.length],b=islands[(j*7+3)%islands.length];if(a===b)continue;
+ const f=hash('bundle'+j),g=hash('bend'+j),z=hash('z'+j);
+ const A=a.map((x,k)=>x+(hash('a'+j+':'+k)-.5)*.28),B=b.map((x,k)=>x+(hash('b'+j+':'+k)-.5)*.30);
+ const M=A.map((x,k)=>(x+B[k])*.5+(k===0?(f-.5)*.48:k===1?(g-.5)*.65:(z-.5)*1.05));
+ bundles.push({a:A,b:B,m:M,k:j%12,phase:f,major:j%9===0});
+}
+// More open, slender neural stem with curving threads instead of an opaque cone.
+for(let j=0;j<74;j++){const a=[.43+(hash('s'+j)-.5)*.40,.48+(j%4)*.048,(hash('sz'+j)-.5)*.36],b=[.25+(hash('sb'+j)-.5)*.21,1.56+(j%5)*.012,(hash('sbz'+j)-.5)*.12];bundles.push({a,b,m:[.57+(hash('sm'+j)-.5)*.27,1.07,a[2]*.55],k:j%12,phase:hash('sph'+j),major:j%7===0})}
+// Long, sweeping streamlines create an open skeleton rather than a solid surface.
+// The thread family shares anchor pairs and differs in phase and bend; no fake data edges.
+const streamFamilies=[
+ [[-1.34,-.28,.10],[-.70,-1.25,-.48],[.65,-.98,.42]],
+ [[-.98,-.58,-.30],[.30,-1.52,.42],[1.39,-.24,-.30]],
+ [[-1.24,.05,.32],[-.24,.63,-.56],[1.20,.04,.40]],
+ [[-.72,-.94,.23],[.91,-.96,-.65],[1.16,.48,.29]],
+ [[-.86,.15,-.32],[.30,.77,.58],[.61,-.83,-.32]],
+ [[.85,-.61,.27],[1.54,.12,-.46],[.55,.58,.34]],
+ [[-.72,-.93,-.30],[-.12,-.16,.69],[.40,.62,-.12]],
+ [[.18,-1.20,.31],[-.79,-.09,-.44],[.41,.54,.10]],
+ [[-.90,-.10,.30],[.38,.62,-.62],[.88,-.64,.22]],
+ [[-1.34,-.38,-.10],[-.45,-.04,.78],[1.20,-.09,-.22]]
+];
+const streamlines=[];
+for(let k=0;k<streamFamilies.length;k++)for(let j=0;j<18;j++){
+ const [a,m,b]=streamFamilies[k],w=(j-8.5)/17,phase=hash('stream'+k+':'+j),offset=(q,f)=>q.map((x,i)=>x+w*f*(i===2?.92:i===1?.55:.25));
+ streamlines.push({a:offset(a,.36),m:offset(m,.85),b:offset(b,.42),k:k%12,phase,major:j%6===0});
+}
+const PHASES=256,phaseIndex=x=>Math.round(x/tau*PHASES)&255;
+const scaffoldPacked=scaffoldGroups.map(list=>{const out=new Float32Array(list.length*11);let o=0;for(const item of list){const p=item.p,a=axisTransform(p);out.set([p[0],p[1],p[2],a[0],a[1],a[2],item.size,item.a,phaseIndex(p[1]*3.1+p[2]*2.2),phaseIndex(p[0]*3.2-p[2]),phaseIndex(p[0]*2+p[1]*2)],o);o+=11}return out});
+const waveX=new Float32Array(PHASES),waveY=new Float32Array(PHASES),waveZ=new Float32Array(PHASES);
+const prefs={form:'anatomy',palette:'spectrum',colour:'sector',density:'full',labels:'semantic',speed:1,filter:'All',shell:true,material:'hybrid',signals:true};
+const fieldPrefs={form:'clusters',palette:'spectrum',colour:'sector',density:'full',labels:'semantic',speed:1,filter:'All',shell:false,material:'hybrid',signals:true,relation:'All',neighbours:false,linkColour:'industry'};
+const relationColors={OPERATES_IN:'#e2b477',HAS_PATHWAY:'#9fc6ff',DOCUMENTED_BY:'#78dec9',SUPPORTED_BY:'#d7a5f0',LOCATED_AT:'#7add98',DELIVERS_PROJECT:'#f99e90'};
+const titles={anatomy:'01 / NEURAL SILHOUETTE',axis:'02 / NEURAL AXIS',clusters:'03 / SECTOR CONSTELLATION',flow:'04 / RELATIONSHIP RIBBONS',orbit:'05 / RADIAL RELATIONSHIPS'};
+const states={mind:makeState('anatomy'),field:makeState('clusters')};
+function makeState(form){return{form,source:locs[form],blend:1,clock:0,last:null,scale:layoutScale(form),fromScale:layoutScale(form),shell:form==='anatomy'?1:0,fromShell:form==='anatomy'?1:0,axis:0,fromAxis:0,angle:form==='flow'?0:1,fromAngle:form==='flow'?0:1,lastScene:null,stats:null}}
+function layoutScale(f){return f==='anatomy'?3.65:f==='axis'?4.25:f==='flow'?4.35:5.0}
+function ease(t){return t*t*t*(t*(t*6-15)+10)}
+function changeForm(form,mode='mind'){
+ const st=states[mode],p=mode==='mind'?prefs:fieldPrefs;if(!locs[form]||form===st.form)return;
+ const m=ease(st.blend),target=locs[st.form];st.source=target.map((b,i)=>b.map((x,k)=>mix(st.source[i][k],x,m)));
+ st.fromScale=st.scale;st.fromShell=st.shell;st.fromAxis=st.axis;st.fromAngle=st.angle;st.form=form;st.blend=0;p.form=form;
+ if(mode==='mind'){get('cortex-mode').textContent=titles[form];get('cortex-form').value=form}
+}
+function rgb(hex){return [parseInt(hex.slice(1,3),16)/255,parseInt(hex.slice(3,5),16)/255,parseInt(hex.slice(5,7),16)/255]}
+const rgbCache=new Map();function channels(hex){if(!rgbCache.has(hex))rgbCache.set(hex,rgb(hex));return rgbCache.get(hex)}
+const tint={ember:['#ffc58a','#ef9864','#e8bc87','#bda0d3','#f3a587','#f8d6ad'],verdant:['#b0ed98','#a8dfad','#68cbb2','#a1d5a0','#d8e6a1','#7ad8c1'],ice:['#b7d9ff','#91bafa','#8fcee9','#c0c8fa','#a9e2ed','#d0e6f2']};
+function colorFor(i,p){if(p.colour==='type'||cluster[i]<0)return palettes[p.palette][kindIndex[i]]||'#c2cbd0';return p.palette==='spectrum'?sectorColors[cluster[i]%sectorColors.length]:tint[p.palette][cluster[i]%6]}
+function scaffoldColor(i,p){return p.palette==='spectrum'?scColors[i]:tint[p.palette][i%6]}
+// GPU optional: draw the projected point sprites in one batch, with a soft luminous kernel.
+// Projection and authoritative hit targets are shared with the Canvas renderer. No GPU-only data.
+let gpu=null,gpuTried=false;
+function initGPU(){if(gpuTried)return gpu;gpuTried=true;try{
+ const canvas=document.createElement('canvas'),gl=canvas.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:true,preserveDrawingBuffer:true});if(!gl)return null;
+ const shader=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s};
+ const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,`attribute vec2 aPos; attribute float aSize; attribute vec4 aColor; uniform vec2 uView; uniform float uDpr; varying vec4 vColor; void main(){gl_Position=vec4(aPos.x/uView.x*2.0-1.0,1.0-aPos.y/uView.y*2.0,0.,1.);gl_PointSize=max(1.,aSize*uDpr);vColor=aColor;}`));
+ gl.attachShader(program,shader(gl.FRAGMENT_SHADER,`precision mediump float; varying vec4 vColor; void main(){float d=length(gl_PointCoord-.5)*2.;float g=exp(-d*d*5.0)*smoothstep(1.,.68,d);float a=vColor.a*g;gl_FragColor=vec4(vColor.rgb*a,a);}`.replace('smoothstep(1.,.68,d)','(1.0-smoothstep(.68,1.0,d))')));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+ gl.useProgram(program);const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);for(const [name,n,off] of [['aPos',2,0],['aSize',1,8],['aColor',4,12]]){const loc=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,n,gl.FLOAT,false,28,off)}
+ gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.disable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);gpu={canvas,gl,program,buffer,view:gl.getUniformLocation(program,'uView'),dpr:gl.getUniformLocation(program,'uDpr')};canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();gpu=null});return gpu;
+ }catch(e){gpu=null;return null}}
+const packed=new Float32Array((shell.length+axisPoints.length+samples.length+N+4096)*7);let packedN=0;
+function gpuPoint(x,y,size,col,alpha){if(packedN+7>packed.length)return;const [r,g,b]=channels(col);packed[packedN++]=x;packed[packedN++]=y;packed[packedN++]=size;packed[packedN++]=r;packed[packedN++]=g;packed[packedN++]=b;packed[packedN++]=alpha}
+function flushGPU(c,w,h,g){const ratio=Math.min(2,Math.max(1,c.canvas.width/w)),W=Math.round(w*ratio),H=Math.round(h*ratio);if(g.canvas.width!==W||g.canvas.height!==H){g.canvas.width=W;g.canvas.height=H}const gl=g.gl;gl.viewport(0,0,W,H);gl.clear(gl.COLOR_BUFFER_BIT);gl.useProgram(g.program);gl.uniform2f(g.view,w,h);gl.uniform1f(g.dpr,ratio);gl.bindBuffer(gl.ARRAY_BUFFER,g.buffer);gl.bufferData(gl.ARRAY_BUFFER,packed.subarray(0,packedN),gl.DYNAMIC_DRAW);gl.drawArrays(gl.POINTS,0,packedN/7);c.save();c.globalAlpha=1;c.globalCompositeOperation='lighter';c.drawImage(g.canvas,0,0,w,h);c.restore()}
+// Software raster point compositor: subpixel splats into one reusable RGBA layer.
+// A single upload replaces tens of thousands of Canvas path segments.
+let raster=null;
+function prepareCPU(w,h,c){const ratio=Math.min(2,Math.max(1,c.canvas.width/w)),W=Math.max(1,Math.round(w*ratio)),H=Math.max(1,Math.round(h*ratio));if(!raster||raster.W!==W||raster.H!==H){const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;const ctx=canvas.getContext('2d',{alpha:true}),img=ctx.createImageData(W,H);raster={canvas,ctx,img,buf:img.data,W,H,ratio}}else raster.buf.fill(0)}
+function splat(buf,i,r,g,b,f){if(f<=.003)return;buf[i]+=r*f;buf[i+1]+=g*f;buf[i+2]+=b*f;buf[i+3]=255}
+function cpuPoint(x,y,size,col,alpha){const {W,H,ratio,buf}=raster;let X=x*ratio,Y=y*ratio,ix=Math.floor(X),iy=Math.floor(Y);if(ix<0||iy<0||ix>=W-1||iy>=H-1)return;const dx=X-ix,dy=Y-iy,s=size*ratio;let [r,g,b]=channels(col);const energy=Math.min(1.85,s*s*.94)*alpha*255;r*=energy;g*=energy;b*=energy;const i=(iy*W+ix)*4;const u=1-dx,v=1-dy;splat(buf,i,r,g,b,u*v);splat(buf,i+4,r,g,b,dx*v);splat(buf,i+W*4,r,g,b,u*dy);splat(buf,i+W*4+4,r,g,b,dx*dy)}
+function flushCPU(c,w,h){raster.ctx.putImageData(raster.img,0,0);c.save();c.globalAlpha=1;c.globalCompositeOperation='lighter';c.drawImage(raster.canvas,0,0,w,h);c.restore()}
+const paths=new Map();function strokeBatch(c,col,alpha,width,curve){alpha=Math.round(alpha*200)/200;if(alpha<=0)return;const key=col+':'+alpha+':'+width;let list=paths.get(key);if(!list){list={col,alpha,width,curves:[]};paths.set(key,list)}list.curves.push(curve)}
+function flushPaths(c){c.save();c.globalCompositeOperation='lighter';for(const b of paths.values()){c.strokeStyle=b.col;c.globalAlpha=b.alpha;c.lineWidth=b.width;c.beginPath();for(const q of b.curves){c.moveTo(q[0],q[1]);if(q.length===6)c.quadraticCurveTo(q[2],q[3],q[4],q[5]);else c.bezierCurveTo(q[2],q[3],q[4],q[5],q[6],q[7])}c.stroke()}c.restore();paths.clear()}
+function curvePoint(q,u){const t=1-u;if(q.length===6)return [t*t*q[0]+2*t*u*q[2]+u*u*q[4],t*t*q[1]+2*t*u*q[3]+u*u*q[5]];return[t*t*t*q[0]+3*t*t*u*q[2]+3*t*u*u*q[4]+u*u*u*q[6],t*t*t*q[1]+3*t*t*u*q[3]+3*t*u*u*q[5]+u*u*u*q[7]]}
+function signal(c,q,u,col,bright,px){const a=curvePoint(q,u);c.strokeStyle=col;c.lineWidth=px*.95;for(let k=0;k<3;k++){const t0=Math.max(0,u-(3-k)*.024),t1=Math.max(0,u-(2-k)*.024),A=curvePoint(q,t0),B=curvePoint(q,t1);c.globalAlpha=bright*(.12+.20*k);c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(B[0],B[1]);c.stroke()}c.fillStyle=col;c.globalAlpha=bright*.24;c.beginPath();c.arc(a[0],a[1],2.3*px,0,tau);c.fill();c.fillStyle='#fff8e8';c.globalAlpha=bright;c.beginPath();c.arc(a[0],a[1],.82*px,0,tau);c.fill()}
+function halo(c,x,y,col,r,alpha){const grad=c.createRadialGradient(x,y,0,x,y,r);grad.addColorStop(0,col+'d0');grad.addColorStop(.21,col+'50');grad.addColorStop(1,col+'00');c.globalAlpha=alpha;c.fillStyle=grad;c.fillRect(x-r,y-r,r*2,r*2)}
 function draw(s,c,w,h,t,activeAgent,exporting=false){
- const started=performance.now();const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,dt=exporting?0:last?Math.min(100,Math.max(0,t-last)):0;if(!exporting)last=t;if(s.rotate&&!reduced)clock+=dt*prefs.speed;transition=Math.min(1,transition+(reduced||!s.rotate?1:dt/850));const morph=transition*transition*(3-2*transition);const frameClock=clock;
- c.clearRect(0,0,w,h);c.fillStyle='#020304';c.fillRect(0,0,w,h);
- const gl=c.createRadialGradient(w*.50,h*.45,0,w*.50,h*.45,Math.max(w,h)*.51);gl.addColorStop(0,'#090c0d');gl.addColorStop(.46,'#030505');gl.addColorStop(1,'#020304');c.fillStyle=gl;c.fillRect(0,0,w,h);
- currentAngle=mix(fromAngle,next==='flow'?0:1,morph);currentScale=mix(fromScale,next==='anatomy'?3.65:next==='axis'?4.25:5.35,morph);const scale=Math.min(w/mix(6.7,4.5,currentShell),h/currentScale)*s.zoom,cy=Math.cos(s.yaw*currentAngle),sy=Math.sin(s.yaw*currentAngle),cp=Math.cos(s.pitch*currentAngle),sp=Math.sin(s.pitch*currentAngle),centerX=w*.50+s.panX,centerY=h*.50+s.panY;
- function proj(p){let x=p[0],y=p[1],z=p[2];{let rx=cy*x-sy*z,rz=sy*x+cy*z;x=rx;y=cp*y-sp*rz;z=sp*p[1]+cp*rz}let depth=8/(8+z*.45);return{x:centerX+x*scale*depth,y:centerY+y*scale*depth,depth,z}}
- const palette=palettes[prefs.palette],cols=nodes.map((n,i)=>prefs.colour==='sector'&&cluster[i]>=0?sectorColors[cluster[i]%sectorColors.length]:palette[kinds.indexOf(n.type)]||'#c2cbd0');
- const pp=new Array(N),visible=new Uint8Array(N),world=new Array(N),sel=by.get(s.selected),near=new Set(sel===undefined?[]:adjacent[sel]);let shown=0,actual=0;for(let i=0;i<N;i++){const a=fromPositions?.[i]||locs[old][i],b=locs[next][i],p=[mix(a[0],b[0],morph),mix(a[1],b[1],morph),mix(a[2],b[2],morph)];world[i]=p;pp[i]=proj(p);if(prefs.filter==='All'||nodes[i].type===prefs.filter||i===sel){visible[i]=1;shown++}}
- currentShell=mix(fromShell,(next==='anatomy'||next==='axis')?1:0,morph);const shellAlpha=prefs.shell?currentShell*((old==='axis'&&next==='anatomy'||old==='anatomy'&&next==='axis')?morph:1):0;
- if(shellAlpha>.01)renderCortex(c,w,h,proj,{cy,sy,cp,sp,scale,centerX,centerY},shellAlpha*(sel===undefined?1:.40),prefs.palette,prefs.density,exporting);
- // Real source relationships. Context fades around a selected record.
- if(s.edges){for(const e of edges){const a=by.get(e.from),b=by.get(e.to);if(a===undefined||b===undefined||!visible[a]||!visible[b])continue;actual++;let A=pp[a],B=pp[b],focus=a===sel||b===sel;c.strokeStyle=focus?'#f3d3a7':cols[a];c.globalAlpha=focus?.63:sel!==undefined?.022:next==='flow'?.12:(next==='anatomy'||next==='axis')?.045:.063;c.lineWidth=focus?1.1:.55;c.beginPath();c.moveTo(A.x,A.y);if(next==='flow'){let m=(A.x+B.x)/2;c.bezierCurveTo(m,A.y,m,B.y,B.x,B.y)}else{let bend=(hash(e.id)-.5)*scale*.22;c.quadraticCurveTo((A.x+B.x)*.5+bend,(A.y+B.y)*.5+bend,B.x,B.y)}c.stroke();if(focus){const u=(frameClock*.00024+hash(e.id))%1;c.fillStyle='#fff1d7';c.globalAlpha=.9;let x=mix(A.x,B.x,u),y=mix(A.y,B.y,u);if(next==='flow'){const m=(A.x+B.x)/2,q=1-u;x=q*q*q*A.x+3*q*q*u*m+3*q*u*u*m+u*u*u*B.x;y=q*q*q*A.y+3*q*q*u*A.y+3*q*u*u*B.y+u*u*u*B.y}c.fillRect(x-1,y-1,2,2)}}}
- // These samples follow their parent record during layout morphs.
- const step=prefs.density==='full'?1:4;for(let j=0;j<samples.length;j+=step){const a=samples[j],i=a.i;if(!visible[i])continue;const P=world[i],gain=next==='flow'?.23:1,p=proj([P[0]+a.off[0]*gain,P[1]+a.off[1]*gain,P[2]+a.off[2]*gain]);if(p.x<0||p.x>w||p.y<0||p.y>h)continue;c.fillStyle=cols[i];c.globalAlpha=a.a*((next==='anatomy'||next==='axis')?.95:1)*(sel===undefined?1:i===sel||near.has(i)?1.4:.28);const size=a.s*clamp(s.zoom,.8,1.8)*p.depth*Math.max(.8,h/760);c.fillRect(p.x,p.y,size,size)}
- const projected=[];for(let i=0;i<N;i++){if(!visible[i])continue;const p=pp[i],n=nodes[i];if(p.x<-10||p.x>w+10||p.y<-10||p.y>h+10)continue;const hot=i===sel||s.hover===n.id,related=near.has(i),rad=(n.type==='Sector'?1.65:n.type==='Employer'?.87:1.0)*clamp(s.zoom,.8,1.8)*p.depth;c.globalAlpha=hot?1:sel!==undefined&&!related?.26:(next==='anatomy'||next==='axis')?.75:.80;c.fillStyle=cols[i];c.beginPath();c.arc(p.x,p.y,hot?3.5:rad,0,tau);c.fill();if(hot){c.strokeStyle='#f0f1e6';c.lineWidth=.7;c.beginPath();c.arc(p.x,p.y,8,0,tau);c.stroke()}projected.push({...p,node:n})}
- c.globalAlpha=1;if(!exporting){s.projections=projected;s.agentProjections=[];}
- // Clear, tiny labels are drawn only when requested or focused.
- c.font='10px Consolas, monospace';c.textBaseline='middle';c.textAlign='left';let labels=projected.filter(p=>p.node.id===s.selected||p.node.id===s.hover||(prefs.labels==='sectors'&&p.node.type==='Sector'));labels.sort((a,b)=>Number(b.node.id===s.selected)-Number(a.node.id===s.selected));let rect=[];for(const p of labels){let text=p.node.label.length>32?p.node.label.slice(0,30)+'…':p.node.label;let x=clamp(p.x+12,3,w-c.measureText(text).width-18),y=clamp(p.y-12,12,h-12),width=c.measureText(text).width+12;if(rect.some(q=>Math.abs(q.y-y)<14&&x<q.x+q.w&&x+width>q.x))continue;rect.push({x,y,w:width});c.fillStyle='#050708e8';c.fillRect(x-4,y-9,width,18);c.strokeStyle='#6b77864f';c.strokeRect(x-4,y-9,width,18);c.fillStyle='#e0e7e9';c.fillText(text,x+1,y)}
- if(next==='flow'){c.textAlign='center';c.font='10px Consolas, monospace';c.fillStyle='#9da7ae';for(const g of layoutGroups){const p=proj([g.x,-2.42,0]);c.fillText(g.k.toUpperCase(),p.x,p.y)}c.textAlign='left'}
- if(exporting)return;lastScene={...s};const rd=get('cortex-renderer');if(rd)rd.textContent=rendererName.toUpperCase()+' / '+Math.round(performance.now()-started)+' MS FRAME';get('cam-readout').textContent=s.zoom.toFixed(2)+'×';const metric=get('cortex-metrics');if(metric)metric.textContent=shown.toLocaleString()+' records / '+actual.toLocaleString()+' enabled links';lastStats={form:next,objects:shown,edges:actual,samples:samples.length,shell:shell.length,triangles:sculptureMeshes.reduce((a,m)=>a+m.tri.length/3,0),material:prefs.material,renderer:rendererName,frameMs:performance.now()-started,clock:frameClock,transition,projections:projected.length};
+ const mode=s.mode==='field'?'field':'mind',st=states[mode],p=mode==='field'?fieldPrefs:prefs,start=performance.now();
+ if(mode==='field'&&!exporting){const f=s.layout==='orbit'?'orbit':s.layout==='flow'?'flow':'clusters';if(f!==st.form)changeForm(f,'field');p.filter=s.filter}
+ const dt=exporting?0:st.last===null?0:Math.min(90,Math.max(0,t-st.last));if(!exporting)st.last=t;
+ if(s.rotate&&!reduced.matches&&!exporting)st.clock+=dt*p.speed;const tm=st.clock;
+ if(!exporting)st.blend=Math.min(1,st.blend+(!s.rotate||reduced.matches?1:dt/1200));const m=ease(st.blend);
+ st.scale=mix(st.fromScale,layoutScale(st.form),m);st.shell=mix(st.fromShell,['anatomy','axis'].includes(st.form)?1:0,m);st.axis=mix(st.fromAxis,st.form==='axis'?1:0,m);st.angle=mix(st.fromAngle,st.form==='flow'?0:1,m);
+ const px=Math.max(.78,Math.min(3.5,h/720)),cX=w*.5+s.panX,cY=h*.51+s.panY;
+ // Reserve control space at narrower widths so labels and records remain inspectable.
+ const reserved=!exporting&&w>680&&!(mode==='mind'?get('cortex-controls'):get('field-controls')).hidden?215:0;
+ const scale=Math.min((w-reserved*.65)/(st.form==='anatomy'?4.15:7.0),h/st.scale)*s.zoom;
+ const cx=cX-reserved*.12,cy=cY,yaw=s.yaw*st.angle,pitch=s.pitch*st.angle,cosY=Math.cos(yaw),sinY=Math.sin(yaw),cosP=Math.cos(pitch),sinP=Math.sin(pitch);
+ function proj(q){let x=q[0],y=q[1],z=q[2],rx=cosY*x-sinY*z,rz=sinY*x+cosY*z,ry=cosP*y-sinP*rz;rz=sinP*y+cosP*rz;let depth=7/(7+rz*.48);return{x:cx+rx*scale*depth,y:cy+ry*scale*depth,depth,z:rz}}
+ // A coherent travelling wave moves the scaffold, not its semantic hit targets.
+ const waveTime=tm*.00088;
+ const projectShell=q=>{let v=q;if(st.axis>.001){const a=axisTransform(q);v=[mix(q[0],a[0],st.axis),mix(q[1],a[1],st.axis),mix(q[2],a[2],st.axis)]}const x=v[0],y=v[1],z=v[2];const amp=.031*(1-.7*st.axis);return proj([x+amp*Math.sin(y*3.1+z*2.2+waveTime),y+amp*.65*Math.sin(x*3.2-z+waveTime*.87),z+amp*.9*Math.cos(x*2+y*2-waveTime*.71)])};
+ const g=!exporting?initGPU():null;packedN=0;if(!g)prepareCPU(w,h,c);paths.clear();
+ const add=(x,y,size,col,a)=>{if(x<0||x>w||y<0||y>h||a<=.025)return;if(g)gpuPoint(x,y,size*2.0,col,Math.min(1,a));else cpuPoint(x,y,size,col,Math.min(1,a))};
+ c.globalAlpha=1;c.globalCompositeOperation='source-over';c.clearRect(0,0,w,h);c.fillStyle='#020405';c.fillRect(0,0,w,h);
+ const bg=c.createRadialGradient(cx,cy,0,cx,cy,Math.max(w,h)*.58);bg.addColorStop(0,'#0a0e12');bg.addColorStop(.49,'#04070a');bg.addColorStop(1,'#020304');c.fillStyle=bg;c.fillRect(0,0,w,h);
+ // Faint registration marks, no decorative chart metrics.
+ c.strokeStyle='#26313a55';c.lineWidth=.6;c.beginPath();for(let j=1;j<8;j++){const x=w*j/8;c.moveTo(x,12);c.lineTo(x,17);c.moveTo(x,h-12);c.lineTo(x,h-17)}c.stroke();
+ const cols=nodes.map((_,i)=>colorFor(i,p)),pp=new Array(N),world=new Array(N),visible=new Uint8Array(N),sel=by.get(s.selected),near=new Set(sel===undefined?[]:adjacent[sel]);let shown=0,actual=0;
+ const morphTarget=locs[st.form];for(let i=0;i<N;i++){const a=st.source[i],b=morphTarget[i],q=[mix(a[0],b[0],m),mix(a[1],b[1],m),mix(a[2],b[2],m)];world[i]=q;pp[i]=proj(q);if((p.filter==='All'||nodes[i].type===p.filter)&&(!p.neighbours||sel===undefined||i===sel||near.has(i))){visible[i]=1;shown++}}
+ const shellAlpha=p.shell?st.shell*(sel===undefined?1:.65):0;
+ const signals=[];let scaffoldDrawn=0,linkedDrawn=0;
+ if(shellAlpha>.01){const step=p.density==='full'||exporting?1:4;
+  if(p.material!=='particles'){
+   for(const f of streamlines){const A=projectShell(f.a),M=projectShell(f.m),B=projectShell(f.b),col=scaffoldColor(f.k,p),q=[A.x,A.y,M.x,M.y,B.x,B.y];strokeBatch(c,col,shellAlpha*(f.major?.29:.077),px*(f.major?.75:.40),q);if(p.signals&&f.major)signals.push({q,col,u:(tm*.00021+f.phase)%1,a:shellAlpha*.62,visual:true})}
+   for(const f of bundles){const A=projectShell(f.a),M=projectShell(f.m),B=projectShell(f.b),col=scaffoldColor(f.k,p),q=[A.x,A.y,M.x,M.y,B.x,B.y];strokeBatch(c,col,shellAlpha*(f.major?.17:.044),px*(f.major?.7:.38),q);if(p.signals&&f.major)signals.push({q,col,u:(tm*.00016+f.phase)%1,a:shellAlpha*.42,visual:true})}
+   for(const path of axisFibers){if(st.axis<.02)break;const col=scaffoldColor(12,p);let prev=proj(path[0]);for(let k=1;k<path.length;k+=2){const b=proj(path[k]),mid=proj(path[Math.max(0,k-1)]);strokeBatch(c,col,st.axis*shellAlpha*.12,px*.5,[prev.x,prev.y,mid.x,mid.y,b.x,b.y]);prev=b}}
+  }
+  if(p.material!=='surface'){
+   const amp=.031*(1-.7*st.axis);for(let j=0;j<PHASES;j++){const a=j*tau/PHASES;waveX[j]=amp*Math.sin(a+waveTime);waveY[j]=amp*.65*Math.sin(a+waveTime*.87);waveZ[j]=amp*.9*Math.cos(a-waveTime*.71)}
+   for(let k=0;k<scaffoldPacked.length;k++){const list=scaffoldPacked[k],col=scaffoldColor(k,p),wave=.85+.15*Math.sin(tm*.0012+k*.61),axis=st.axis;for(let j=0;j<list.length;j+=step*11){const x=mix(list[j],list[j+3],axis)+waveX[list[j+8]],y=mix(list[j+1],list[j+4],axis)+waveY[list[j+9]],z=mix(list[j+2],list[j+5],axis)+waveZ[list[j+10]];const rx=cosY*x-sinY*z,rz=sinY*x+cosY*z,ry=cosP*y-sinP*rz,depth=7/(7+(sinP*y+cosP*rz)*.48),bright=list[j+7]>.94,size=px*list[j+6]*depth*(bright?1.25:.86),intensity=shellAlpha*(bright?.88:.41)*wave;add(cx+rx*scale*depth,cy+ry*scale*depth,size,col,intensity);scaffoldDrawn++}}
+   if(st.axis>.02)for(let j=0;j<axisPoints.length;j+=step){const P=proj(axisPoints[j]);add(P.x,P.y,.55*px,scaffoldColor(j%12,p),shellAlpha*st.axis*.45)}
+  }
+ }
+ // Curves from the actual graph. No inferred or decorative edge can enter this loop.
+ if(s.edges){for(const e of indexedEdges){if(!visible[e.a]||!visible[e.b]||p.relation&&p.relation!=='All'&&e.type!==p.relation)continue;actual++;const A=pp[e.a],B=pp[e.b],focus=e.a===sel||e.b===sel,hot=focus||e.a===by.get(s.hover)||e.b===by.get(s.hover),col=focus?'#ffdfaa':p.linkColour==='type'?relationColors[e.type]||'#a5b8c5':cols[e.a];let q;
+  if(st.form==='flow'){const dy=(B.y-A.y)*.48;q=[A.x,A.y,A.x+(B.x-A.x)*.13,A.y+dy,B.x-(B.x-A.x)*.13,B.y-dy,B.x,B.y]}
+  else{const bend=(e.phase-.5)*Math.min(scale*.38,90);q=[A.x,A.y,(A.x+B.x)*.5+bend,(A.y+B.y)*.5-bend*.75,B.x,B.y]}
+  const alpha=hot?.60:sel!==undefined?.030:st.form==='flow'?.13:mode==='field'?.11:.082;
+  strokeBatch(c,col,alpha,px*(hot?1.05:.48),q);
+  if(p.signals&&(hot||e.phase<.085&&sel===undefined))signals.push({q,col,u:(tm*(hot?.00029:.00016)+e.phase)%1,a:hot?.96:.44,visual:false});
+ }}
+ flushPaths(c);
+ // Data clouds move with their parent objects through every layout. Fine motion is purely visual.
+ if(p.material!=='surface')for(let j=0,step=p.density==='full'||exporting?1:3;j<samples.length;j+=step){const a=samples[j],i=a.i;if(!visible[i])continue;const Q=world[i],gain=st.form==='flow'?.19:st.form==='clusters'?.75:1,breath=1+.11*Math.sin(tm*.0015+i*.073),P=proj([Q[0]+a.off[0]*gain*breath,Q[1]+a.off[1]*gain*breath,Q[2]+a.off[2]*gain*breath]);add(P.x,P.y,a.s*px*P.depth*clamp(s.zoom,.65,1.8),cols[i],a.a*(sel===undefined?1.38:i===sel||near.has(i)?1.8:.23)*(.82+.18*Math.sin(tm*.0014+i*.11)));linkedDrawn++}
+ if(g)flushGPU(c,w,h,g);else flushCPU(c,w,h);
+ c.save();c.globalCompositeOperation='lighter';
+ const projected=[],sectorsVisible=[];for(let i=0;i<N;i++){if(!visible[i])continue;const P=pp[i],n=nodes[i];if(P.x<-8||P.x>w+8||P.y<-8||P.y>h+8)continue;const hot=i===sel||s.hover===n.id,related=near.has(i),sector=n.type==='Sector',col=cols[i],brightness=hot?1:sel!==undefined&&!related?.34:sector?.95:.79;
+  const radius=px*(sector?2.2:n.type==='Employer'?.95:1.10)*clamp(s.zoom,.75,1.6)*P.depth;
+  if(sector||hot)halo(c,P.x,P.y,col,px*(hot?19:9+Math.min(12,Math.sqrt(members[cluster[i]]||1))),brightness*.70);
+  c.globalAlpha=brightness;c.fillStyle=hot?'#fff5e1':col;c.beginPath();c.arc(P.x,P.y,hot?3.2*px:radius,0,tau);c.fill();
+  if(sector){c.strokeStyle=col;c.globalAlpha=brightness*.48;c.lineWidth=.65*px;c.beginPath();c.arc(P.x,P.y,radius+3.4*px,0,tau);c.stroke();sectorsVisible.push({p:P,i})}
+  if(hot){c.strokeStyle='#e9f5f6';c.globalAlpha=.88;c.lineWidth=.7*px;c.strokeRect(P.x-6*px,P.y-6*px,12*px,12*px)}
+  projected.push({...P,node:n});
+ }
+ for(const e of signals)signal(c,e.q,e.u,e.col,e.a,px);c.restore();c.globalAlpha=1;
+ // Labels are collision-checked; semantic labels show actual employer counts per sector.
+ c.font=`${Math.round(10*px)}px "IBM Plex Mono",Consolas,monospace`;c.textBaseline='middle';c.textAlign='left';
+ let labels=projected.filter(P=>P.node.id===s.selected||P.node.id===s.hover);if(p.labels==='semantic'||p.labels==='sectors'){let budget=w<650?4:mode==='field'?15:7;for(const {i} of ranks.slice(0,p.labels==='sectors'?60:st.form==='flow'?Math.min(6,budget):budget)){const n=nodes[sectors[i]],q=projected.find(P=>P.node.id===n.id);if(q&&!labels.includes(q))labels.push(q)}}
+ const rects=[],labelHits=[],right=w-reserved-9;for(const P of labels){const n=P.node,i=by.get(n.id),focus=n.id===s.selected||n.id===s.hover,isSector=n.type==='Sector',col=cols[i],txt=n.label.length>30?n.label.slice(0,29)+'…':n.label,sub=isSector?fmt(employerCounts[cluster[i]]||0)+' employers':n.type.toUpperCase();const width=Math.max(c.measureText(txt).width,c.measureText(sub).width)+16*px,height=(focus||p.labels==='semantic')?32*px:18*px;let placed=null;
+  const left=mode==='mind'&&w>700?140:6;let candidates=[[13,-18],[-width-13,-18],[13,15],[-width-13,15],[4,-height-24],[4,26]];
+  if(mode==='mind'&&['anatomy','axis'].includes(st.form)&&!focus&&w>1050){const side=P.x<cx?-1:1,anchor=side<0?cx-scale*1.84-width:cx+scale*1.82;const dx=anchor-P.x;candidates=[[dx,-height/2],[dx,-height-18],[dx,18],[dx,-height*2-22],[dx,height+22],...candidates]}
+  for(const [dx,dy] of candidates){let x=clamp(P.x+dx,left,Math.max(left,right-width)),y=clamp(P.y+dy,30,h-height-26);if(rects.some(r=>x<r.x+r.w+4&&x+width+4>r.x&&y<r.y+r.h+3&&y+height+3>r.y))continue;placed={x,y,w:width,h:height};break}if(!placed)continue;rects.push(placed);labelHits.push({...placed,node:n});let{x,y}=placed;
+  c.strokeStyle=col+'80';c.lineWidth=.55*px;c.beginPath();c.moveTo(P.x,P.y);c.lineTo(x>P.x?x:x+width,y+height/2);c.stroke();c.fillStyle='#080c12ee';c.fillRect(x,y,width,height);c.strokeStyle=col+'78';c.strokeRect(x,y,width,height);c.fillStyle=col;c.fillRect(x,y,2*px,height);c.fillStyle='#e3eaf0';c.fillText(txt,x+8*px,y+10*px);if(height>20*px){c.font=`${Math.round(8*px)}px Consolas,monospace`;c.fillStyle='#9caeb9';c.fillText(sub,x+8*px,y+23*px);c.font=`${Math.round(10*px)}px "IBM Plex Mono",Consolas,monospace`}
+ }
+ if(st.form==='flow'){c.font=`${Math.round(9*px)}px Consolas,monospace`;c.fillStyle='#9baab5';for(let k=0;k<kinds.length;k++){const P=proj([-2.94,(k-2.5)*.65,0]);c.textAlign='right';c.fillText(kinds[k].toUpperCase(),Math.max(72,P.x-5),P.y-9)}c.textAlign='left'}
+ if(exporting)return;
+ s.projections=projected;s.labelProjections=labelHits;s.agentProjections=[];st.lastScene={...s};st.stats={form:st.form,objects:shown,edges:actual,samples:samples.length,shell:shell.length,scaffoldDrawn,linkedDrawn,triangles:0,renderer:g?'WebGL point sprites + Canvas graph':'Canvas raster point field',frameMs:performance.now()-start,clock:tm,transition:st.blend,projections:projected.length,signals:signals.filter(x=>!x.visual).length,scaffoldSignals:signals.filter(x=>x.visual).length};
+ if(mode==='mind'){get('cam-readout').textContent=s.zoom.toFixed(2)+'×';get('cortex-metrics').textContent=fmt(shown)+' records / '+fmt(actual)+' enabled links';get('cortex-renderer').textContent=st.stats.renderer.toUpperCase()+' / '+Math.round(st.stats.frameMs)+' MS';}
+ else{get('field-nodes').textContent=fmt(shown);get('field-link-count').textContent=fmt(actual);get('field-renderer').textContent=st.stats.renderer.toUpperCase()+' / '+Math.round(st.stats.frameMs)+' MS';}
 }
-let lastScene=null;
-function capture(){if(!lastScene)return;const out=document.createElement('canvas');out.width=3840;out.height=2160;const c=out.getContext('2d');const scene={...lastScene,panX:0,panY:0};const priorDensity=prefs.density;try{prefs.density='full';draw(scene,c,3840,2160,last,'',true)}finally{prefs.density=priorDensity}c.fillStyle='#aab8bc';c.font='24px monospace';c.fillText('ATLAS / NEURAL LATTICE  •  '+prefs.form.toUpperCase(),60,68);c.font='19px monospace';c.fillStyle='#85939c';c.fillText((lastStats?.objects??N).toLocaleString()+' OBJECTS / '+(lastStats?.edges??edges.length).toLocaleString()+' LINKS  •  PROCEDURAL SCAFFOLD',60,108);out.toBlob(blob=>{if(!blob)return;const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='ATLAS_Neural_Lattice_4K.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)},'image/png')}
-window.ATLAS_CORTEX={draw,preferences:prefs,stats:()=>lastStats,form:changeForm,capture};
+function capture(mode='mind'){const st=states[mode],p=mode==='field'?fieldPrefs:prefs;if(!st.lastScene)return;const out=document.createElement('canvas');out.width=3840;out.height=2160;const c=out.getContext('2d');draw({...st.lastScene,panX:0,panY:0},c,3840,2160,st.last||0,'',true);c.fillStyle='#d4e1e7';c.font='26px monospace';c.fillText('ATLAS / V14  •  '+titles[st.form],70,68);c.fillStyle='#9badb8';c.font='20px monospace';c.fillText(fmt(st.stats.objects)+' OBJECTS / '+fmt(st.stats.edges)+' STORED LINKS  •  '+(p.shell?'VISUAL SCAFFOLD + SOURCE GRAPH':'SOURCE GRAPH'),70,108);out.toBlob(blob=>{if(!blob)return;const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='ATLAS_V14_'+mode+'_4K.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)},'image/png')}
+function configure(){
+ if(innerWidth<700){get('cortex-controls').hidden=true;get('cortex-settings').setAttribute('aria-expanded','false')}
+ get('cortex-export').onclick=()=>capture();get('field-export').onclick=()=>capture('field');get('cortex-form').onchange=e=>changeForm(e.target.value);
+ for(const [id,key] of [['cortex-palette','palette'],['cortex-colour','colour'],['cortex-density','density'],['cortex-labels','labels'],['cortex-filter','filter'],['cortex-material','material']])get(id).onchange=e=>{prefs[key]=e.target.value;updateLegend()};
+ get('cortex-speed').oninput=e=>{prefs.speed=+e.target.value;get('cortex-speed-label').textContent=prefs.speed.toFixed(1)+'×'};
+ get('cortex-shell').onchange=e=>prefs.shell=e.target.checked;get('cortex-signals').onchange=e=>prefs.signals=e.target.checked;
+ get('cortex-settings').onclick=()=>{const a=get('cortex-controls');a.hidden=!a.hidden;get('cortex-settings').setAttribute('aria-expanded',String(!a.hidden))};
+ function search(id,result){get(id).addEventListener('keydown',e=>{if(e.key!=='Enter')return;const n=window.ATLAS_NEURAL.find(e.target.value,1)[0];if(n){if(id==='field-search'){get('type-filter').value='All';window.ATLAS_NEURAL.setFilter('All')}else{prefs.filter='All';get('cortex-filter').value='All'}window.ATLAS_NEURAL.selectNode(n)}get(result).textContent=n?'Selected / '+n.label:'No matching object'})}
+ search('cortex-search','cortex-search-result');search('field-search','field-search-result');
+ get('cortex-clear').onclick=()=>{prefs.filter='All';get('cortex-filter').value='All';window.ATLAS_NEURAL.clearMindSelection();get('cortex-search-result').textContent='Selection cleared'};
+ get('field-clear').onclick=()=>{window.ATLAS_NEURAL.clearFieldSelection();get('field-search-result').textContent='Selection cleared'};
+ get('field-relations').onchange=e=>fieldPrefs.relation=e.target.value;get('field-labels').onchange=e=>fieldPrefs.labels=e.target.value;get('field-neighbours').onchange=e=>{fieldPrefs.neighbours=e.target.checked;if(e.target.checked&&!window.ATLAS_NEURAL.getSelected())get('field-search-result').textContent='Select an object to isolate its direct links'};get('field-signals').onchange=e=>fieldPrefs.signals=e.target.checked;
+ get('field-palette').onchange=e=>fieldPrefs.palette=e.target.value;get('field-link-colour').onchange=e=>fieldPrefs.linkColour=e.target.value;get('field-speed').oninput=e=>{fieldPrefs.speed=+e.target.value;get('field-speed-label').textContent=fieldPrefs.speed.toFixed(1)+'×'};for(const o of get('field-relations').options){const value=o.value;o.value=value;const n=value==='All'?indexedEdges.length:indexedEdges.filter(e=>e.type===value).length;o.textContent=value.replaceAll('_',' ')+' · '+fmt(n)}
+ const box=get('cortex-legend');for(const k of kinds){const row=document.createElement('div');row.className='cx-key';const sw=document.createElement('i'),name=document.createElement('span'),count=document.createElement('b');sw.dataset.kind=k;name.textContent=k;count.textContent=fmt(counts[k]);row.append(sw,name,count);box.append(row)}updateLegend();
+ const list=get('field-breakdown');for(const k of kinds){const row=document.createElement('div');row.className='cx-key';const sw=document.createElement('i'),name=document.createElement('span'),count=document.createElement('b');sw.style.background=palettes.spectrum[kinds.indexOf(k)];name.textContent=k;count.textContent=fmt(counts[k]);row.append(sw,name,count);list.append(row)}
+}
+function updateLegend(){document.querySelectorAll('#cortex-legend i').forEach(x=>x.style.background=prefs.colour==='sector'?'#a3b0b6':palettes[prefs.palette][kinds.indexOf(x.dataset.kind)])}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',configure);else configure();
+window.ATLAS_CORTEX={draw,preferences:prefs,fieldPreferences:fieldPrefs,stats:(mode='mind')=>states[mode].stats,form:changeForm,capture};
 })();

@@ -6,3 +6,20 @@
 /* Precision viewing: remove the oversized stage furniture and keep the focus on the surface. */
 #screen-mind .neural-viewport{background:#020304}#screen-mind .cx-overlay{top:18px}#screen-mind .cx-controls{background:#090c0ef2;box-shadow:none;border-color:#263037}#screen-mind .cx-controls select{background:#0a0f12;border-color:#27343b}#screen-mind .agent-dock{gap:8px}#screen-mind .agent-chip{min-height:34px;background:#0a1116}#screen-mind .cx-legend{bottom:40px}#screen-mind .field-toolbar #cortex-export{margin-left:auto}#screen-mind .cx-overlay strong{color:#d2dde1;letter-spacing:.10em}#screen-mind .node-caption{background:#030608b0;border:0}
 #screen-mind .cx-controls{width:220px}#screen-mind .cx-controls label{grid-template-columns:1fr 127px}#screen-mind .cx-controls .cx-check{display:flex}@media(max-width:600px){#screen-mind .cx-controls{width:158px}#screen-mind .cx-controls label{grid-template-columns:1fr 78px}}
+/* V14 / technical visual language, independent analytical workspace */
+#screen-mind .neural-viewport,#screen-field .neural-viewport{background:#020405;isolation:isolate}
+#screen-field .screen-vignette{background:none;pointer-events:none}
+#screen-field .field-toolbar{gap:8px}
+#screen-field .field-controls{width:212px;right:14px;top:18px;max-height:calc(100% - 48px)}
+#screen-field .field-controls label{grid-template-columns:1fr 115px}
+#screen-field .field-controls .cx-check{display:flex}
+#screen-field .field-legend{left:18px;bottom:46px;pointer-events:none}
+.field-readout{left:18px;bottom:12px;font:9px var(--mono);color:#758894;pointer-events:none}
+#screen-mind .cx-overlay strong{font-size:12px;letter-spacing:.08em;color:#deebf0}
+#screen-mind .cx-controls,#screen-field .cx-controls{background:#080d12ed;border-color:#33434d;box-shadow:0 9px 28px #0007}
+#screen-mind .cx-controls{max-height:calc(100% - 32px);gap:7px}
+#screen-mind .cx-controls label,#screen-field .cx-controls label{color:#b0bec7}
+#screen-field button[aria-pressed="true"]{border-color:#6f95a1;color:#cfe4ea;background:#13212a}
+#screen-field .field-toolbar #field-export{margin-left:auto}
+#screen-mind .neural-footer .agent-chip:hover{border-color:#82a8b5;background:#12212a}
+@media(max-width:700px){#screen-field .field-controls{width:180px;right:6px;top:7px}#screen-field .field-controls label{grid-template-columns:1fr 91px}#screen-field .field-legend{left:8px;bottom:30px}#screen-field .field-readout{font-size:7px;left:8px;bottom:8px}#screen-mind .cx-controls{max-height:calc(100% - 20px)}}

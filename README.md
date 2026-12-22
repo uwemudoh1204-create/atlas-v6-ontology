@@ -1,3 +1,26 @@
+# ATLAS V14.0 — Kinetic Intelligence
+
+## Current release: The Mind and Ontology
+
+- The two workspaces share a source-linked renderer while keeping independent layout, selection, camera, palette, motion and filter settings. All 2,107 objects, 2,462 stored relationships, 1,000 employers and 60 industries are unchanged. The existing Orbital Universe renderer and its assets are unchanged.
+- Five Mind forms: Neural Silhouette, Neural Axis, Sector Constellation, Relationship Ribbons and Radial Relationships. Choose a form in View Settings to interpolate the real record positions. The separate Ontology workspace offers clusters, radial and ribbon layouts with no decorative scaffold.
+- The default Fine silhouette contains 85,000 visual structural points and 21,009 record-linked micro-particles; additional selectable record markers are separate. The scaffold is a visual metaphor, not extra research. Long decorative filaments and animation signals are not new graph edges or live agent execution. Use Structural Scaffold and Travelling Signals to hide the illustrative effects. Actual stored links are controlled by Filaments/Links.
+- The Ontology offers typed relationship filtering (including all 377 HAS_PATHWAY links), industry/relationship colours, a selected-neighbourhood mode, class filtering, and search. Click actual points or semantic labels to inspect their source-linked records. Relationship Ribbons position records by object type. Search resets the object-class filter so the chosen record remains visible.
+- Drag rotates; Shift+drag pans; scroll zooms. Use arrow keys and +/- on the focused canvas, 0 to reset. Motion Off freezes motion. Reduced density and reduced-motion system preference are supported. Use 4K Capture for a fresh 3840 × 2160 PNG (not an upscaled screenshot).
+- The software raster compositor batches subpixel particles into one image buffer. An optional WebGL point-sprite path is included, with Canvas graph drawing; it is not a verified end-to-end native 3D engine. WebGL could not initialise in isolated Chromium here. The Canvas fallback was tested. Sample full-density frame CPU times in that environment were about 17–20 ms during an earlier optimisation pass, with variation by viewport and load; no guaranteed frame rate.
+
+## Open / deploy
+
+Extract the ZIP completely and double-click index.html. Choose The Mind or Ontology. Under View Settings choose Spectrum, Fine density, and enable Travelling Signals. Try each layout and Immersive mode. Upload only the GitHub package to a public repository. The private full AI package preserves the existing local Python server and startup scripts; it requires your own private API configuration. No live AI or external imagery service has been connected or verified by this release.
+
+## Verification
+
+All 12 existing backend regression tests pass. Isolated Chromium tests verified the full dataset counts, layout morphs, 85,000 scaffold samples, motion pause, 4K export, reduced density, relationship filters, Palantir search and its neighbourhood, employer filtering, navigation and mobile view. Final full browser run was interrupted after capturing the main layouts; targeted desktop and mobile checks completed separately without JavaScript errors. Live site navigation is blocked in the test environment, so this is not a production deployment test. Screenshots and the accompanying motion preview were captured from the actual software renderer; no concept image is part of the build. The Orbital/data/backend files were checked byte-for-byte against V13.9 HD.
+
+---
+
+## Historical release notes (superseded where conflicting)
+
 # ATLAS V13.9 HD — Neural Lattice
 
 ## HD particle update

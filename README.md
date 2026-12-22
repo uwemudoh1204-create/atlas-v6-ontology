@@ -1,4 +1,4 @@
-# ATLAS V13 / ORBITAL INTELLIGENCE
+# ATLAS V13.1 / CELESTIAL INTELLIGENCE
 
 22 December 2026 · UK-first career and commercial research workspace.
 
@@ -20,7 +20,15 @@ py server.py
 
 Or set the key first and run `START_ATLAS_WINDOWS.bat` from this directory. Open the localhost address printed by the server; the backend is local-only by default. Use API CONNECTION / TEST CONNECTION if necessary. The chat composer remains visible in all workspaces. Local graph mode is not general-purpose AI; real AI and external extraction require connectivity and valid credentials. The optional existing Google Places integration requires Google API configuration; source-attributed office imagery is not complete. A city-centre map point does not identify a building. Full-stack deployment to the public internet is **not supported securely as-is**: add authentication, rate limits, HTTPS, managed secrets, hardened fetch egress and per-user database isolation first. Never expose a local development server to the public Internet.
 
-## What's changed
+## V13.1 — Celestial visual and analytical engine
+
+- Orbit mode uses original, pre-rendered procedural planetary materials with moving longitude, physically inspired illumination/atmospheric rims, and a bent-ray accretion visual. The sky, accretion disk, and illustrative orbital paths are not astronomical measurements or live data. The core is a visual metaphor.
+- **View / Orbital** switches to **View / Network**. At the unfiltered root with Members on, Network places all 1,060 source objects and connects 1,289 stored relationships. 611 employer points, 22 sector hubs, and 427 programme, office and evidence objects. Cluster membership and root-to-sector navigation are a directory projection. The latter is not an extra stored relationship. Imported unclassified records have no fabricated source links. Filters can reduce displayed objects and links. Sector body size scales with employer count, other objects with link degree (bounded for usability). Point colours distinguish sector and record type; paths and animation are visual navigation aids, not live agent traffic.
+- Drag rotates the perspective projection; Shift+drag pans; mouse wheel zooms to cursor. Touch drag pans. **Motion** pauses/resumes; speed is 0.5–4×. Hover freezes orbital positions to facilitate selection; visual surface animation continues. **Beams** and **Members** toggle layers; **Expand** makes a larger workspace. Select a hub, member point or navigation beam; the accessible list remains a second way to navigate. Coverage readouts derive from existing recorded pathways, not vacancy availability.
+- Implemented with Canvas 2D perspective projection and offline pre-rendered sprite assets, not a WebGL physics simulator. All visual assets are bundled in `celestial-assets.js`; no remote visual asset dependency. The full edition includes optional regeneration scripts in `tools/` (numpy, scipy, Pillow and numba needed only if regenerating). Run surfaces first, then core. The runtime has no new dependencies.
+- No changes to the V13 dataset, local-storage key, map/AI backend, licensing, or billing. Real AI and external photos still need configuration. Keep the private full edition off the public repository. Existing browser data remains origin-dependent.
+
+## What's changed in V13
 
 - New orbital visual layer with clickable relationship beams and planets, sector hierarchy, motion controls, zoom, pan, directory, accessible button navigation, source details and route filtering. Stellar ambience is decorative; branch records and sector member dots reflect the catalogue. Existing Mind, Ontology, GeoGrid, Corpus, Ingest and ULTRON remain available.
 - 611 employer records (95 added), 22 sectors, 246 programme records (228 added), 138 evidence records and 43 office objects. Total 1,060 objects, 1,289 graph relationships. 43 office-directory entries. Removed the personal targeting heuristic from the public catalogue. Historical catalogue classifications and new research classifications are not independently comprehensive.
@@ -52,3 +60,7 @@ V13 is a prototype, not a paid SaaS service. Prioritise: (1) authenticated priva
 ## Validation
 
 11 inherited Python tests pass. Isolated Chromium render tests passed for graph initialisation, navigation, employer/programme inspection, route filter, typing box visibility, notes and import preview/commit, and 3,000-row staging. Browser navigation to real local files/HTTP was blocked by the test environment, so rendering used inlined assets and simulated browser storage; live-map and real provider connectivity were not tested. Network services are optional and require user setup. Source data and its application are not guaranteed complete or error-free.
+
+## V13.1 validation
+
+Isolated Chromium tests: animation position changes, pause, network object/relationship counts, sector and navigation-beam selection, rotation and zoom, expand, search, pathway filtering, notes, CSV intake, and navigation between Mind, map and Universe with the chat composer present. Backend regression tests retained. External services and normal deployed site not verified.

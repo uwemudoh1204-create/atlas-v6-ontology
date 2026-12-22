@@ -54,7 +54,7 @@ def place_photo_lookup(office_id):
     office=next((row for row in directory if row.get('id')==office_id),None)
     if office is None:raise ValueError('Office ID not in the source-backed directory.')
     query=' '.join([office.get('company',''),office.get('address',''),office.get('city',''), 'United Kingdom'])[:230]
-    fields='places.id,places.displayName,places.formattedAddress,places.googleMapsUri,places.photos'
+    fields='places.id,places.displayName,places.formattedAddress,places.googleMapsUri,places.photos,places.googleMapsLinks'
     request=urllib.request.Request('https://places.googleapis.com/v1/places:searchText',
         data=json.dumps({'textQuery':query,'languageCode':'en','regionCode':'GB','pageSize':5}).encode(),
         headers={'X-Goog-Api-Key':GOOGLE_MAPS_API_KEY,'X-Goog-FieldMask':fields,
@@ -63,7 +63,7 @@ def place_photo_lookup(office_id):
         hits=json.load(response).get('places',[])
     if not isinstance(hits,list):hits=[]
     from_office=str(office.get('address',''))
-    from_postcode=re.search(r'[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}',from_office,re.I)
+    from_postcode=re.search(r'\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b',from_office,re.I)
     expected_postcode=re.sub(r'\s+','',from_postcode.group(0).upper()) if from_postcode else None
     company_tokens={x for x in re.findall(r'[a-z0-9]+',office['company'].lower()) if len(x)>3}
     city=str(office.get('city','')).lower()
@@ -95,9 +95,9 @@ def place_photo_lookup(office_id):
         photos.append({'type':'UNCLASSIFIED','url':image_url,
             'label':'Photo on '+hit.get('displayName',{}).get('text',office['company'])+' place listing',
             'publisher':'Google Maps'+(' · '+authors if authors else ''),
-            'source':hit.get('googleMapsUri') or 'https://www.google.com/maps/search/?api=1&query='+urllib.parse.quote(query),
+            'source':photo.get('googleMapsUri') or hit.get('googleMapsLinks',{}).get('photosUri') or hit.get('googleMapsUri') or 'https://www.google.com/maps/search/?api=1&query='+urllib.parse.quote(query),
             'scope':'PLACE PHOTO / BUILDING OR BUSINESS NOT INDEPENDENTLY VERIFIED',
-            'attributions':attr,'copyright':'Google Maps photos: publisher terms, author attribution and no caching.'})
+            'attributions':attr,'attributionText':authors,'copyright':'Google Maps photos: publisher terms, author attribution and no caching.'})
     return {'office_id':office_id,'match_status':'NAME_CITY_POSTCODE_MATCH',
        'place_name':hit.get('displayName',{}).get('text'), 'place_address':hit.get('formattedAddress'),
        'source':hit.get('googleMapsUri'), 'photos':photos,
@@ -510,7 +510,17 @@ class APIHandler(BaseHTTPRequestHandler):
             'Do not expose hidden reasoning or chain of thought. Suggested actions require user approval.'
         )
         input_text='RECENT CONVERSATION:\n'+json.dumps(valid_history,ensure_ascii=False)[:12000]+'\n\nCURRENT QUESTION:\n'+prompt+'\n\nONTOLOGY / SOURCES:\n'+json.dumps(context,ensure_ascii=False)[:20000]
-        body={'model':OPENAI_MODEL,'instructions':instruction,'input':input_text, 'stream':True,'store':False,'max_output_tokens':1500}
+        depth = str(data.get('reasoning_effort') or 'balanced').lower()
+        if depth not in ('quick', 'balanced', 'deep'):
+            depth = 'balanced'
+        depth_instruction = {
+            'quick': 'Give a clear concise response unless the question needs nuance.',
+            'balanced': 'Provide a thorough but efficient response with useful structure.',
+            'deep': 'Take care to examine assumptions, trade-offs, and uncertainty, presenting an organised, detailed answer.'
+        }[depth]
+        body={'model':OPENAI_MODEL,'instructions':instruction+'\nRESPONSE DEPTH: '+depth_instruction,'input':input_text, 'stream':True,'store':False,'max_output_tokens':(850 if depth=='quick' else 1700 if depth=='balanced' else 2700)}
+        if OPENAI_MODEL.startswith(('gpt-5','gpt-6','o1','o3','o4')):
+            body['reasoning']={'effort':{'quick':'low','balanced':'medium','deep':'high'}[depth]}
         self._stream_event('status',agent='SYNTHESIS',message='Streaming response from configured language model')
         req=urllib.request.Request('https://api.openai.com/v1/responses',data=json.dumps(body).encode(),headers={'Content-Type':'application/json','Authorization':'Bearer '+OPENAI_API_KEY},method='POST')
         answer=[]
@@ -554,14 +564,14 @@ class APIHandler(BaseHTTPRequestHandler):
             if not self._allowed():return
             if route=='/api/health':
                 with DB_LOCK,db() as cx: num=cx.execute('SELECT COUNT(*) FROM records').fetchone()[0]
-                self._send(200,{'ok':True,'service':'ATLAS ULTRON API','version':'12.1','ai_connected':bool(OPENAI_API_KEY),'model':OPENAI_MODEL if OPENAI_API_KEY else None,'database':'sqlite','saved_records':num,'public_company_discovery':True,'optional_brave_search':bool(os.environ.get('BRAVE_SEARCH_API_KEY')),'place_photos_configured':bool(GOOGLE_MAPS_API_KEY),'time':now(),'privacy':'Local backend; online AI requires server configuration.'});return
+                self._send(200,{'ok':True,'service':'ATLAS ULTRON API','version':'13.0','ai_connected':bool(OPENAI_API_KEY),'model':OPENAI_MODEL if OPENAI_API_KEY else None,'database':'sqlite','saved_records':num,'public_company_discovery':True,'optional_brave_search':bool(os.environ.get('BRAVE_SEARCH_API_KEY')),'place_photos_configured':bool(GOOGLE_MAPS_API_KEY),'time':now(),'privacy':'Local backend; online AI requires server configuration.'});return
             if route=='/api/records':
                 with DB_LOCK,db() as cx: items=[dict(r) for r in cx.execute('SELECT * FROM records ORDER BY id DESC LIMIT 300')]
                 for item in items:item['payload']=json.loads(item['payload'])
                 self._send(200,{'records':items});return
             self._send(404,{'error':'Unknown API route'});return
         rel=route.lstrip('/') or 'index.html'
-        public_assets={'index.html','v12.css','v12.js','engine.js','atlas-data.js','atlas-offices.js','favicon.svg','assets/uk-geography.svg','data/ontology_public.json'}
+        public_assets={'index.html','v12.css','v12.js','engine.js','atlas-data.js','atlas-offices.js','favicon.svg','assets/uk-geography.svg','data/ontology_public.json','ultron-dialogue.css','ultron-dialogue.js','universe.css','universe.js'}
         if rel not in public_assets:
             self._send(404,{'error':'Not found'});return
         file=(ROOT/rel).resolve()
@@ -659,7 +669,7 @@ def main():
         raise SystemExit('Refusing public bind without ATLAS_ACCESS_TOKEN. Set a long random token first.')
     with db():pass
     http=ThreadingHTTPServer((HOST,PORT),APIHandler)
-    print('ATLAS Mind Core V12 running at http://'+HOST+':'+str(PORT))
+    print('ATLAS ULTRON Dialogue V12.3 running at http://'+HOST+':'+str(PORT))
     if HOST in ('127.0.0.1', 'localhost') and os.environ.get('ATLAS_NO_BROWSER') != '1':
         threading.Timer(1.3, lambda: webbrowser.open('http://127.0.0.1:'+str(PORT)+'/')).start()
     print('AI gateway:', 'configured (server-side)' if OPENAI_API_KEY else 'not configured — local ontology reasoning still available')

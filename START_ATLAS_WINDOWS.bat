@@ -1,9 +1,9 @@
 @echo off
 cd /d "%~dp0"
-title ATLAS V12 - MIND CORE
+title ATLAS V13 - ORBITAL INTELLIGENCE
 color 0B
 echo =====================================================
-echo    ATLAS V12 / ULTRON MIND CORE
+echo    ATLAS V13 / ORBITAL INTELLIGENCE
 echo    Private local intelligence service
 echo =====================================================
 echo.

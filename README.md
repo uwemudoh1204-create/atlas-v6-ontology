@@ -1,3 +1,24 @@
+# ATLAS V13.7 — Cortex Intelligence
+
+## This release
+
+- The Mind uses a deterministic three-dimensional point-cloud projection, with an original anatomical silhouette, fine particle density, subtle animated illumination, rotation and zoom. It is a visual metaphor, not an anatomical simulator or conscious agent.
+- Anatomical, sector-cluster and relationship-flow forms interpolate the actual 2,107 objects through three layouts. Every selectable record is from the corpus; all 2,462 stored links are available when filters and filaments are enabled. The anatomical scaffold and 21,009 record-linked micro samples are visual density only; there are 25,500 scaffold samples at high density, not extra data. No fake edges were added.
+- View Settings offers four palettes, colour by object class/industry, type filter, density, sector labels, animation speed, scaffold toggle, and object search (Enter selects the best match). Select a point to open its existing dossier. Clear Selection clears Mind highlighting. Drag rotates, wheel zooms; flow is a flat analytical view. Use Motion Off or system reduced-motion preference to pause; settings collapse on narrow screens. The six agent modules remain available in the footer and ULTRON Chat remains in the header.
+- The previous Universe, Ontology, Map, Companies, Research and private backend are retained. No employer, career-pathway or office records added/removed. New renderer files are served by the private server allowlist.
+
+## Open
+
+Extract the complete ZIP and open `index.html`; choose **The Mind**. Try Form → Relationship flow or Sector clusters; try Palette → Verdant. Use Immersive and hide View Settings for the cleanest view. Full AI edition uses `START_ATLAS_WINDOWS.bat` with your own privately configured API credentials. Upload only the GitHub edition to a public repository.
+
+## Verification and limitations
+
+Isolated Chromium browser checks (external requests blocked) verified the 2,107 records / 2,462 relationships, all three layout transitions, palette, employer filter, Palantir selection, animation pause, settings visibility, Universe navigation, office gallery opening, company dossier and mobile navigation. No JavaScript errors reported. All 12 backend regression tests passed, including static serving of cortex.js and cortex.css. The data files are unchanged. The renderer uses Canvas 2D with spatial perspective, not native GPU 3D. No measured production FPS, live AI, external images or map service verification. No new API credentials or website deployment included. The visual assessment is subjective.
+
+---
+
+## Previous release documentation (historical)
+
 # ATLAS V13.6 — Cinematic Intelligence
 
 ## This release

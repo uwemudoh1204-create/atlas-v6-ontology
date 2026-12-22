@@ -570,14 +570,14 @@ class APIHandler(BaseHTTPRequestHandler):
             if not self._allowed():return
             if route=='/api/health':
                 with DB_LOCK,db() as cx: num=cx.execute('SELECT COUNT(*) FROM records').fetchone()[0]
-                self._send(200,{'ok':True,'service':'ATLAS ULTRON API','version':'13.6','ai_connected':bool(OPENAI_API_KEY),'model':OPENAI_MODEL if OPENAI_API_KEY else None,'database':'sqlite','saved_records':num,'public_company_discovery':True,'optional_brave_search':bool(os.environ.get('BRAVE_SEARCH_API_KEY')),'place_photos_configured':bool(GOOGLE_MAPS_API_KEY),'time':now(),'privacy':'Local backend; online AI requires server configuration.'});return
+                self._send(200,{'ok':True,'service':'ATLAS ULTRON API','version':'13.7','ai_connected':bool(OPENAI_API_KEY),'model':OPENAI_MODEL if OPENAI_API_KEY else None,'database':'sqlite','saved_records':num,'public_company_discovery':True,'optional_brave_search':bool(os.environ.get('BRAVE_SEARCH_API_KEY')),'place_photos_configured':bool(GOOGLE_MAPS_API_KEY),'time':now(),'privacy':'Local backend; online AI requires server configuration.'});return
             if route=='/api/records':
                 with DB_LOCK,db() as cx: items=[dict(r) for r in cx.execute('SELECT * FROM records ORDER BY id DESC LIMIT 300')]
                 for item in items:item['payload']=json.loads(item['payload'])
                 self._send(200,{'records':items});return
             self._send(404,{'error':'Unknown API route'});return
         rel=route.lstrip('/') or 'index.html'
-        public_assets={'index.html','v12.css','v12.js','engine.js','atlas-data.js','atlas-offices.js','favicon.svg','assets/uk-geography.svg','data/ontology_public.json','ultron-dialogue.css','ultron-dialogue.js','universe.css','universe.js','celestial-assets.js','workspace.css','workspace.js','company-intelligence.js','company-profiles.js','company-intelligence.css','data/company_intelligence.json','spectral-renderer.js','spectral.css','cinematic.css','assets/spectral-sky.webp'}
+        public_assets={'index.html','v12.css','v12.js','engine.js','atlas-data.js','atlas-offices.js','favicon.svg','assets/uk-geography.svg','data/ontology_public.json','ultron-dialogue.css','ultron-dialogue.js','universe.css','universe.js','celestial-assets.js','workspace.css','workspace.js','company-intelligence.js','company-profiles.js','company-intelligence.css','data/company_intelligence.json','spectral-renderer.js','spectral.css','cinematic.css','cortex.css','cortex.js','assets/spectral-sky.webp'}
         if rel not in public_assets:
             self._send(404,{'error':'Not found'});return
         file=(ROOT/rel).resolve()

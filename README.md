@@ -1,3 +1,13 @@
+# ATLAS V13.9 HD — Neural Lattice
+
+## HD particle update
+- Exactly 85,000 structural points in the full-density Neural Silhouette, plus 21,009 record-linked micro particles and 2,107 selectable object markers. The two particle layers total 106,009 before markers. Neural Axis retains additional branch samples. Reduced density and Filaments only intentionally display fewer particles; other layouts do not display the silhouette scaffold.
+- Original geometry, particle positions and seeded ontology layout are preserved. Supplemental particles are slightly finer so the silhouette remains transparent. No data or relationships have been added or removed.
+- Fine is the default; use View Settings → Density → Reduced if animation is slow. 4K capture uses full density. No live AI connection or production GPU performance verification is included.
+
+## Current release
+The Mind is now an original transparent, brain-inspired point volume with no solid anatomical mesh. It has four layouts: Neural silhouette, Neural axis, Sector clusters and Relationship flow. Three material modes offer points + filaments, point cloud or filaments only. The structural scaffold is illustrative, not extra research or biological anatomy. All 2,107 ontology records and 2,462 source relationships remain unchanged. Background scaffold does not represent data, while actual nodes and their record-linked samples follow ontology layouts and can be selected. 4K Capture produces a 3840 × 2160 PNG. The Mind uses Canvas spatial projection, not the previous native WebGL mesh renderer; hardware performance varies. Open index.html, choose The Mind and View Settings. Full AI requires an independently configured private backend; it is not connected by this update. The previous release notes below are historical, and earlier surface/mesh descriptions are superseded.
+
 # ATLAS V13.8 — Cortex / Precision
 
 ## This release

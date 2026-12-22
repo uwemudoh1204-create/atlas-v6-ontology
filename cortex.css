@@ -5,3 +5,4 @@
 
 /* Precision viewing: remove the oversized stage furniture and keep the focus on the surface. */
 #screen-mind .neural-viewport{background:#020304}#screen-mind .cx-overlay{top:18px}#screen-mind .cx-controls{background:#090c0ef2;box-shadow:none;border-color:#263037}#screen-mind .cx-controls select{background:#0a0f12;border-color:#27343b}#screen-mind .agent-dock{gap:8px}#screen-mind .agent-chip{min-height:34px;background:#0a1116}#screen-mind .cx-legend{bottom:40px}#screen-mind .field-toolbar #cortex-export{margin-left:auto}#screen-mind .cx-overlay strong{color:#d2dde1;letter-spacing:.10em}#screen-mind .node-caption{background:#030608b0;border:0}
+#screen-mind .cx-controls{width:220px}#screen-mind .cx-controls label{grid-template-columns:1fr 127px}#screen-mind .cx-controls .cx-check{display:flex}@media(max-width:600px){#screen-mind .cx-controls{width:158px}#screen-mind .cx-controls label{grid-template-columns:1fr 78px}}

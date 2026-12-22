@@ -1,3 +1,25 @@
+# ATLAS V13.8 — Cortex / Precision
+
+## This release
+
+- Replaces the sphere-and-tapered-body scaffold with an original, folded two-hemisphere cortical sculpture, a cerebellum and brainstem. It has 77,248 surface triangles and 144,000 surface samples with lighting normals and depth testing. It is a procedural visual metaphor, not an MRI-derived reconstruction, biological simulation or conscious AI.
+- Three material modes: Hybrid (shaded mesh with point overlay), Point cloud, and Surface. All three existing data layouts (Cortical, Sector clusters, Relationship flow) remain. The original video is a design reference; no footage or third-party geometry is embedded. Brain-mesh downloads were unavailable in the build environment.
+- A native WebGL path is implemented for the cortical sculpture with a depth-tested software 3D renderer as fallback. The readout displays the active renderer and last frame's CPU duration. Fine density uses the full mesh; Reduced uses a simpler software mesh and fewer samples. 4K Capture renders a fresh 3840 × 2160 PNG from the current orientation, centred and at Fine density, independent of browser display resolution. It does not upscale a screenshot.
+- All 1,000 employers, 60 industries, 377 pathways, 2,107 graph objects and 2,462 graph edges are unchanged. The 21,009 record-linked micro samples and 144,000 scaffold samples are visual representations, not additional ontology records. Anatomy has no biological meaning for data classification. The selected record and its source links remain inspectable.
+- The previous Universe, Ontology, Map, Companies, Research, chat, agent controls and private backend are retained. Live AI remains unconnected unless you configure it privately.
+
+## Open
+
+Extract the complete ZIP and open `index.html`, then **The Mind**. Use **View Settings → Material → Hybrid / Point cloud / Surface**. Drag to rotate, wheel to zoom, and **Immersive** to expand. Pause motion and use **4K Capture** for a native-resolution PNG. If animation is slow in software mode, select Density → Reduced. Full AI edition uses `START_ATLAS_WINDOWS.bat` with your private credentials; upload only the GitHub edition to a public repository.
+
+## Verification and limitations
+
+Isolated Chromium tests (external requests blocked) cover dataset and relationship counts, all three layouts, material switching, palette, employer filtering, Palantir selection, pause, settings visibility, 4K PNG download, Universe navigation, office gallery and company dossier; mobile layout checked. Twelve backend regression tests pass. WebGL could not initialise in the test environment, so the hardware path is implemented but not end-to-end validated. The supplied screenshots use the software renderer; a measured example frame in that environment took about 99 ms at 1440 × 900, not a guarantee of fluid animation. The current form is a stylised anatomical sculpture rather than a medically accurate photorealistic model. No independently measured aesthetic score, live AI verification or deployment included.
+
+---
+
+## Historical release notes
+
 # ATLAS V13.7 — Cortex Intelligence
 
 ## This release

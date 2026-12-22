@@ -45,7 +45,7 @@ class TestAPI(unittest.TestCase):
         self.assertFalse(any(n['type'] in ('Candidate','Contact','Placement','Application') for n in d['nodes']))
     def test_health(self):
         status,text=self.req('/api/health')
-        self.assertEqual(status,200);self.assertEqual(json.loads(text)['version'],'13.7')
+        self.assertEqual(status,200);self.assertEqual(json.loads(text)['version'],'13.8')
     def test_rendering_assets_are_served(self):
         for asset in ('spectral-renderer.js','spectral.css','cinematic.css','cortex.css','cortex.js','universe.js','engine.js'):
             status,body=self.req('/'+asset)

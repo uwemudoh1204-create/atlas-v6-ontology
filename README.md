@@ -1,58 +1,54 @@
-# ATLAS V12.3 — ULTRON Dialogue
+# ATLAS V13 / ORBITAL INTELLIGENCE
 
-## What this update fixes
+22 December 2026 · UK-first career and commercial research workspace.
 
-In V12.2, the conversation was trapped in a narrow right column and the message composer disappeared when you switched to Geospatial, Corpus or Ingest. V12.3 makes ULTRON **visible, typable and persistent** throughout the workbench.
+## Launch (Windows)
 
-- **Visible conversation:** a wider inspector with 14 px readable messages and a proper chat interface.
-- **Persistent input:** the textarea remains in the right-hand conversation panel on every workspace, including the map.
-- **One-click full chat:** **ULTRON CHAT** in the top bar opens the conversation and expands it. **EXPAND / COMPACT** controls its width. On mobile the chat opens automatically; use the panel hide button to see the map.
-- **Keyboard:** click the large message field, type, **Enter** to send, **Shift+Enter** for a new line. **Ctrl+K** focuses the composer. **Ctrl+/** opens expanded chat.
-- **Conversation controls:** Send, Stop during a streamed model reply, New conversation, and Export conversation (.txt). Messages are restored from **sessionStorage within the same browser tab/session**; they are not published to GitHub.
-- **Depth settings:** **Quick, Balanced, Deep Analysis**. For reasoning-capable models the backend sends a reasoning-effort setting; for other models it uses answer-length/depth instructions. Deep mode may use more tokens and cost more. The activity timer reports actual elapsed response time, not a fabricated thought process.
-- **Clear connected-mode status:** without a model key the app uses local research data only. It does not invent answers to arbitrary general questions.
-- **Preserved features:** ontology Mind, employer research, source inspection, GeoGrid with source-aware office media, and optional Google Places photo integration.
+1. Extract the ZIP into a normal folder. Double-click `index.html` for the offline-first website. **Do not open it from inside the ZIP.**
+2. Click **UNIVERSE**. Select a planet or its beam. Sector → organisation → programme, evidence or office. Parent/Core returns up the hierarchy. Search and filter by pathway. Use Expand for the large canvas; use ULTRON CHAT to expand the conversational panel.
+3. To publish, upload the *website edition's* extracted files to the root of the existing public GitHub Pages repository, commit, check Actions and refresh the deployed page. Do not upload the full AI edition, backups, credentials, or private exports.
 
-## Run the public website edition
+## Real AI and photos (full edition only)
 
-Unzip and open `index.html` in your browser. For a stable local test, use a simple web server (Python: `py -m http.server 8000`) and open `http://localhost:8000`.
+Open the extracted folder containing `server.py`. In File Explorer's address bar type `cmd` and press Enter. Confirm `dir server.py` works. Create an API key on https://platform.openai.com/api-keys and arrange API billing. In this private terminal, replace the placeholder with the actual key (never share it or screenshot it):
 
-To update your already configured GitHub Pages repo, upload **the individual extracted contents**, not the ZIP. Replace `index.html`, `v12.js`, `v12.css`, etc. **Also upload the TWO NEW files `ultron-dialogue.css` and `ultron-dialogue.js`.** Commit the changes and wait for a successful GitHub Pages deployment. Your existing public website URL remains unchanged.
+```
+set "OPENAI_API_KEY=YOUR_ACTUAL_SECRET_KEY"
+set "OPENAI_MODEL=gpt-4.1-mini"
+py server.py
+```
 
-GitHub Pages runs the frontend, **not** the private model server. Without that server and an API key, you can type and query the local ontology but cannot get open-ended generative AI responses.
+Or set the key first and run `START_ATLAS_WINDOWS.bat` from this directory. Open the localhost address printed by the server; the backend is local-only by default. Use API CONNECTION / TEST CONNECTION if necessary. The chat composer remains visible in all workspaces. Local graph mode is not general-purpose AI; real AI and external extraction require connectivity and valid credentials. The optional existing Google Places integration requires Google API configuration; source-attributed office imagery is not complete. A city-centre map point does not identify a building. Full-stack deployment to the public internet is **not supported securely as-is**: add authentication, rate limits, HTTPS, managed secrets, hardened fetch egress and per-user database isolation first. Never expose a local development server to the public Internet.
 
-## Activate real ULTRON AI (full-stack edition)
+## What's changed
 
-1. Download **Full AI Edition** and extract it to a private folder (not a public repo).
-2. Install Python 3.11 or later if necessary.
-3. Get an API key from [OpenAI Platform](https://platform.openai.com/api-keys). API costs are separate from ChatGPT subscription costs.
-4. Open **Command Prompt in the extracted folder** and run:
+- New orbital visual layer with clickable relationship beams and planets, sector hierarchy, motion controls, zoom, pan, directory, accessible button navigation, source details and route filtering. Stellar ambience is decorative; branch records and sector member dots reflect the catalogue. Existing Mind, Ontology, GeoGrid, Corpus, Ingest and ULTRON remain available.
+- 611 employer records (95 added), 22 sectors, 246 programme records (228 added), 138 evidence records and 43 office objects. Total 1,060 objects, 1,289 graph relationships. 43 office-directory entries. Removed the personal targeting heuristic from the public catalogue. Historical catalogue classifications and new research classifications are not independently comprehensive.
+- Research notes and source URLs, local import preview, duplicate-name screening, export of data and vault. Browser imports remain unreviewed, separate from the shared catalogue and AI backend; local storage quota varies. Export backups before closing. The vault has export only, not a restore UI. No cross-device sync. Do not upload private notes or imported private data.
+- Browser CSV intake: select CSV, enter source URL, preview, commit. Recognises Name / Organisation Name and optional City and Source URL. Up to 10,000 local targets subject to storage quota; 3,000 fixture rows staged in isolated browser testing. A licensed sponsor record does not prove that a firm sponsors a particular candidate or offers any early-career role.
+- Full edition optional offline permanent importer: `py import_organisations.py yourfile.csv --source https://example.org/source --limit 1000` previews. Add `--commit` to update both data files and make a backup. Supports optional Sector column matching the built-in taxonomy, otherwise unclassified. Only use licensed public organisational data; confirm source and deduplication manually. Restart server after committing. Not a live crawler. Do not publish imports without reviewing their provenance and reuse rights.
 
-   ```bat
-   set OPENAI_API_KEY=your_private_key_here
-   set OPENAI_MODEL=gpt-4.1-mini
-   py server.py
-   ```
+## Provenance and status
 
-   The server launches `http://127.0.0.1:8765/` locally. If `py` isn't recognised, try `python server.py`.
+Original V4 public research snapshot November 2026, plus employer office directory sources checked 20 and 22 Dec 2026. New pathway evidence uses individual employer career pages and university fair listings; these do not establish an open role, current cycle, eligibility, deadlines or sponsorship. The Warwick fair is from 2025. Dates on new evidence are source-check dates, not job posting dates. Every added pathway has a linked evidence record, with a source URL. Employer identities use conservative normalised-name matching; aliases and subsidiaries still need review.
 
-5. Click **API CONNECTION** in the interface, confirm `http://127.0.0.1:8765`, and click **TEST CONNECTION**. The status should switch to **PRIVATE AI / MODEL READY**. Your private API key stays on your computer; **never** put it in a GitHub repository or the public HTML.
-6. Ask a general question. You should now receive a streamed response from a real model. **Response depth** works as explained above. More advanced models can require different model identifiers and provider availability.
+Selected source directories:
+- https://warwick.ac.uk/services/careers/events/careersfairs/stem25/
+- https://www.liverpool.ac.uk/careers/livunicareersfair/employer-stands/
+- https://www.tees.ac.uk/landing/careersfair/index.cfm
+- https://www.astrazeneca.co.uk/careers.html
+- https://careers.rolls-royce.com/en/students-and-graduates/united-kingdom
+- https://careers.arm.com/arm-united-kingdom
+- https://www.quantem.co.uk/contact-us/
+- https://corefive.co.uk/were-moving/
+- https://www.freshfields.com/en/locations/europe/united-kingdom/london-office
 
-If you want the public GitHub-hosted site to access real AI from anywhere, deploy the private server behind authentication and HTTPS (plus CORS restrictions, rate limits and cost limits). Do **not** expose an unauthenticated API endpoint or your API key in frontend JavaScript.
+Potential expansion: Companies House licensed/open data, direct employer ATS feeds with permission and DfE Display Advert API (https://developer.apprenticeships.education.gov.uk/). Bulk government download not available in build environment. No live vacancy integration or universal image coverage implemented.
 
-## Honest limits
+## Commercial product path
 
-- No API credentials are included. We verified the streaming interface **with a simulated provider response** and 11 backend tests; we have **not** used a real paid model account from this environment.
-- Google Maps photos likewise require a correctly restricted Google Maps key and available verified business listing. V12.3 preserves the V12.2 media controls but doesn't guarantee office photographs for every company.
-- The six visual agent modules coordinate research workflows and do not represent independent conscious systems.
-- Source links and snapshots are not necessarily up-to-date employment opportunities. Verify before acting.
+V13 is a prototype, not a paid SaaS service. Prioritise: (1) authenticated private account and entitlement system; (2) scalable tenant-isolated database and search indexes; (3) licensed employer/ATS and vacancy sources, deduplication and refresh monitoring; (4) per-role eligibility, deadline, source age and closing-state tracking; (5) AI usage caps and evidence grounding; (6) subscription/payment processor and transparent cancellation/refund policy; (7) privacy notices, data export/deletion, accessibility, security audit and UK data-protection review. Validate demand with a limited beta before charging. Do not sell unverifiable admissions probabilities, scraped third-party proprietary listings, or unlicensed office images. Keep student identity and application notes private. No payment or authentication implemented in V13.
 
-## Source structure
+## Validation
 
-- `index.html` — accessible workbench and conversation layout
-- `v12.css`, `ultron-dialogue.css` — base and chat visual styles
-- `v12.js`, `ultron-dialogue.js` — ontology actions and chat controls
-- `engine.js`, `atlas-data.js`, `atlas-offices.js` — canvas projection, public research graph and office directory
-- `server.py`, `mind_service.py` — private HTTP API, source retrieval and real model streaming (full edition only)
-- `data/ontology_public.json` — sanitised ontology; no private candidate/contact records
+11 inherited Python tests pass. Isolated Chromium render tests passed for graph initialisation, navigation, employer/programme inspection, route filter, typing box visibility, notes and import preview/commit, and 3,000-row staging. Browser navigation to real local files/HTTP was blocked by the test environment, so rendering used inlined assets and simulated browser storage; live-map and real provider connectivity were not tested. Network services are optional and require user setup. Source data and its application are not guaranteed complete or error-free.

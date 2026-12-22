@@ -1,0 +1,22 @@
+{
+  "original": {
+    "Sector": 11,
+    "Employer": 516,
+    "Programme": 18,
+    "Evidence": 19
+  },
+  "current": {
+    "Sector": 22,
+    "Employer": 611,
+    "Programme": 246,
+    "Evidence": 138,
+    "Office": 43
+  },
+  "objects": 1060,
+  "edges": 1289,
+  "new_employers": 95,
+  "new_routes": 228,
+  "employers_with_added_routes": 113,
+  "office_records": 43,
+  "sources_checked": "2026-12-22"
+}

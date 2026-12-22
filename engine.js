@@ -9,7 +9,7 @@ function noise(x){let k=0;for(let i=0;i<x.length;i++)k=(k*31+x.charCodeAt(i))>>>
 const types={Employer:'#b4a59c',Sector:'#deb69a',Programme:'#a1a6cb',Evidence:'#91bac1'};
 const sectors=nodes.filter(n=>n.type==='Sector');const assignments=new Map(),sectorCenters=new Map();
 const centers=[[-2.6,1.05,.12],[-1.66,1.88,.35],[-.43,2.13,-.25],[1.08,1.91,-.4],[2.45,1.12,.12],[2.75,-.25,.37],[1.8,-1.56,-.28],[.46,-2,.32],[-.98,-1.9,-.3],[-2.32,-1.1,.4],[.08,.0,-.95]];
-sectors.forEach((s,i)=>sectorCenters.set(s.id,centers[i%centers.length]));
+sectors.forEach((s,i)=>{let a=2*Math.PI*i/sectors.length;sectorCenters.set(s.id,[2.7*Math.cos(a),2.0*Math.sin(a),.5*Math.sin(a*3)])});
 for(const e of edges){if(e.type==='OPERATES_IN')assignments.set(e.from,e.to)}
 let pmap=new Map(),indexById=new Map();nodes.forEach((n,i)=>{indexById.set(n.id,i);let p;if(n.type==='Sector')p=sectorCenters.get(n.id);else if(n.type==='Employer'){let base=sectorCenters.get(assignments.get(n.id))||[0,0,0],a=noise(n.id+'a')*6.283,b=noise(n.id+'b')*6.283,r=.17+Math.sqrt(noise(n.id+'r'))*.72;p=[base[0]+Math.cos(a)*r,base[1]+Math.sin(a)*r*.8,base[2]+Math.sin(b)*r*.95]}else if(n.type==='Programme'){let relation=edges.find(e=>e.from===n.id||e.to===n.id),owner=relation?.from===n.id?relation.to:relation?.from,p0=pmap.get(owner)||[0,0,0];p=[p0[0]+(.14+rnd()*.23),p0[1]-.19-rnd()*.2,p0[2]+.13]}else{let a=noise(n.id+'1')*6.28;let r=2.2+noise(n.id+'2')*.8;p=[Math.cos(a)*r,-1.45+Math.sin(a*3)*.65,Math.sin(a)*1.1]};pmap.set(n.id,p)});
 const agentNames=[['RESEARCH','01'],['IDENTITY','02'],['EXTRACT','03'],['GEOSPATIAL','04'],['EVIDENCE','05'],['SYNTHESIS','06']];
@@ -19,8 +19,8 @@ let active='mind',hoverHandler=()=>{},selectHandler=()=>{},agentHandler=()=>{},a
 const colors=['#86aabb','#7b98a9','#b2a4a0','#758c9f','#bb9e8f','#90a1c3','#7d9c9a','#b2a5ad','#7e9caa','#c4a88c','#c1b7aa'];
 const stars=Array.from({length:1100},()=>({x:rnd(),y:rnd(),s:.25+rnd()*1.1,a:.035+rnd()*.19,z:rnd()}));
 const mesh=[];for(let j=0;j<6500;j++){let l=j%2===0?-1:1,theta=rnd()*6.283,v=(rnd()-.5)*Math.PI,r=.82+(.18*rnd()),ridge=.14*Math.sin(theta*7+v*8);let x=l*(.86+r*Math.cos(v)*Math.cos(theta)*1.03),y=Math.sin(v)*r*.99+.12*Math.sin(theta*5),z=r*Math.cos(v)*Math.sin(theta)*1.0;x+=Math.sin(v*3+theta)*ridge;if(j>5200){x*=1.65;y*=1.75;z*=1.3}mesh.push({x:x*.92,y:y*.92,z:z*.86,a:.22+rnd()*.53,s:.5+rnd()*.85,band:l})}
-const signals=[];for(let j=0;j<5400;j++){let i=j%sectors.length,c=centers[i],a=rnd()*6.283,v=(rnd()-.5)*2.0,r=Math.pow(rnd(),.62)*(.24+rnd()*.66);signals.push({p:[c[0]+Math.cos(a)*r*Math.cos(v),c[1]+Math.sin(a)*r*.75,c[2]+Math.sin(v)*r*.9],s:.5+rnd()*.85,a:.16+rnd()*.42,sector:i})}
-const dendrites=[];for(let i=0;i<220;i++){let s=i%sectors.length,c=centers[s],start=[c[0],c[1],c[2]],a=rnd()*6.28,b=rnd()*6.28,len=.25+rnd()*.72;dendrites.push({a:start,b:[start[0]+len*Math.cos(a),start[1]+len*Math.sin(a),start[2]+Math.cos(b)*len*.5],sector:s})}
+const signals=[];for(let j=0;j<5400;j++){let i=j%sectors.length,c=sectorCenters.get(sectors[i].id),a=rnd()*6.283,v=(rnd()-.5)*2.0,r=Math.pow(rnd(),.62)*(.24+rnd()*.66);signals.push({p:[c[0]+Math.cos(a)*r*Math.cos(v),c[1]+Math.sin(a)*r*.75,c[2]+Math.sin(v)*r*.9],s:.5+rnd()*.85,a:.16+rnd()*.42,sector:i})}
+const dendrites=[];for(let i=0;i<220;i++){let s=i%sectors.length,c=sectorCenters.get(sectors[s].id),start=[c[0],c[1],c[2]],a=rnd()*6.28,b=rnd()*6.28,len=.25+rnd()*.72;dendrites.push({a:start,b:[start[0]+len*Math.cos(a),start[1]+len*Math.sin(a),start[2]+Math.cos(b)*len*.5],sector:s})}
 function size(s){let dpr=Math.min(devicePixelRatio||1,2),b=s.canvas.getBoundingClientRect(),w=Math.max(1,b.width),h=Math.max(1,b.height);if(s.canvas.width!==Math.round(w*dpr)||s.canvas.height!==Math.round(h*dpr)){s.canvas.width=w*dpr;s.canvas.height=h*dpr}let ctx=s.canvas.getContext('2d',{alpha:false});ctx.setTransform(dpr,0,0,dpr,0,0);return {ctx,w,h}}
 function project(p,s,w,h){let [x,y,z]=p;let cy=Math.cos(s.yaw),sy=Math.sin(s.yaw),cp=Math.cos(s.pitch),sp=Math.sin(s.pitch),rx=cy*x-sy*z,rz=sy*x+cy*z,ry=cp*y-sp*rz;rz=sp*y+cp*rz;let depth=8/(8+rz*.4);let scale=Math.min(w/8.2,h/6.4)*s.zoom*depth;return {x:w*.5+rx*scale+s.panX,y:h*.5+ry*scale+s.panY,depth,z:rz}}
 function line(c,a,b,col,width=1){c.strokeStyle=col;c.lineWidth=width;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke()}
@@ -33,8 +33,8 @@ function draw(s,t){const {ctx:c,w,h}=size(s);if(w<20||h<20)return;backdrop(c,w,h
  const typeColor=n=>types[n.type]||'#a2b6c4';const glowAlpha=s.mode==='mind'?.46:.3;
  // Ambient particle body: atmospheric foreground around the real ontology, not fictitious data.
  for(let i=0;i<mesh.length;i++){let p=mesh[i],rot=project([p.x*1.82,p.y*1.75,p.z*1.16],s,w,h);if(rot.x<10||rot.x>w-10||rot.y<10||rot.y>h-10)continue;let col=p.band>0?'#759da9':'#7e92ac';dot(c,rot.x,rot.y,p.s*rot.depth,col,p.a*(s.mode==='mind'?.86:.24))}
- for(const sig of signals){let pp=project(sig.p,s,w,h);if(pp.x<2||pp.x>w-2||pp.y<2||pp.y>h-2)continue;dot(c,pp.x,pp.y,sig.s*pp.depth,colors[sig.sector],sig.a*(s.mode==='mind'?.82:.5))}
- for(const d of dendrites){let a=project(d.a,s,w,h),b=project(d.b,s,w,h);line(c,a,b,colors[d.sector]+'28',.65)}
+ for(const sig of signals){let pp=project(sig.p,s,w,h);if(pp.x<2||pp.x>w-2||pp.y<2||pp.y>h-2)continue;dot(c,pp.x,pp.y,sig.s*pp.depth,colors[sig.sector%colors.length],sig.a*(s.mode==='mind'?.82:.5))}
+ for(const d of dendrites){let a=project(d.a,s,w,h),b=project(d.b,s,w,h);line(c,a,b,colors[d.sector%colors.length]+'28',.65)}
  const points=new Map(),projections=[];
  for(const n of nodes){if(s.filter!=='All'&&n.type!==s.filter)continue;let p=pmap.get(n.id);if(!p)continue;if(s.layout==='orbit'&&s.mode==='field'){let i=indexById.get(n.id),a=i*.618,r=n.type==='Employer'?2.3:n.type==='Sector'?1:n.type==='Evidence'?3.25:2.85;p=[Math.cos(a)*r,Math.sin(a)*r*.8,Math.sin(i*.2)*1.3]}let pt=project(p,s,w,h);if(pt.x<-20||pt.x>w+20||pt.y<-20||pt.y>h+20)continue;points.set(n.id,pt);projections.push({...pt,node:n})}
  s.projections=projections;

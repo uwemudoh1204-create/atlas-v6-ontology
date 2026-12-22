@@ -1,6 +1,14 @@
-# ATLAS V13.1 / CELESTIAL INTELLIGENCE
+# ATLAS V13.2 / WORKSPACE CLARITY
 
 22 December 2026 · UK-first career and commercial research workspace.
+
+## V13.2 — Interface refinement
+
+- One primary navigation bar: Universe, The Mind, Ontology, Map, Companies, Research. All six remain available at small widths through the scrollable bar. The question-mark button opens a clickable workspace guide.
+- Controls and breadcrumbs are separated from the graph canvas. The directory can be independently hidden; expandable pathway details free up more space for browsing. The graph framing gives labels a larger margin. The Mind and Ontology also have dedicated header, controls, visual field and footer regions.
+- ULTRON CHAT is always reachable from the header. The side panel is initially open at desktop widths and closed below 1200px, avoiding obstruction on smaller displays. The chat composer, response depth and existing controls are retained. The event log can be expanded on desktop. Escape or changing workspaces exits immersive mode.
+- No employer, office, ontology data or backend code changes. All previous data, local research-vault keys and chat-storage keys retained. Local data is browser/origin-specific. No live AI credentials configured; enable the private backend separately, after reviewing the interface.
+- Tested using isolated Chromium rendering of packaged files at 1440×900, 1024×768 and 390×844. Verified all six tabs, directory toggles, parent navigation, immersive entry/exit, all 1,289 network links, office-gallery opening, company search/inspection, text extraction, local send, and mobile typing. All 11 inherited backend regression tests passed. Actual hosted navigation and live provider calls were not tested (browser navigation restricted in build environment).
 
 ## Launch (Windows)
 
@@ -18,7 +26,7 @@ set "OPENAI_MODEL=gpt-4.1-mini"
 py server.py
 ```
 
-Or set the key first and run `START_ATLAS_WINDOWS.bat` from this directory. Open the localhost address printed by the server; the backend is local-only by default. Use API CONNECTION / TEST CONNECTION if necessary. The chat composer remains visible in all workspaces. Local graph mode is not general-purpose AI; real AI and external extraction require connectivity and valid credentials. The optional existing Google Places integration requires Google API configuration; source-attributed office imagery is not complete. A city-centre map point does not identify a building. Full-stack deployment to the public internet is **not supported securely as-is**: add authentication, rate limits, HTTPS, managed secrets, hardened fetch egress and per-user database isolation first. Never expose a local development server to the public Internet.
+Or set the key first and run `START_ATLAS_WINDOWS.bat` from this directory. Open the localhost address printed by the server; the backend is local-only by default. Use CONNECT AI / TEST CONNECTION if necessary. On desktop the chat composer stays in the side panel across workspaces; on compact displays, select ULTRON CHAT to open it. Local graph mode is not general-purpose AI; real AI and external extraction require connectivity and valid credentials. The optional existing Google Places integration requires Google API configuration; source-attributed office imagery is not complete. A city-centre map point does not identify a building. Full-stack deployment to the public internet is **not supported securely as-is**: add authentication, rate limits, HTTPS, managed secrets, hardened fetch egress and per-user database isolation first. Never expose a local development server to the public Internet.
 
 ## V13.1 — Celestial visual and analytical engine
 

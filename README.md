@@ -1,10 +1,21 @@
-# ATLAS V13.4 / 1,000 COMPANY MILESTONE
+# ATLAS V13.5 — Spectral Intelligence
 
-22 December 2026. 1,000 employer records across 60 research classifications; 2,107 objects, 2,462 links, 377 programmes, 599 evidence records and 64 office records. Preserves all 754 earlier employers. 246 new employer records, of which 24 have newly researched pathways; 68 new programme records and 4 strengthened. 78 enriched dossiers total, 317 directory-only profiles, 605 legacy records. 196 employers have a linked pathway (19.6%). The 60 classifications include specialist subdivisions, not official independent SIC industries. New employer leads use official trade directories and employer publications plus secondary listed-company references; they do not establish live hiring. See the two audit CSVs in data/. No new full-logo or dossier media references; prior assets remain. Existing model service requires private credentials; live AI, external imagery and published website not independently verified.
+## Visual refinement release
 
-Validation: all 11 inherited backend tests and isolated Chromium interactions passed, including all 2,462 network links, company and tier filters, Greencore programme dossier, prior company gallery and local ULTRON. No reported JavaScript errors.
+- Wider default Universe workspace, with ULTRON chat open on demand from the header. Directory and immersive controls are retained.
+- All 60 industries and 1,000 employer points are displayed at the root overview with filters cleared. Network view displays the 2,107 real ontology objects and 2,462 stored relationships. The directory remains paginated independently.
+- New Spectral compositor: WebGL background and soft record-particle rendering with the existing perspective/hit-testing engine. A high-fidelity offline Canvas fallback uses an original procedural star/dust texture and soft particle halos. No astronomical claim or extra research records are implied by the ambient visual assets. This is not a full native 3D mesh engine.
+- Adaptive label placement, three label density settings, atmosphere toggle, depth and glow, wider Mind and analytical clusters, refined controls and responsive typography. Decorative cross-sector edges removed from the analytical Mind/field.
+- Source data and Python service are unchanged from V13.4. Local storage keys are unchanged. No AI credentials bundled or live provider activated.
+- Tested: isolated Chromium Canvas fallback, 60 sector hubs and 1,000 employers, 2,462 Network relationships, pause and display controls, navigation, directory, immersive mode, office gallery, company lookup, local chat and mobile typing; 11 existing Python backend tests passed. WebGL was unavailable in this test environment, so hardware-rendered output and performance are not yet verified. External map tiles, images and live model services were not tested.
 
-## Previous releases and setup
+## Open and explore
+
+Extract the entire ZIP. Open index.html. Universe → Expand for immersive mode. View / Orbital switches to Network. Labels / Auto, All or Hover controls the display; Atmosphere and Motion toggle effects. ULTRON CHAT opens the conversation from any workspace. For the hosted site, upload only the website edition contents to your existing GitHub repository; never upload the full AI edition or credentials.
+
+---
+
+## Earlier releases and setup (historical)
 
 # ATLAS V13.3 / COMPANY INTELLIGENCE
 

@@ -10,7 +10,7 @@
  $('uni-expand').onclick=()=>world.classList.toggle('immersive');
  function syncPanel(){const open=!side.classList.contains('collapsed');$('toggle-panel').setAttribute('aria-expanded',String(open));$('chat-head-launch').setAttribute('aria-expanded',String(open));if(!open){document.body.classList.remove('dialogue-expanded');$('chat-expand').textContent='⤢ EXPAND';}}
  new MutationObserver(syncPanel).observe(side,{attributes:true,attributeFilter:['class']});
- if(innerWidth<1200)side.classList.add('collapsed');
+ side.classList.add('collapsed'); // Larger first-open visual workspace; ULTRON stays available from header.
  const nav=[...document.querySelectorAll('.top-nav .nav-tab')];
  function syncNav(){for(let b of nav){if(b.classList.contains('active'))b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}}
  for(const b of document.querySelectorAll('[data-view]'))b.addEventListener('click',()=>{world.classList.remove('immersive');syncImmersive();syncNav();if(innerWidth<1200)side.classList.add('collapsed');});

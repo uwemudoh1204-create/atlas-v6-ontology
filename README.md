@@ -1,3 +1,146 @@
+# ATLAS V23 — Evidence-Aware ULTRON Research
+
+23 December 2026. Builds separately on V22 Professional. No change to original GitHub deployment or the owner-private V22 preview.
+
+## Improvements
+- ULTRON's local career research now indexes all 403 recorded programme/pathway objects, rather than limiting recruitment-specific answers to the 13 dated recruitment records.
+- Explicit company-name lookups, known abbreviations such as RLB, and multi-employer comparisons return relevant original sources. A selected employer or programme can supply context. The index is cached after first use.
+- General career pages, current dated advertisements, application form sightings, closed and expired records, and source recheck requirements are distinguished. For a broad open-role query, only recent dated records matching the requested route and recognized location are returned. General pathways are never described as currently open jobs. Explicit company questions can show general pathways as context.
+- Role requirements, date checked, location uncertainty and original source URL are displayed. No unverified qualification level is upgraded to degree level. Unmatched employer-specific searches are not silently replaced by unrelated employers.
+- The V22 graph and underlying data are unchanged: 2,705 objects; 3,074 relationships; 1,272 employer records; 403 pathways (390 documented/general/historical and 13 dated recruitment records). The local model is deterministic retrieval, not a live generative AI model or live vacancy search.
+
+## Try these questions in ULTRON local mode
+- Does RLB offer degree apprenticeships?
+- Is Stace currently accepting apprenticeship applications?
+- Compare Gardiner and Theobald and Ridge apprenticeships.
+- Show open quantity surveying apprenticeships in London.
+- Does TFT have degree apprenticeships?
+
+## Install
+- V22 → V23 patch: apply only to the existing V22 static GitHub edition. Extract all files into the repository root and commit together. Keep V22 as fallback.
+- Professional GitHub ZIP: full static edition including V23 chat logic.
+- Full AI ZIP: private local edition, with Python service and tests. No credentials included. Connecting a model API is optional and may incur separate charges.
+- V22 owner-private preview is deliberately preserved; it does not contain this V23 upgrade.
+
+## Verification
+- 26 JavaScript tests and 17 Python tests pass (43 total). Tests cover all seven reviewed pathways, known aliases, multi-firm comparison, recognized-city filtering, source freshness and expiration, unknown firms, qualification uncertainty and selected-object context.
+- The actual local chat entry function was executed with the V23 retrieval module and verified to reuse the cached index. Private HTTP server tests confirm that it serves all new assets. Real-browser rendering, mobile acceptance, GPU frame rate and live paid model responses remain unverified.
+
+---
+
+# V22 and prior release documentation
+
+# ATLAS V22 — Professional Intelligence Platform
+
+Release: 23 December 2026. Built separately from V21. The original public GitHub deployment has not been changed.
+
+## What has changed
+
+- A professional, responsive product homepage at `index.html` describes the platform and directly launches any of its eight workspaces. Its graphics are generated from actual sector memberships sampled from the corpus and explicitly labelled illustrative.
+- The complete V21 application remains accessible at `workspace.html`. Direct links such as `workspace.html?view=opportunities` and `workspace.html?view=coverage` open the requested workspace, with browser back/forward support. A product-home link returns to the homepage.
+- New **Coverage** workspace audits employer records, direct evidence, distinct evidence linked through a programme, sector coverage, source classes, programme and office links, and repeated normalized labels. Search, filter, inspect original graph objects and export the filtered audit CSV. No source link is presented as live verification.
+- Global Find dialog searches all eight workspaces and all graph objects. Use the Find button or Ctrl+Shift+K (Cmd+Shift+K on Mac). Keyboard arrows and Enter navigate search results.
+- Seven employer career source pages were reviewed and added: Gardiner & Theobald, Currie & Brown, RLB, Stace, Baily Garner, TFT and McBains. All seven are general or historical career pathways, not verified currently open vacancies. Their exact source URLs and check dates are in the relevant objects, and in `data/pathway_evidence_v22.json` in the Full AI edition.
+- Original V21 2,691 objects and 3,053 relationships are preserved byte-equivalently at the individual parsed record level. Added 14 objects and 21 relationships.
+- Public corpus now has **2,705 objects, 3,074 relationships, 1,272 employer records, 60 sectors, 403 programme records, 899 evidence references, 64 offices and 7 projects**. There are still 13 dated recruitment records; the seven new general routes must not be counted as job adverts.
+- The audit identifies 801 employer records with direct or pathway-linked evidence, 214 with programme links, and 471 without direct or pathway-linked evidence. These are graph counts, not an audit of legal identity or current vacancy eligibility.
+
+## Packages
+- GitHub edition: extract and upload all contents together to the existing repository root; preserve V21 as a rollback. Open `index.html` for the homepage and `workspace.html` for the application.
+- V21-to-V22 patch: upload the contained files only if the repository already contains V21. Do not deploy private AI server, database, credentials, test fixtures or local records.
+- Full AI edition: extract to a new private folder and use the Windows or Mac/Linux launcher. Server v22 maintains the V21 gateway protections; model replies still require your own server-side key.
+- Private staging preview: https://atlas-v22-preview.upperbolt9.chatgpt.site. This is an owner-private static preview, not the AI server or original GitHub site. Browser storage is specific to the preview origin; watchlist state on another domain does not transfer automatically.
+
+## Validation
+- 17 Python tests and 17 JavaScript automated tests pass, including source graph integrity, no private candidate/contact/application records, source classification, CSV safety, coverage, exact global search, route asset serving and original V21 functionality.
+- Local browser entry points and linked assets were checked through the private HTTP server tests; private preview deployment succeeded. The cloud browser reaches the owner's sign-in gate; desktop and mobile visual acceptance after sign-in, interactions in a real browser and target-device GPU/FPS are still unverified. The local Chromium binary is unavailable and browser download was blocked. No paid API calls made.
+- The website and public snapshot include only public-corpus data. The private gateway requires separate security deployment review. No applications or employer messages were sent.
+
+## Rebuild and tests (full package)
+```sh
+python tools/update_opportunities.py
+python tools/enrich_pathway_evidence.py
+python tools/build_product_snapshot.py
+python -m unittest discover -s tests -v
+node --test tests/*.test.cjs
+```
+
+---
+
+# Prior release documentation (historical)
+
+# ATLAS V21 — Evidence Intelligence
+
+**Build date:** 23 December 2026. Based on the original V20 Precision HD Full AI package, not an edit to the live GitHub repository.
+
+## Why this release
+
+The strongest next improvement isn't another visual-only iteration. ATLAS now distinguishes an employer, a career pathway, an actual dated vacancy and the evidence that supports it. V21 adds an operational career-research workflow while preserving the visual Universe, Mind and Ontology developed in V20.
+
+### What's new
+
+- **07 / Opportunities**: a real, interactive workspace containing 13 newly reviewed recruitment records and the 383 existing historical pathways. Filter by sector, route, location, evidence status and employer; sort and export results as CSV. Open each role's original source or its linked ontology object.
+- **Evidence lifecycle**: employer and government advert reviews are distinguished from a visible application form, explicit closure, elapsed deadline and historical programme. The dated register flags evidence older than seven days for rechecking. These are dated research results, not a continuously refreshed job feed. Never assume that a route is open or an applicant is eligible.
+- **Local watchlist**: mark progress as saved, applied, interview, offer or archived only when you choose. Changes stay in browser storage on that device; export a CSV for a backup. ATLAS doesn't submit applications or contact employers.
+- **ULTRON local retrieval**: specific career questions can now retrieve the dated register and cite primary sources, rather than treating a historical employer pathway as a live vacancy. This is deterministic local retrieval, not a generative AI connection.
+- **Native graph**: the 13 new opportunity records generate 13 Programme objects and 13 supporting Evidence objects, with 26 source-linked relationships. The previous 2,665 nodes and 3,027 edges are unchanged. Total: 2,691 objects, 3,053 relationships, 1,272 employer records, 60 sectors, 396 programme records, 892 evidence references, 64 offices, seven projects. Multiple employer records can represent distinct research categories; this is not a count of independently deduplicated legal entities.
+- **Rendering**: opt-in Adaptive density in Mind View Settings adjusts visual sample density following sustained slow frame times, while retaining the original full-density and reduced-density options. Full 4K export always uses full visual density. Search indexes precompute normalized text; paused Mind/Ontology use a lower redraw rate. Real graph objects and edges are never removed by the density governor. Resolution and camera controls are retained from V20. Actual FPS improvements have not yet been measured on a real browser or the user's hardware.
+- **Private gateway**: the Python server now rejects foreign Host headers on loopback, unapproved browser origins, non-JSON request content types and non-object JSON bodies; token comparison uses a constant-time comparison. This reduces some local exposure risks, but it is not a production security audit. Use the server locally, or a properly authenticated, HTTPS-protected gateway. Do not publish private databases or secrets.
+
+## Install the appropriate package
+
+**GitHub Website Edition**: extract contents and upload them to the existing repository root, commit together, confirm V21.0.0 in the header and verify GitHub Pages deployment. Alternatively open `index.html` directly after extracting; the core uses local bundled JS and data. External imagery and live map tiles still require network access.
+
+**V20 → V21 patch**: only for an existing V20 deployment. Extract and upload all patch files together. The patch updates public graph data and uniquely named scripts. A browser refresh alone does not deploy code.
+
+**Full AI Edition**: keep this private. Extract into a new directory, run the included launch script or `python server.py`, and open `http://127.0.0.1:8765`. If a hosted frontend needs remote backend access, configure the permitted exact frontend origin, access token and HTTPS first. Real model responses require a separately configured server-side API key. No key, paid connection or cloud deployment is included.
+
+## Validation and remaining work
+
+- Original 12 backend tests passed on V20 before edits.
+- V21: 16 Python backend tests and 10 JavaScript tests passed, including data identity, source linkage, freshness/date boundary, filters, CSV protection, watchlist and local ULTRON answer logic, density governor and a DOM-controller smoke test.
+- Private server started and served the actual page and new static assets successfully. All local asset references in index.html resolve; all JavaScript files pass syntax checking. No dangling graph links, duplicated IDs or private candidate/contact/application records.
+- A real Chromium binary was unavailable in the coding environment. Therefore desktop/mobile visual inspection, live GPU/FPS measurement, the user's actual scrolling/zooming experience, and public GitHub deployment are **not** independently confirmed. External services and paid AI model calls were not run. Keep V20 as a rollback until interactive browser acceptance is complete.
+- Next priorities: actual target-device frame profiling (especially Mind full density); reliable official-source rechecking and source change history; reviewed enrichment of directory-only employer records; production-ready, authenticated model gateway with cost controls. Those are future work, not delivered claims.
+
+## Reproduce the data and tests (Full AI edition)
+
+```sh
+python tools/update_opportunities.py
+python -m unittest discover -s tests -v
+node --test tests/opportunities.test.cjs
+```
+
+The dated source register is `data/opportunity_register.json`. No external application is triggered by opening or exporting ATLAS.
+
+---
+
+# Previous release history
+
+# ATLAS V20 — Precision HD
+
+V20 improves display clarity, not the company dataset or camera system. The default Precision HD mode renders above native resolution on ordinary displays (1.75× target scale, capped at 4.2 million pixels); Ultra HD targets 2.5×, capped at 7.5 million pixels. Performance targets native/limited scale. Actual resolution adapts to the viewport and display. Use View Settings in Mind or Ontology, or the Quality menu in Universe. The selection is shared and stored locally where available. Canvas text and particle layers use the higher backing resolution; glow is restrained. 4K capture remains a separate native 3840×2160 export. Planet texture source resolution and external media are unchanged.
+
+Upload the full GitHub edition's extracted contents, or use the V20 patch on an existing V19.0.1 deployment. Commit all patch files together, verify V20.0.0 in the header, and hard refresh. For Python use the full AI edition, which serves all versioned assets. Live model access still requires private credentials.
+
+Previous release history follows.
+
+# ATLAS V19.0.1 — Orbit & Zoom Repair
+
+## Installation
+If you already deployed V18, extract the small V19 motion patch and upload all five files into the repository root in a single commit. It includes index.html and four uniquely named V19 scripts. Otherwise use the complete GitHub edition. Confirm the top-left label says V19.0.1 after deployment. In the Mind and Ontology, switch Motion ON and Orbit ON. The live readout includes the real changing angle and camera zoom. Scroll over the visual field to see the eased, cursor-centred zoom. Orbit continues after a company focus; Orbit OFF holds it. Back restores the previous camera pose. Recenter restores the overview. For a direct local test, open index.html from the extracted full website folder. Never upload the private AI edition or secrets to a public repository.
+
+## Fixed
+- V18's reduced-motion preference could silently disable an explicitly enabled Motion control. The system preference now determines the initial state; an explicit Motion ON enables animation.
+- The camera advances with elapsed time and has a more visible orbital speed, instead of losing motion on slower frames. Mouse-wheel zoom interpolates through real intermediate camera states. Motion OFF pauses rotation; manual zoom remains eased unless the reduced-motion default is active and has not been overridden.
+- Focus flight settles into a continuously orbiting pivot at the selected record rather than permanently holding orbit. Radial ontology uses a full central revolution. Mind adds restrained visual orbital guides and moving points. The ribbon layout remains primarily planar for legibility.
+- Changed scripts have version-specific filenames to avoid stale cached V18 code. The private backend serves these files too. No changes to the Universe renderer or public catalogue.
+
+## Verification
+Isolated Chromium tests using the actual HTML, CSS and JavaScript, with prefers-reduced-motion set to reduce and then Motion explicitly enabled in the UI, passed for both workspaces. Tests used mouse-wheel events, intermediate zoom samples, real projected node positions, motion pause, focus, Back and ontology filtering. Approximate measured yaw changes over the 1.8-second observation were 22.0 degrees (Mind) and 23.0 degrees (Ontology); median projected node displacement was 23 and 68 pixels respectively. Zoom went from 1.00x to 1.51x through intermediate states and returned to about 1.00x. No JavaScript errors. Full-density Mind retained 85,000 scaffold and 26,275 record-linked samples; records remain 2,665 and links 3,027. Test environment used software rendering; motion smoothness on end-user hardware and actual GitHub deployment remain unverified. Live AI is not connected.
+
+## Prior release history
+
 # ATLAS V18 — Obsidian Motion
 
 V18 is a focused interaction and layout update to V17. Universe drawing code and all research data are preserved. Mind and Ontology now orbit continuously with Motion and Orbit enabled, including during mouse-wheel zoom and hover. Click a record to fly into its neighbourhood and hold the camera; Orbit Hold resumes travel, Back restores the previous pose, and Recenter returns to the overview. Turning Motion off freezes automatic travel. Settings panels are collapsed initially; View Settings opens all previous controls. Radial Ontology adds central rotation, subtle coordinate rings and parallax stars; the neural silhouette retains its transparent data-particle structure. Relationship ribbons intentionally remain planar. Decorative stars and scaffolds are not research records or live agent events.

@@ -200,20 +200,20 @@ function halo(c,x,y,col,r,alpha){const grad=c.createRadialGradient(x,y,0,x,y,r);
 function draw(s,c,w,h,t,activeAgent,exporting=false){
  const mode=s.mode==='field'?'field':'mind',st=states[mode],p=mode==='field'?fieldPrefs:prefs,start=performance.now();
  if(mode==='field'&&!exporting){const f=s.layout==='orbit'?'orbit':s.layout==='flow'?'flow':'clusters';if(f!==st.form)changeForm(f,'field');p.filter=s.filter}
- const dt=exporting?0:st.last===null?0:Math.min(90,Math.max(0,t-st.last));if(!exporting)st.last=t;
- if(s.rotate&&!reduced.matches&&!exporting)st.clock+=dt*p.speed;const tm=st.clock;
- if(!exporting)st.blend=Math.min(1,st.blend+(!s.rotate||reduced.matches?1:dt/1200));const m=ease(st.blend);
+ const dt=exporting?0:st.last===null?0:Math.min(250,Math.max(0,t-st.last));if(!exporting)st.last=t;
+ if(s.rotate&&!exporting)st.clock+=dt*p.speed;const tm=st.clock;
+ if(!exporting)st.blend=Math.min(1,st.blend+(reduced.matches&&!s.rotate&&!s.camera?.userMotion?1:dt/1000));const m=ease(st.blend);
  st.scale=mix(st.fromScale,layoutScale(st.form),m);st.shell=mix(st.fromShell,['anatomy','axis'].includes(st.form)?1:0,m);st.axis=mix(st.fromAxis,st.form==='axis'?1:0,m);st.angle=mix(st.fromAngle,st.form==='flow'?0:1,m);
  const px=Math.max(.80,Math.min(3.5,h/660));
  // The usable stage excludes the actual inspector width. A fixed left gutter keeps the legend clear.
  const panel=mode==='mind'?get('cortex-controls'):get('field-controls');
  const reserved=!exporting&&w>740&&!panel.hidden?panel.offsetWidth+24:0,leftGutter=!exporting&&w>850?150:0;
- const usable=Math.max(200,w-reserved-leftGutter),cx=leftGutter+usable*.5+s.panX,cy=h*.49+s.panY;
+ const usable=Math.max(200,w-reserved-leftGutter),originX=leftGutter+usable*.5,originY=h*.49;let cx=originX+s.panX,cy=originY+s.panY;
  const scale=Math.min(usable/(st.form==='anatomy'?3.94:st.form==='axis'?4.7:st.form==='orbit'?5.2:6.9),h/st.scale)*s.zoom;
- const yaw=s.yaw*st.angle,pitch=s.pitch*st.angle,cosY=Math.cos(yaw),sinY=Math.sin(yaw),cosP=Math.cos(pitch),sinP=Math.sin(pitch);
+ const orbital=st.form==='orbit';const yaw=(orbital?Math.sin(s.yaw)*.34:s.yaw)*st.angle,pitch=(s.pitch+(orbital?.23:Math.sin(s.yaw*.8)*.11))*st.angle,cosY=Math.cos(yaw),sinY=Math.sin(yaw),cosP=Math.cos(pitch),sinP=Math.sin(pitch);
  // Radial ontology turns around the central nucleus like the Universe. Neural shapes
  // use a restrained axial roll to keep the silhouette readable. Ribbons remain planar.
- const roll=st.form==='orbit'?s.yaw*.65:Math.sin(s.yaw)*.065*st.angle,cosR=Math.cos(roll),sinR=Math.sin(roll);
+ const roll=orbital?s.yaw:Math.sin(s.yaw)*.10*st.angle,cosR=Math.cos(roll),sinR=Math.sin(roll);
  function proj(q){let x=q[0],y=q[1],z=q[2],rx=cosY*x-sinY*z,rz=sinY*x+cosY*z,ry=cosP*y-sinP*rz;rz=sinP*y+cosP*rz;let depth=7/(7+rz*.48);return{x:cx+(rx*cosR-ry*sinR)*scale*depth,y:cy+(rx*sinR+ry*cosR)*scale*depth,depth,z:rz}}
  // A coherent travelling wave moves the scaffold, not its semantic hit targets.
  const waveTime=tm*.00088;
@@ -227,12 +227,14 @@ function draw(s,c,w,h,t,activeAgent,exporting=false){
  // Faint registration marks, no decorative chart metrics.
  c.strokeStyle='#26313a55';c.lineWidth=.6;c.beginPath();for(let j=1;j<8;j++){const x=w*j/8;c.moveTo(x,12);c.lineTo(x,17);c.moveTo(x,h-12);c.lineTo(x,h-17)}c.stroke();
  const colorKey=p.palette+':'+p.colour;if(!colorCache.has(colorKey))colorCache.set(colorKey,nodes.map((_,i)=>colorFor(i,p)));const cols=colorCache.get(colorKey),pp=new Array(N),world=new Array(N),visible=new Uint8Array(N),sel=by.get(s.selected),near=new Set(sel===undefined?[]:adjacent[sel]);let shown=0,actual=0;
- const morphTarget=locs[st.form];for(let i=0;i<N;i++){const a=st.source[i],b=morphTarget[i],q=[mix(a[0],b[0],m),mix(a[1],b[1],m),mix(a[2],b[2],m)];world[i]=q;pp[i]=proj(q);if((p.filter==='All'||nodes[i].type===p.filter)&&(!p.neighbours||sel===undefined||i===sel||near.has(i))){visible[i]=1;shown++}}
+ const morphTarget=locs[st.form];
+ if(!exporting&&s.camera?.focus&&!s.camera.flight&&!s.camera.pending){const i=by.get(s.camera.focus);if(i!==undefined){const a=st.source[i],b=morphTarget[i],q=[mix(a[0],b[0],m),mix(a[1],b[1],m),mix(a[2],b[2],m)],P=proj(q);s.panX=-(P.x-cx);s.panY=-(P.y-cy);s.camera.target.panX=s.panX;s.camera.target.panY=s.panY;cx=originX+s.panX;cy=originY+s.panY}}
+ for(let i=0;i<N;i++){const a=st.source[i],b=morphTarget[i],q=[mix(a[0],b[0],m),mix(a[1],b[1],m),mix(a[2],b[2],m)];world[i]=q;pp[i]=proj(q);if((p.filter==='All'||nodes[i].type===p.filter)&&(!p.neighbours||sel===undefined||i===sel||near.has(i))){visible[i]=1;shown++}}
  // Resolve focus from authoritative projected record, including offscreen records.
  if(!exporting&&s.camera){
   const cam=s.camera;s.cameraOrigin={x:cx-s.panX,y:cy-s.panY};
   if(cam.pending){const i=by.get(cam.pending);if(i!==undefined&&visible[i]){const P=pp[i],zoom=Math.min(4.5,Math.max(s.zoom, nodes[i].type==='Sector'?1.9:2.65)),ratio=zoom/s.zoom;
-   const target={zoom,panX:-(P.x-cx)*ratio,panY:-(P.y-cy)*ratio};cam.focus=cam.pending;window.ATLAS_MOTION.fly(s,target,t,720);if(!s.rotate||reduced.matches)window.ATLAS_MOTION.step(s,t,0,true);
+   const target={zoom,panX:-(P.x-cx)*ratio,panY:-(P.y-cy)*ratio};cam.focus=cam.pending;window.ATLAS_MOTION.fly(s,target,t,720);if(reduced.matches&&!s.rotate&&!cam.userMotion)window.ATLAS_MOTION.step(s,t,0,true);
   }cam.pending=null;}
  }
  const shellAlpha=p.shell?st.shell*(sel===undefined?1:.65):0;
@@ -241,6 +243,8 @@ function draw(s,c,w,h,t,activeAgent,exporting=false){
  if(st.form==='orbit'&&p.shell===false){c.save();c.strokeStyle='#71889d';c.lineWidth=.55;for(const radius of [1.0,1.6,2.2]){c.globalAlpha=.09;c.beginPath();for(let j=0;j<=80;j++){const a=j*tau/80,Q=proj([Math.cos(a)*radius,Math.sin(a)*radius*.76,0]);j?c.lineTo(Q.x,Q.y):c.moveTo(Q.x,Q.y)}c.stroke()}c.restore();}
  if(st.form==='orbit'&&p.shell===false){c.save();c.globalCompositeOperation='lighter';for(let j=0;j<5;j++){let a=tm*.00008*(j%2?-1:1)+j*1.7,rad=2.0+j*.14,prev=null;for(let k=0;k<=48;k++){let u=k/48,q=proj([Math.cos(a+u*1.3)*rad,Math.sin(a+u*1.3)*rad*.77,Math.sin(a+u*1.3+j)*.6]);if(prev){c.strokeStyle='#c4dce9';c.globalAlpha=.028+u*u*.23;c.lineWidth=.55*px;c.beginPath();c.moveTo(prev.x,prev.y);c.lineTo(q.x,q.y);c.stroke()}prev=q}halo(c,prev.x,prev.y,'#d8eefc',8*px,.63);c.fillStyle='#eaf6fc';c.globalAlpha=.9;c.fillRect(prev.x-.7*px,prev.y-.7*px,1.4*px,1.4*px)}c.restore()}
 
+ // The Mind's orbital guides are visual motion cues, not ontology edges.
+ if(mode==='mind'&&st.shell>.1&&s.rotate){c.save();c.globalCompositeOperation='lighter';const orbitAngle=tm*.00019;for(let j=0;j<3;j++){const rad=1.78+j*.16,tilt=.34+j*.16,phase=orbitAngle*(1+j*.23)+j*2.1,col=['#a6cfe0','#c6b38f','#98bcb8'][j];let last=null;c.strokeStyle=col;c.lineWidth=.48*px;c.globalAlpha=.075;c.beginPath();for(let k=0;k<=96;k++){const a=k*tau/96,P=proj([Math.cos(a)*rad,Math.sin(a)*rad*tilt-.15,Math.sin(a)*rad*.62]);k?c.lineTo(P.x,P.y):c.moveTo(P.x,P.y)}c.stroke();for(let k=0;k<4;k++){const a=phase+k*1.35,P=proj([Math.cos(a)*rad,Math.sin(a)*rad*tilt-.15,Math.sin(a)*rad*.62]);if(P.x<0||P.x>w||P.y<0||P.y>h)continue;halo(c,P.x,P.y,col,6*px,.45);c.globalAlpha=.65;c.fillStyle=col;c.fillRect(P.x-.65*px,P.y-.65*px,1.3*px,1.3*px)}}c.restore()}
  if(shellAlpha>.01){const step=p.density==='full'||exporting?1:4;
   if(p.material!=='particles'){
    for(const f of streamlines){const A=projectShell(f.a),M=projectShell(f.m),B=projectShell(f.b),col=scaffoldColor(f.k,p),q=[A.x,A.y,M.x,M.y,B.x,B.y];strokeBatch(c,col,shellAlpha*(f.major?.39:.095)*(.80+.20*Math.cos(tm*.0014+f.phase*tau)),px*(f.major?.85:.42),q);if(p.signals&&f.major)signals.push({q,col,u:(tm*.00021+f.phase)%1,a:shellAlpha*.62,visual:true})}
@@ -295,7 +299,7 @@ function draw(s,c,w,h,t,activeAgent,exporting=false){
  if(mode==='mind'){get('cam-readout').textContent=s.zoom.toFixed(2)+'×';get('cortex-metrics').textContent=fmt(shown)+' records / '+fmt(actual)+' enabled links';get('cortex-renderer').textContent=st.stats.renderer.toUpperCase()+' / '+Math.round(st.stats.frameMs)+' MS';}
  else{get('field-nodes').textContent=fmt(shown);get('field-link-count').textContent=fmt(actual);get('field-renderer').textContent=st.stats.renderer.toUpperCase()+' / '+Math.round(st.stats.frameMs)+' MS';}
 }
-function capture(mode='mind'){const st=states[mode],p=mode==='field'?fieldPrefs:prefs;if(!st.lastScene)return;const out=document.createElement('canvas');out.width=3840;out.height=2160;const c=out.getContext('2d');draw({...st.lastScene,panX:0,panY:0},c,3840,2160,st.last||0,'',true);c.fillStyle='#d4e1e7';c.font='26px monospace';c.fillText('ATLAS / V18  •  '+titles[st.form],70,68);c.fillStyle='#9badb8';c.font='20px monospace';c.fillText(fmt(st.stats.objects)+' OBJECTS / '+fmt(st.stats.edges)+' STORED LINKS  •  '+(p.shell?'VISUAL SCAFFOLD + SOURCE GRAPH':'SOURCE GRAPH'),70,108);out.toBlob(blob=>{if(!blob)return;const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='ATLAS_V18_'+mode+'_4K.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)},'image/png')}
+function capture(mode='mind'){const st=states[mode],p=mode==='field'?fieldPrefs:prefs;if(!st.lastScene)return;const out=document.createElement('canvas');out.width=3840;out.height=2160;const c=out.getContext('2d');draw({...st.lastScene,panX:0,panY:0},c,3840,2160,st.last||0,'',true);c.fillStyle='#d4e1e7';c.font='26px monospace';c.fillText('ATLAS / V19  •  '+titles[st.form],70,68);c.fillStyle='#9badb8';c.font='20px monospace';c.fillText(fmt(st.stats.objects)+' OBJECTS / '+fmt(st.stats.edges)+' STORED LINKS  •  '+(p.shell?'VISUAL SCAFFOLD + SOURCE GRAPH':'SOURCE GRAPH'),70,108);out.toBlob(blob=>{if(!blob)return;const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='ATLAS_V19_'+mode+'_4K.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)},'image/png')}
 function configure(){
  if(innerWidth<700){get('cortex-controls').hidden=true;get('cortex-settings').setAttribute('aria-expanded','false')}
  get('cortex-export').onclick=()=>capture();get('field-export').onclick=()=>capture('field');get('cortex-form').onchange=e=>changeForm(e.target.value);

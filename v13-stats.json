@@ -2,13 +2,13 @@
   "current": {
     "Sector": 60,
     "Employer": 1272,
-    "Programme": 383,
-    "Evidence": 879,
+    "Programme": 403,
+    "Evidence": 899,
     "Office": 64,
     "Project": 7
   },
-  "objects": 2665,
-  "edges": 3027,
+  "objects": 2705,
+  "edges": 3074,
   "new_employers": 272,
   "new_paths": 6,
   "additional_service_links": 1,
@@ -17,5 +17,6 @@
   "enriched_employers": 85,
   "service_profiles": 61,
   "directory_only": 522,
-  "sources_checked": "2026-12-23"
+  "sources_checked": "2026-12-23",
+  "dated_opportunities": 13
 }

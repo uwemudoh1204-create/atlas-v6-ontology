@@ -1,4 +1,4 @@
-/* ATLAS V16 — shared camera primitives. No dependencies or network access. */
+/* ATLAS V18 — shared camera primitives. No dependencies or network access. */
 (function(root){'use strict';
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  const mix=(a,b,t)=>a+(b-a)*t;
@@ -11,11 +11,14 @@
  function fly(s,target,time,duration=680){const c=s.camera;c.flight={from:snapshot(s),to:{...snapshot(s),...target},time,duration};c.target={...c.flight.to};}
  function step(s,now,dt,reduced=false,speed=1){const c=s.camera;
   if(s.rotate&&!reduced)c.clock+=dt*speed;
-  if(c.flight){const f=c.flight,u=reduced||!s.rotate?1:clamp((now-f.time)/f.duration,0,1),a=ease(u);for(const k of keys)s[k]=mix(f.from[k],f.to[k],a);if(u===1)c.flight=null;return;}
-  const a=reduced||!s.rotate?1:damping(dt);
-  const idle=s.rotate&&!reduced&&c.cruise&&!s.drag&&!s.hover&&!c.focus&&!c.pending&&now-c.lastInput>2800;
-  if(idle){c.target.yaw+=dt*.000038*speed;c.phase+=dt*.00035*speed;}
-  const zoom=c.target.zoom*(idle?1+.042*Math.sin(c.phase):1);
+  if(c.flight){c.orbiting=false;const f=c.flight,u=reduced||!s.rotate?1:clamp((now-f.time)/f.duration,0,1),a=ease(u);for(const k of keys)s[k]=mix(f.from[k],f.to[k],a);if(u===1)c.flight=null;return;}
+  const a=reduced||!s.rotate?1:damping(dt,115);
+  // The field travels continuously around its own centre, as in Universe.
+  // Hover and wheel input do not stop orbit; a selected investigation or drag holds it.
+  const orbit=s.rotate&&!reduced&&c.cruise&&!s.drag&&!c.focus&&!c.pending;
+  if(orbit){c.target.yaw+=dt*.000068*speed;c.phase+=dt*.00035*speed;}
+  const zoom=c.target.zoom;
+  c.orbiting=orbit;
   for(const k of keys)s[k]=mix(s[k],k==='zoom'?zoom:c.target[k],a);
  }
  root.ATLAS_MOTION={clamp,mix,ease,damping,anchor,snapshot,create,fly,step};

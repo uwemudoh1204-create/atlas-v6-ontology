@@ -40,12 +40,12 @@ class TestAPI(unittest.TestCase):
         r=conn.getresponse();result=r.read().decode();status=r.status;conn.close();return status,result
     def test_dataset_private_exclusion(self):
         d=json.loads((ROOT/'data/ontology_public.json').read_text())
-        self.assertEqual(len(d['nodes']),2107)
-        self.assertEqual(len(d['edges']),2462)
+        self.assertEqual(len(d['nodes']),2665)
+        self.assertEqual(len(d['edges']),3027)
         self.assertFalse(any(n['type'] in ('Candidate','Contact','Placement','Application') for n in d['nodes']))
     def test_health(self):
         status,text=self.req('/api/health')
-        self.assertEqual(status,200);self.assertEqual(json.loads(text)['version'],'13.8')
+        self.assertEqual(status,200);self.assertEqual(json.loads(text)['version'],'18.0')
     def test_rendering_assets_are_served(self):
         for asset in ('spectral-renderer.js','spectral.css','cinematic.css','cortex.css','cortex.js','universe.js','engine.js','motion.js'):
             status,body=self.req('/'+asset)

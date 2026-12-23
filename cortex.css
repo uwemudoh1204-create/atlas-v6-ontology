@@ -26,3 +26,18 @@
 
 /* V16 camera controls */
 .motion-controls{display:inline-flex;align-items:center;gap:4px;flex-wrap:nowrap}.motion-controls button{white-space:nowrap;min-width:30px}.motion-controls button[aria-pressed=true]{border-color:#739aa7;color:#d8edf2}.motion-controls button:disabled{opacity:.45;cursor:default}.motion-state{font-family:Consolas,monospace;color:#b5cdd7;font-size:10px;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.field-toolbar{flex-wrap:wrap}.neural-viewport canvas{touch-action:none}@media(max-width:700px){.motion-controls{max-width:100%;flex-shrink:0}.motion-controls button{font-size:9px;padding:6px 7px}.motion-state{max-width:160px}}
+
+/* V18 / Obsidian workspace: quiet controls, predictable gutters, a clear stage. */
+#screen-mind .overlay-header,#screen-field .overlay-header{padding:12px 22px 10px;border-bottom:1px solid #202833;background:#0a0e13}
+#screen-mind .field-toolbar,#screen-field .field-toolbar{padding:7px 16px;gap:6px;background:#0b1016;border-bottom:1px solid #25313c;align-items:center}
+#screen-mind .field-toolbar button,#screen-field .field-toolbar button{font-size:10px;min-height:30px;padding:6px 9px;border-color:#303e4b;border-radius:3px;color:#b4c2ce;letter-spacing:.025em}
+#screen-mind .field-toolbar button[aria-pressed=true],#screen-field .field-toolbar button[aria-pressed=true],#screen-mind .field-toolbar button.selected{background:#15222c;border-color:#5c798a;color:#e1eef5}
+#screen-mind .field-toolbar button:hover,#screen-field .field-toolbar button:hover{background:#1b2a37;border-color:#68899d}
+#screen-mind .cx-overlay{top:18px;left:18px}.cx-legend{padding:10px 10px 8px;width:138px;background:#080c12c9;border:1px solid #26333e;border-radius:3px}.cx-legend .cx-kicker{font-size:8px;line-height:1.5;letter-spacing:.08em}.cx-key{font-size:10px;line-height:1.9}
+#screen-mind .cx-controls,#screen-field .cx-controls{width:222px;background:#0b1017f7;border:1px solid #344653;border-radius:3px;padding:12px;box-shadow:0 8px 30px #0009}
+#screen-mind .cx-controls label,#screen-field .cx-controls label{grid-template-columns:1fr 118px;min-height:25px}
+#screen-mind .neural-footer,#screen-field .neural-footer{border-top:1px solid #24313b;background:#0b1016}
+.motion-state{font-variant-numeric:tabular-nums;color:#a9c2d2}
+@media(max-width:850px){.cx-legend{display:none}#screen-mind .overlay-header,#screen-field .overlay-header{padding:9px 12px}#screen-mind .field-toolbar,#screen-field .field-toolbar{padding:6px 8px}#screen-mind .cx-controls,#screen-field .cx-controls{width:170px;max-height:calc(100% - 18px);padding:8px}#screen-mind .cx-controls label,#screen-field .cx-controls label{grid-template-columns:1fr 84px}}
+
+#screen-mind .cx-controls[hidden],#screen-field .cx-controls[hidden]{display:none!important}

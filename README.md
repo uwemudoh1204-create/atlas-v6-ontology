@@ -1,3 +1,13 @@
+# ATLAS V18 — Obsidian Motion
+
+V18 is a focused interaction and layout update to V17. Universe drawing code and all research data are preserved. Mind and Ontology now orbit continuously with Motion and Orbit enabled, including during mouse-wheel zoom and hover. Click a record to fly into its neighbourhood and hold the camera; Orbit Hold resumes travel, Back restores the previous pose, and Recenter returns to the overview. Turning Motion off freezes automatic travel. Settings panels are collapsed initially; View Settings opens all previous controls. Radial Ontology adds central rotation, subtle coordinate rings and parallax stars; the neural silhouette retains its transparent data-particle structure. Relationship ribbons intentionally remain planar. Decorative stars and scaffolds are not research records or live agent events.
+
+Install: extract the website ZIP, open index.html, or upload its contents to the existing Pages repository. Full AI: use the included private server and setup instructions. Live AI requires a separately configured provider. No deployment or AI provider activation is included.
+
+The V17 catalogue remains intact (1,272 employers, 60 sectors, 383 programme records, 2,665 objects, 3,027 links). All previous source records and image references are retained. Full-density Canvas animation may still be slower than Universe on lower-powered computers. Reduced density and optional bloom remain available.
+
+## Previous release documentation
+
 # ATLAS V17 — Research & Complete Systems (23 December 2026)
 
 - 1,272 employer research records, 60 industries, 383 programme records, 879 evidence records, 64 offices, 7 projects; 2,665 objects and 3,027 edges. Previous IDs and edges retained.

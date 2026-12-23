@@ -1,3 +1,34 @@
+# ATLAS V15.0 — Astral Intelligence
+
+## V15 release notes (23 December 2026)
+
+This is a working update to V14 Kinetic, not a visual concept. The four supplied video references were reviewed in order: two orbital references, a neural silhouette/axis reference, and a spatial graph reference. The release retains the existing public corpus and Python backend.
+
+### 1 — Cosmos / Planets / Network
+- The default Cosmos mode replaces large planet discs with a luminous, rotating stellar network, warm accretion core, fine atmospheric dust and travelling survey arcs. The core, dust and exterior survey arcs are illustrative, not astronomical simulations or additional data records.
+- The public graph remains interactive. All 60 industry hubs, 1,000 employers and 1,047 linked programme/evidence/office/project objects are represented at the root when Members is on, with 2,462 stored links. The actual rendered count changes with filters.
+- Use View / Cosmos to cycle Cosmos → Planets → Network. The earlier planetary view is retained. Use the directory, clickable nodes and labels for navigation. Back and Core move up the hierarchy. Select Beams to hide links, Motion to pause, and Expand for a larger view.
+- Survey opens an analytical overview computed from the current directory query/pathway filter, or selected sector. It is not a live vacancy feed.
+
+### 2 — Mind
+- 85,000 structural particles and 21,009 record-linked micro-particles in full-density neural silhouette mode; the structural particles are illustrative. A fraction of the original volume is now woven into filament-shaped tracts with a more open non-biological form. The neural axis adds its own illustrative branches.
+- Optical bloom, animated signal trails, independent layout transitions, full/ reduced density, search and 4K capture. Use View Settings to disable bloom or reduce density on slower hardware. The 4K export mechanism is inherited from V14; V15's 4K export was not re-tested in this release.
+
+### 3 — Ontology
+- Default radial spatial view uses balanced sector anchor placement, a cool palette and curved source-linked edges. The central light and surrounding orbit guides are illustrative, not extra entities or relationships.
+- Existing cluster and relationship ribbon views remain. The actual graph is filterable by object class, relation type or selected neighbourhood. All original source links and record inspectors are retained.
+
+### Verification and limitations
+- All 12 Python backend regression tests passed. Isolated Chromium render and targeted interaction checks passed: Cosmos full graph counts, Survey, motion pause, Planets switch, Mind density and axis transition, Ontology graph and relation filters (377 HAS_PATHWAY links), Palantir neighbourhood (17 objects / 22 links), Companies/Map navigation and ULTRON input. No JavaScript page errors in that run.
+- Live navigation was blocked by the test environment; browser tests used inline local assets. Hardware GPU rendering, native 4K export for V15, sustained frame rate and live external services were not verified. The software-rendered full-density Mind sampled around 55–67 ms/frame in the final targeted check at 1600×1000. Reduced density and disabling bloom can help. This is not a measured 90/100 aesthetic rating or a production performance guarantee.
+- Public and Full AI editions preserve the same underlying V14 data. ULTRON's real AI connection still requires the private backend and your own configured credentials. No keys are included. The website edition is static and should not receive private keys.
+
+## Setup
+Extract the ZIP. For the Website Edition, open index.html or upload the extracted files to your existing GitHub Pages repository. For the Full AI Edition, use START_ATLAS_WINDOWS.bat (or START_ATLAS_MAC_LINUX.sh), follow the existing private AI setup below, and keep the server credentials private.
+
+---
+## Earlier release notes and detailed setup (V14 and earlier)
+
 # ATLAS V14.0 — Kinetic Intelligence
 
 ## Current release: The Mind and Ontology

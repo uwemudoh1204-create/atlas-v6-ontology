@@ -1,3 +1,32 @@
+# ATLAS V17 — Research & Complete Systems (23 December 2026)
+
+- 1,272 employer research records, 60 industries, 383 programme records, 879 evidence records, 64 offices, 7 projects; 2,665 objects and 3,027 edges. Previous IDs and edges retained.
+- 272 new catalogue records: 60 source-linked service profiles, 7 enriched profiles and 205 directory research targets; two existing profiles refreshed (69 new/refreshed overviews). See `data/v17-research-batch.csv` for the source register. Directory entries establish research leads, not comprehensive corporate verification or vacancies.
+- Quantity Surveying & Cost Consulting now includes 78 linked firms, including secondary sector memberships. Expanded systems render all branches, not just one directory page. Search within a system; use the directory to select any company even if a label is hidden to avoid overlap.
+- Company dossiers show a plain-English overview, practical examples (general industry context, not claims of specific projects) and explanations of technical terms. Six additional career pathway/role records are source-linked; current availability is unverified.
+- Existing visuals, office/media data and private AI connection retained. New image/logo coverage is not comprehensive. Live AI still needs private credentials and a running backend. Isolated browser tests and 12 backend tests passed; live services and production performance not verified.
+
+Open `index.html`, select Universe → Quantity Surveying & Cost Consulting, and search Quantem. Select Open Object, then Expand Company Dossier. For hosted use upload the Website ZIP contents to GitHub Pages. Full AI setup instructions remain below.
+
+---
+
+# ATLAS V16 — Unified Motion
+
+V16 is a focused camera and navigation upgrade to V15 Astral. The original catalogue and visual assets are preserved.
+
+- Mind and Ontology: eased scroll zoom anchored to the pointer; smooth orbit and pan; record-selection camera flights; explicit focus, camera Back, zoom in/out, recenter and idle drift controls. Back restores the camera without changing the inspector selection.
+- Cosmos: common easing, damping and cursor-anchoring primitives; existing planetary renderer and navigation retained.
+- Semantic labels: additional employer detail at medium zoom, and linked record labels at deep zoom. Underlying graph counts are unchanged.
+- Reduced motion or Motion Off disables camera flight interpolation.
+
+## Controls
+Open index.html. Navigate to The Mind or Ontology. Scroll to zoom; drag to rotate; Shift-drag to pan (touch drag pans). Click a record or search its name and press Enter to fly to it. Back restores the previous view; Recenter resets the camera. Drift On/Off controls the idle camera. Keyboard: arrows rotate; + / - zoom; 0 resets.
+
+## Validation and limits
+Isolated Chromium interaction checks passed: zoom, record focus, Back, neighbourhood filtering, motion-off zoom, and Cosmos navigation. Network navigation was blocked in the test environment; external services and GPU performance remain unverified. Full-density Mind render cost is still high (approximately 70–85 ms in sampled software-rendered frames). Use Reduced density and turn off Optical bloom if needed. The new camera is not a native GPU 3D engine. No live AI credentials are included.
+
+---
+
 # ATLAS V15.0 — Astral Intelligence
 
 ## V15 release notes (23 December 2026)

@@ -151,12 +151,12 @@ const titles={anatomy:'01 / NEURAL SILHOUETTE',axis:'02 / NEURAL AXIS',clusters:
 const states={mind:makeState('anatomy'),field:makeState('orbit')};
 function makeState(form){return{form,source:locs[form],blend:1,clock:0,last:null,scale:layoutScale(form),fromScale:layoutScale(form),shell:form==='anatomy'?1:0,fromShell:form==='anatomy'?1:0,axis:0,fromAxis:0,angle:form==='flow'?0:1,fromAngle:form==='flow'?0:1,lastScene:null,stats:null}}
 function layoutScale(f){return f==='anatomy'?3.65:f==='axis'?4.65:f==='flow'?4.35:f==='orbit'?5.55:5.0}
-function ease(t){return t*t*t*(t*(t*6-15)+10)}
+function ease(t){return window.ATLAS_MOTION.ease(t)}
 function changeForm(form,mode='mind'){
  const st=states[mode],p=mode==='mind'?prefs:fieldPrefs;if(!locs[form]||form===st.form)return;
  const m=ease(st.blend),target=locs[st.form];st.source=target.map((b,i)=>b.map((x,k)=>mix(st.source[i][k],x,m)));
  st.fromScale=st.scale;st.fromShell=st.shell;st.fromAxis=st.axis;st.fromAngle=st.angle;st.form=form;st.blend=0;p.form=form;
- if(mode==='mind'){get('cortex-mode').textContent=titles[form];get('cortex-form').value=form}
+ if(mode==='mind'){window.ATLAS_NEURAL?.recenter('mind');get('cortex-mode').textContent=titles[form];get('cortex-form').value=form}
 }
 function rgb(hex){return [parseInt(hex.slice(1,3),16)/255,parseInt(hex.slice(3,5),16)/255,parseInt(hex.slice(5,7),16)/255]}
 const rgbCache=new Map();function channels(hex){if(!rgbCache.has(hex))rgbCache.set(hex,rgb(hex));return rgbCache.get(hex)}
@@ -218,6 +218,13 @@ function draw(s,c,w,h,t,activeAgent,exporting=false){
  c.strokeStyle='#26313a55';c.lineWidth=.6;c.beginPath();for(let j=1;j<8;j++){const x=w*j/8;c.moveTo(x,12);c.lineTo(x,17);c.moveTo(x,h-12);c.lineTo(x,h-17)}c.stroke();
  const cols=nodes.map((_,i)=>colorFor(i,p)),pp=new Array(N),world=new Array(N),visible=new Uint8Array(N),sel=by.get(s.selected),near=new Set(sel===undefined?[]:adjacent[sel]);let shown=0,actual=0;
  const morphTarget=locs[st.form];for(let i=0;i<N;i++){const a=st.source[i],b=morphTarget[i],q=[mix(a[0],b[0],m),mix(a[1],b[1],m),mix(a[2],b[2],m)];world[i]=q;pp[i]=proj(q);if((p.filter==='All'||nodes[i].type===p.filter)&&(!p.neighbours||sel===undefined||i===sel||near.has(i))){visible[i]=1;shown++}}
+ // Resolve focus from authoritative projected record, including offscreen records.
+ if(!exporting&&s.camera){
+  const cam=s.camera;s.cameraOrigin={x:cx-s.panX,y:cy-s.panY};
+  if(cam.pending){const i=by.get(cam.pending);if(i!==undefined&&visible[i]){const P=pp[i],zoom=Math.min(4.5,Math.max(s.zoom, nodes[i].type==='Sector'?1.9:2.65)),ratio=zoom/s.zoom;
+   const target={zoom,panX:-(P.x-cx)*ratio,panY:-(P.y-cy)*ratio};cam.focus=cam.pending;window.ATLAS_MOTION.fly(s,target,t,720);if(!s.rotate||reduced.matches)window.ATLAS_MOTION.step(s,t,0,true);
+  }cam.pending=null;}
+ }
  const shellAlpha=p.shell?st.shell*(sel===undefined?1:.65):0;
  const signals=[];let scaffoldDrawn=0,linkedDrawn=0;
  if(st.form==='orbit'&&p.shell===false){c.save();c.globalCompositeOperation='lighter';for(let j=0;j<5;j++){let a=tm*.00008*(j%2?-1:1)+j*1.7,rad=2.0+j*.14,prev=null;for(let k=0;k<=48;k++){let u=k/48,q=proj([Math.cos(a+u*1.3)*rad,Math.sin(a+u*1.3)*rad*.77,Math.sin(a+u*1.3+j)*.6]);if(prev){c.strokeStyle='#c4dce9';c.globalAlpha=.028+u*u*.23;c.lineWidth=.55*px;c.beginPath();c.moveTo(prev.x,prev.y);c.lineTo(q.x,q.y);c.stroke()}prev=q}halo(c,prev.x,prev.y,'#d8eefc',8*px,.63);c.fillStyle='#eaf6fc';c.globalAlpha=.9;c.fillRect(prev.x-.7*px,prev.y-.7*px,1.4*px,1.4*px)}c.restore()}
@@ -260,6 +267,8 @@ function draw(s,c,w,h,t,activeAgent,exporting=false){
  // Labels are collision-checked; semantic labels show actual employer counts per sector.
  c.font=`${Math.round(10*px)}px "IBM Plex Mono",Consolas,monospace`;c.textBaseline='middle';c.textAlign='left';
  let labels=projected.filter(P=>P.node.id===s.selected||P.node.id===s.hover);if(p.labels==='semantic'||p.labels==='sectors'){let budget=w<650?3:mode==='field'?8:7;for(const {i} of ranks.slice(0,p.labels==='sectors'?60:st.form==='flow'?Math.min(6,budget):budget)){const n=nodes[sectors[i]],q=projected.find(P=>P.node.id===n.id);if(q&&!labels.includes(q))labels.push(q)}}
+ // Semantic zoom changes label detail, not the underlying stored graph or counts.
+ if(p.labels==='semantic'&&s.zoom>1.35){const relevant=projected.filter(P=>P.node.type!=='Sector'&&(s.zoom>=2.15||P.node.type==='Employer')).sort((a,b)=>{const ai=by.get(a.node.id),bi=by.get(b.node.id);return (near.has(bi)?1:0)-(near.has(ai)?1:0)||Math.hypot(a.x-w*.5,a.y-h*.49)-Math.hypot(b.x-w*.5,b.y-h*.49)});for(const P of relevant.slice(0,w<700?5:s.zoom>2.15?18:10))if(!labels.includes(P))labels.push(P);}
  const rects=[],labelHits=[],right=w-reserved-9;for(const P of labels){const n=P.node,i=by.get(n.id),focus=n.id===s.selected||n.id===s.hover,isSector=n.type==='Sector',col=cols[i],txt=n.label.length>30?n.label.slice(0,29)+'…':n.label,sub=isSector?fmt(employerCounts[cluster[i]]||0)+' employers':n.type.toUpperCase();const width=Math.max(c.measureText(txt).width,c.measureText(sub).width)+16*px,height=(focus||p.labels==='semantic')?32*px:18*px;let placed=null;
   const left=mode==='mind'&&w>700?140:6;let candidates=[[13,-18],[-width-13,-18],[13,15],[-width-13,15],[4,-height-24],[4,26]];
   if(mode==='mind'&&['anatomy','axis'].includes(st.form)&&!focus&&w>1050){const side=P.x<cx?-1:1,anchor=side<0?cx-scale*1.84-width:cx+scale*1.82;const dx=anchor-P.x;candidates=[[dx,-height/2],[dx,-height-18],[dx,18],[dx,-height*2-22],[dx,height+22],...candidates]}
@@ -272,7 +281,7 @@ function draw(s,c,w,h,t,activeAgent,exporting=false){
  if(mode==='mind'){get('cam-readout').textContent=s.zoom.toFixed(2)+'×';get('cortex-metrics').textContent=fmt(shown)+' records / '+fmt(actual)+' enabled links';get('cortex-renderer').textContent=st.stats.renderer.toUpperCase()+' / '+Math.round(st.stats.frameMs)+' MS';}
  else{get('field-nodes').textContent=fmt(shown);get('field-link-count').textContent=fmt(actual);get('field-renderer').textContent=st.stats.renderer.toUpperCase()+' / '+Math.round(st.stats.frameMs)+' MS';}
 }
-function capture(mode='mind'){const st=states[mode],p=mode==='field'?fieldPrefs:prefs;if(!st.lastScene)return;const out=document.createElement('canvas');out.width=3840;out.height=2160;const c=out.getContext('2d');draw({...st.lastScene,panX:0,panY:0},c,3840,2160,st.last||0,'',true);c.fillStyle='#d4e1e7';c.font='26px monospace';c.fillText('ATLAS / V15  •  '+titles[st.form],70,68);c.fillStyle='#9badb8';c.font='20px monospace';c.fillText(fmt(st.stats.objects)+' OBJECTS / '+fmt(st.stats.edges)+' STORED LINKS  •  '+(p.shell?'VISUAL SCAFFOLD + SOURCE GRAPH':'SOURCE GRAPH'),70,108);out.toBlob(blob=>{if(!blob)return;const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='ATLAS_V15_'+mode+'_4K.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)},'image/png')}
+function capture(mode='mind'){const st=states[mode],p=mode==='field'?fieldPrefs:prefs;if(!st.lastScene)return;const out=document.createElement('canvas');out.width=3840;out.height=2160;const c=out.getContext('2d');draw({...st.lastScene,panX:0,panY:0},c,3840,2160,st.last||0,'',true);c.fillStyle='#d4e1e7';c.font='26px monospace';c.fillText('ATLAS / V16  •  '+titles[st.form],70,68);c.fillStyle='#9badb8';c.font='20px monospace';c.fillText(fmt(st.stats.objects)+' OBJECTS / '+fmt(st.stats.edges)+' STORED LINKS  •  '+(p.shell?'VISUAL SCAFFOLD + SOURCE GRAPH':'SOURCE GRAPH'),70,108);out.toBlob(blob=>{if(!blob)return;const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='ATLAS_V16_'+mode+'_4K.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)},'image/png')}
 function configure(){
  if(innerWidth<700){get('cortex-controls').hidden=true;get('cortex-settings').setAttribute('aria-expanded','false')}
  get('cortex-export').onclick=()=>capture();get('field-export').onclick=()=>capture('field');get('cortex-form').onchange=e=>changeForm(e.target.value);

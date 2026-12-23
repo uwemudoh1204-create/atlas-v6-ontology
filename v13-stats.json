@@ -1,1 +1,21 @@
-{"original":{"Sector":30,"Employer":754,"Programme":309,"Evidence":313,"Office":57,"Project":7},"current":{"Sector":60,"Employer":1000,"Programme":377,"Evidence":599,"Office":64,"Project":7},"objects":2107,"edges":2462,"previous_objects":1470,"previous_edges":1776,"new_employers":246,"enriched_employers":78,"directory_only":317,"new_routes":68,"upgraded_routes":4,"new_dossiers":30,"office_records":64,"new_offices":7,"published_logos":9,"media_references":7,"employers_with_pathways":196,"previous_employers_with_pathways":168,"new_employers_with_pathways":24,"source_mix":{"ft250":103,"ft100":57,"prh":1,"harper":1,"hachette":1,"fdf":15,"rail":15,"cues":1,"volker":1,"energy":15,"pub":9,"arch":9,"notts":18},"route_counts":{"2027 London apprenticeship vacancies published":1,"London 2027 programme advertised; conflicting closing dates":1,"UK school-leaver apprenticeship programme confirmed":1,"Confirmed UK apprentice development programme":1,"Confirmed apprenticeship pathway; no published 2027 vacancy":1,"Confirmed programme; current opening date unpublished":1,"Established UK apprenticeship intake; listing currently marked closed":1,"Published UK list of degree apprentice disciplines":1,"2027 UK Quantity Surveying Degree Apprenticeship incl. London":1,"Employer announced planned 2027 intake information":1,"2027 Flying Start degree programmes published":1,"UK school-leaver BrightStart pathway":1,"London Audit Apprenticeship Autumn 2027 listing":1,"2027 Audit Technology School Leaver Programme":1,"2027 London QS Apprentice vacancy":1,"Confirmed 2027 programme; opening announced":1,"Financial Services Apprenticeship with London among available locations":1,"2027 London degree apprenticeship previously advertised":1,"Graduate":147,"Industrial placement":65,"Insight / work experience":15,"Internship":93,"Vacation scheme":1,"Training contract":2,"Apprenticeship (level unspecified)":6,"Degree apprenticeship":6,"Apprenticeship":19,"Fellowship":1,"Work and study (funding unverified)":1,"Work experience":1,"Other early career":2},"sources_checked":"2026-12-22"}
+{
+  "current": {
+    "Sector": 60,
+    "Employer": 1272,
+    "Programme": 383,
+    "Evidence": 879,
+    "Office": 64,
+    "Project": 7
+  },
+  "objects": 2665,
+  "edges": 3027,
+  "new_employers": 272,
+  "new_paths": 6,
+  "additional_service_links": 1,
+  "new_or_refreshed_service_profiles": 69,
+  "employers_with_pathways": 199,
+  "enriched_employers": 85,
+  "service_profiles": 61,
+  "directory_only": 522,
+  "sources_checked": "2026-12-23"
+}

@@ -43,7 +43,7 @@ function make(graph,register,core){
   function sectorMatches(r){const text=norm([r.discipline,r.sector,r.title].join(' '));if(qs&&!/quantity survey|cost manage|cost consult|commercial and cost/.test(text))return false;if(finance&&!/finance|bank|investment|asset manage|financial/.test(text))return false;return true;}
   const publishedLocation=r=>r.kind==='dated'&&requestedCities.some(city=>contains(norm(r.location),city))&&!/not confirmed|not verified|not established/i.test(r.location||'');
   const current=r=>r.kind==='dated'&&['form_visible','advertised'].includes(core.classify(r,today));
-  if(!ids.length&&/\b(?:at|with) [a-z0-9]/.test(q)&&!(/\b(?:at|with) (?:companies|employers|firms|consultancies|a degree|a level|level|london|a company|a firm|a consultancy)\b/.test(q)))return 'ULTRON / LOCAL CAREER INTELLIGENCE\n\nNo named employer matched the public corpus. Use Find or the Companies workspace to identify the firm; I will not substitute another employer or invent its recruitment status.';
+  if(!ids.length&&/\b(?:at|with) [a-z0-9]/.test(q)&&!(/\b(?:at|with) (?:companies|employers|firms|consultancies|a degree|a level|level|london|a company|a firm|a consultancy)\b/.test(q)))return 'JARVIS / LOCAL CAREER INTELLIGENCE\n\nNo named employer matched the public corpus. Use Find or the Companies workspace to identify the firm; I will not substitute another employer or invent its recruitment status.';
   let candidates=(ids.length?ids.flatMap(id=>byEmployer.get(id)||[]):records).filter(r=>routeMatches(r)&&sectorMatches(r));
   // Explicit firms keep pathway notes with location uncertainty; broad location queries only use documented dated locations.
   if(requestedCities.length&&!ids.length)candidates=candidates.filter(publishedLocation);
@@ -56,7 +56,7 @@ function make(graph,register,core){
   // Reserve a result per explicitly named employer, preserving multi-firm comparison.
   const reserved=ids.map(id=>candidates.find(r=>r.employerId===id)).filter(Boolean);
   const results=[...new Set([...reserved,...candidates])].slice(0,ids.length?Math.max(8,Math.min(ids.length,12)):8);
-  const title='ULTRON / LOCAL CAREER INTELLIGENCE';
+  const title='JARVIS / LOCAL CAREER INTELLIGENCE';
   let lines=[title,'Corpus snapshot, not a live search. Statuses refer to recorded evidence, not a guarantee that applications remain open.'];
   if(ids.length)for(const id of ids){const e=nodes.get(id);if(!candidates.some(r=>r.employerId===id))lines.push((e?.label||id)+': No matching pathway or vacancy in the available evidence. This does not mean none exists.');}
   if(!results.length){lines.push('No matching '+(wantsAvailability?'recently evidenced vacancy':'source-linked pathway')+' in this snapshot. Check the official employer careers pages; broaden the search if appropriate.');return lines.join('\n\n');}

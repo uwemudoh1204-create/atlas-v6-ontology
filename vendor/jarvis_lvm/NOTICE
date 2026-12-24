@@ -1,0 +1,28 @@
+Jarvis LVM
+Copyright 2026 StealthAI
+
+This distribution includes or is derived from the following works:
+
+Kokoro-82M
+  https://huggingface.co/hexgrad/Kokoro-82M
+  Copyright 2025 hexgrad
+  Licensed under the Apache License, Version 2.0.
+
+Kokoro v1.0 ONNX export and voice bundle
+  https://github.com/thewh1teagle/kokoro-onnx
+  Copyright 2025 thewh1teagle
+  The kokoro-onnx runtime is licensed under the MIT License.
+  The exported Kokoro-82M weights remain subject to the Apache License 2.0.
+
+Kokoro voice styles (voices-v1.0.bin)
+  Derived from the Kokoro-82M voice pack.
+  Licensed under the Apache License, Version 2.0.
+
+Jarvis LVM style vectors (jarvis-classic.npy, jarvis-deep.npy)
+  Copyright 2026 StealthAI
+  Linear blends of the Kokoro voices bm_george, bm_daniel, and bm_lewis.
+  Licensed under the Apache License, Version 2.0.
+
+No audio from Marvel, Disney, or any Paul Bettany performance is included.
+"JARVIS" is used only to describe the style of the synthetic voice. This
+project is not affiliated with or endorsed by Marvel, Disney, or Paul Bettany.

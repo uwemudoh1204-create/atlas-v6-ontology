@@ -1,0 +1,5 @@
+Source: https://huggingface.co/broduer/Jarvis
+Pinned revision: 9f93cee11e4b2420b13f80858be1ebb14274490c
+Original Apache-2.0 licensed source and notices preserved in this folder.
+The three JARVIS style vectors are original blends of Kokoro British male voices,
+not cloned actor speech. Models are separately downloaded after user approval.

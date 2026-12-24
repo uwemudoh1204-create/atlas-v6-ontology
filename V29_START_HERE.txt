@@ -1,0 +1,34 @@
+ATLAS V29 OBSIDIAN | COMMERCIAL INTELLIGENCE OPERATIONS
+==============================================
+WINDOWS — KEEP YOUR EXISTING V28 MEMORY AND VOICE
+1. Close the V28 ATLAS terminal with Ctrl+C. Extract this entire ZIP.
+2. Open the extracted V29 folder, double-click UPGRADE_EXISTING_V28_WINDOWS.bat.
+   Choose your extracted, working V28 folder. The updater backs up changed code
+   and preserves the database, voice runtime, and public ontology.
+3. In the upgraded folder that opens, run START_ATLAS_V29_WINDOWS.bat.
+   Leave its terminal open. The browser opens to Operations on localhost.
+   Use STANDARD for the bigger model if your computer is fast enough.
+4. In the JARVIS tab, reconnect your Tavily web key using CONNECT WEB KEY.
+   The key remains in the running server's memory, never in GitHub or the ZIP.
+
+If you do not already have V28, run START_ATLAS_V29_WINDOWS.bat from this
+extracted full V29 folder and follow the local setup prompts.
+Do not run from inside the ZIP. Do not upload this private full edition to GitHub.
+
+FIRST REAL WORKFLOW
+- Operations > WORKED EXAMPLE loads a dated, sourced Ark Union Park case.
+- Open the linked Ridge ontology object, mapped office or opportunities.
+- Click INVESTIGATE WITH JARVIS. Review the proposed public query, then Send.
+- Click ATTACH TO CASE when the web result and source links arrive.
+- In Operations, record which claims the sources establish, commercial
+  interpretation, uncertainty, decision and next action. Save and export.
+- Ask JARVIS “What did I just ask?” or “What did we discuss about Ark?”
+  Say “Remember that …” to explicitly save a personal fact across new chats.
+- New chats keep saved facts; earlier completed turns remain in local history.
+  Ask “What do you remember about me?” to inspect explicitly saved facts.
+- “Forget [exact fact]” removes that saved fact, not past transcript entries.
+
+The local case file and chat history are stored on your own machine.
+The public query you send to Tavily leaves the device. Private case notes
+are not automatically included in public search. If you select the optional
+cloud model, ordinary model questions/context may be sent to the provider.

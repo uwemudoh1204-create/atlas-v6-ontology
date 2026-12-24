@@ -1,63 +1,63 @@
 /* ATLAS V12.3 — a visible, persistent, keyboard-first intelligence conversation.
    Visual language: reserved, dense, near-black; never confuse animations with cognition. */
-:root{--dialogue-border:#33414c;--dialogue-accent:#a0c4d5;--dialogue-bg:#090d12}
-.chat-launch{border-left:1px solid #34414b!important;color:#d2e5ed!important;background:linear-gradient(110deg,#10212b,#0c1119)!important;letter-spacing:.06em!important;font-weight:600!important}
-.chat-launch:hover{background:#1b303d!important}
-.right-panel{width:clamp(375px,36vw,555px);background:#080c10;border-left:1px solid #3b4e5b;box-shadow:-12px 0 30px #0006;transition:width .2s ease,transform .2s ease}
-.right-panel .panel-tabs{height:47px;flex:none;background:#080d12}
-.right-panel .panel-tab.active{background:#131e27;color:#dcebf1;border-bottom-color:#9dc8d7}
-.right-panel .panel-meta{height:33px;background:#0a1219}
-.ultron-chat-toolbar{flex:none;min-height:66px;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 15px;background:linear-gradient(180deg,#131e26,#0c131a);border-bottom:1px solid #2a3a44}
-.ultron-chat-toolbar strong{font:600 10px var(--mono);letter-spacing:.075em;color:#d8eaf1}
-.ultron-chat-toolbar small{display:block;margin:5px 0 0 12px;font:10px/1.45 var(--sans);letter-spacing:0;color:#91a7b2;max-width:340px}
-.chat-tiny-status{color:#b0a17d;font:12px var(--mono);margin-right:5px}.chat-tiny-status.connected{color:#88c8b0}
+:root{--dialogue-border:#313131;--dialogue-accent:#c3c3c3;--dialogue-bg:#0a0a0a}
+.chat-launch{border-left:1px solid #313131!important;color:#e8e8e8!important;background:linear-gradient(110deg,#171717,#0d0d0d)!important;letter-spacing:.06em!important;font-weight:600!important}
+.chat-launch:hover{background:#222222!important}
+.right-panel{width:clamp(375px,36vw,555px);background:#080808;border-left:1px solid #4b4b4b;box-shadow:-12px 0 30px #00000066;transition:width .2s ease,transform .2s ease}
+.right-panel .panel-tabs{height:47px;flex:none;background:#090909}
+.right-panel .panel-tab.active{background:#161616;color:#eeeeee;border-bottom-color:#c5c5c5}
+.right-panel .panel-meta{height:33px;background:#0d0d0d}
+.ultron-chat-toolbar{flex:none;min-height:66px;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 15px;background:linear-gradient(180deg,#161616,#0e0e0e);border-bottom:1px solid #2a2a2a}
+.ultron-chat-toolbar strong{font:600 10px var(--mono);letter-spacing:.075em;color:#ededed}
+.ultron-chat-toolbar small{display:block;margin:5px 0 0 12px;font:10px/1.45 var(--sans);letter-spacing:0;color:#a3a3a3;max-width:340px}
+.chat-tiny-status{color:#b0a17d;font:12px var(--mono);margin-right:5px}.chat-tiny-status.connected{color:#bebebe}
 .ultron-chat-actions{display:flex;gap:5px;align-items:center;flex:none}
-.ultron-chat-actions button{font:9px var(--mono);padding:8px 9px;color:#a7bcc8;border:1px solid #344751;background:#101922;white-space:nowrap}
-.ultron-chat-actions button:hover{border-color:#7fa4b5;background:#1b2b34;color:#fff}
+.ultron-chat-actions button{font:9px var(--mono);padding:8px 9px;color:#bdbdbd;border:1px solid #444444;background:#121212;white-space:nowrap}
+.ultron-chat-actions button:hover{border-color:#9d9d9d;background:#1f1f1f;color:#ffffff}
 #panel-chat{flex:1;min-height:130px;overflow:hidden}
-#panel-chat .chat-stream{padding:16px 19px 27px;background:radial-gradient(ellipse at 50% 0,#11212b66,transparent 56%),#090e14}
-.system-message{border:1px solid #2b414c;border-left:3px solid #719bac;border-radius:4px;padding:16px;background:#111b23}
-.system-label{font-size:12px;color:#d7e8ee}
-.system-message p{font-size:13px;line-height:1.7;color:#bdced8}
+#panel-chat .chat-stream{padding:16px 19px 27px;background:radial-gradient(ellipse at 50% 0,#17171766,transparent 56%),#0a0a0a}
+.system-message{border:1px solid #2f2f2f;border-left:3px solid #939393;border-radius:4px;padding:16px;background:#131313}
+.system-label{font-size:12px;color:#ebebeb}
+.system-message p{font-size:13px;line-height:1.7;color:#d0d0d0}
 .mode-warning{color:#bea998;font:10px/1.65 var(--mono)}
 .chat-message{padding:17px 4px 20px}
 .chat-message .speaker{font-size:10px;letter-spacing:.06em;margin-bottom:10px}
-.chat-message .body{font-size:14px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;color:#e0eaf0}
-.chat-message.user{padding:13px 14px;margin:12px 0;background:#15232d;border:1px solid #28404f;border-radius:8px}
-.chat-message.user .body{color:#f1f6f8}
-.chat-message.assistant{border-bottom:1px solid #24363e}
-.chat-message.assistant .body{color:#d4e3ec}
-.ultron-prompt-host{flex:none;position:relative;background:#0b1218;border-top:1px solid #465c68;padding:0;z-index:12}
-.ultron-prompt-host .composer-area{position:static!important;transform:none!important;display:block!important;width:100%!important;max-width:none!important;left:auto!important;bottom:auto!important;box-shadow:none!important;background:#0e171f!important;border:none!important;backdrop-filter:none!important}
-.ultron-prompt-host .composer-context{height:28px;background:#13202a;font-size:9px}
+.chat-message .body{font-size:14px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;color:#eeeeee}
+.chat-message.user{padding:13px 14px;margin:12px 0;background:#191919;border:1px solid #2e2e2e;border-radius:8px}
+.chat-message.user .body{color:#fbfbfb}
+.chat-message.assistant{border-bottom:1px solid #272727}
+.chat-message.assistant .body{color:#e6e6e6}
+.ultron-prompt-host{flex:none;position:relative;background:#0d0d0d;border-top:1px solid #585858;padding:0;z-index:12}
+.ultron-prompt-host .composer-area{position:static!important;transform:none!important;display:block!important;width:100%!important;max-width:none!important;left:auto!important;bottom:auto!important;box-shadow:none!important;background:#111111!important;border:none!important;backdrop-filter:none!important}
+.ultron-prompt-host .composer-context{height:28px;background:#171717;font-size:9px}
 .ultron-prompt-host #prompt-form{padding:11px 13px;gap:8px;align-items:flex-end}
-.ultron-prompt-host #prompt{min-height:88px;font-size:14px;line-height:1.65;background:#090f15;border:1px solid #425864;border-radius:6px;padding:12px 12px;resize:vertical;max-height:220px;outline:none}
-.ultron-prompt-host #prompt:focus{border-color:#a2c8d6;box-shadow:0 0 0 2px #476f813d}
+.ultron-prompt-host #prompt{min-height:88px;font-size:14px;line-height:1.65;background:#0b0b0b;border:1px solid #545454;border-radius:6px;padding:12px 12px;resize:vertical;max-height:220px;outline:none}
+.ultron-prompt-host #prompt:focus{border-color:#c6c6c6;box-shadow:0 0 0 2px #6868683d}
 .ultron-prompt-host .send-actions{flex-direction:column;align-self:flex-end;gap:5px}
 .ultron-prompt-host .send-actions button{height:38px;min-width:80px;font-size:10px}
-.ultron-prompt-host #target-btn{border-color:#395260}
-.ultron-prompt-host .send-actions .send-btn{background:#c0d6e0;color:#0b171d;border:1px solid #d4e6eb}
-.ultron-prompt-host .send-actions .stop-btn{color:#e5b0a5;background:#251b1b;border:1px solid #5a4141}
+.ultron-prompt-host #target-btn{border-color:#4e4e4e}
+.ultron-prompt-host .send-actions .send-btn{background:#d7d7d7;color:#101010;border:1px solid #e9e9e9}
+.ultron-prompt-host .send-actions .stop-btn{color:#e5b0a5;background:#161616;border:1px solid #464646}
 .ultron-prompt-host .send-actions .stop-btn:disabled{display:none}
-.chat-context-controls{display:flex;align-items:center;gap:9px;min-height:35px;padding:5px 13px 2px;border-bottom:1px solid #293b46;flex-wrap:wrap}
-.chat-context-controls label{font:9px var(--mono);color:#8dabb9;letter-spacing:.04em}
-#answer-depth{font:10px var(--mono);color:#cddce5;background:#0b161e;border:1px solid #354a55;padding:5px 7px}
-.chat-activity{font:9px var(--mono);color:#8dbfa5;margin-left:auto;white-space:nowrap;letter-spacing:.025em}
+.chat-context-controls{display:flex;align-items:center;gap:9px;min-height:35px;padding:5px 13px 2px;border-bottom:1px solid #2b2b2b;flex-wrap:wrap}
+.chat-context-controls label{font:9px var(--mono);color:#a6a6a6;letter-spacing:.04em}
+#answer-depth{font:10px var(--mono);color:#dedede;background:#0f0f0f;border:1px solid #464646;padding:5px 7px}
+.chat-activity{font:9px var(--mono);color:#b6b6b6;margin-left:auto;white-space:nowrap;letter-spacing:.025em}
 .chat-activity.working{color:#d3b487}
-.chat-elapsed{color:#99b7c7;font:9px var(--mono)}
+.chat-elapsed{color:#b6b6b6;font:9px var(--mono)}
 .ultron-prompt-host .composer-foot{height:22px;padding:0 11px;font-size:8px}
-.right-panel .panel-bottom{height:55px;overflow:hidden;border-top:1px solid #2b3941}
+.right-panel .panel-bottom{height:55px;overflow:hidden;border-top:1px solid #2a2a2a}
 .right-panel .panel-bottom .panel-bottom-head{height:25px;flex:none}
 .right-panel .panel-bottom .trace-list{padding:3px 12px;white-space:nowrap;overflow:hidden;font-size:8px}
 .ultron-chat-prompt-chips{display:flex;gap:6px;flex-wrap:wrap;margin:14px 2px 0}
-.ultron-chat-prompt-chips button{font:10px/1.4 var(--sans);padding:9px 10px;color:#a7c7d5;background:#101d27;border:1px solid #284450;border-radius:4px;text-align:left}
-.ultron-chat-prompt-chips button:hover{color:#fff;border-color:#81abb9}
+.ultron-chat-prompt-chips button{font:10px/1.4 var(--sans);padding:9px 10px;color:#c6c6c6;background:#151515;border:1px solid #313131;border-radius:4px;text-align:left}
+.ultron-chat-prompt-chips button:hover{color:#ffffff;border-color:#a3a3a3}
 body.dialogue-expanded .right-panel{width:min(800px,65vw)}
-body.dialogue-expanded .world{background:#05080c}
+body.dialogue-expanded .world{background:#060606}
 body.dialogue-expanded .icon-rail{width:48px}
-body.dialogue-expanded #chat-expand{background:#243948;border-color:#7ba7b7;color:white}
+body.dialogue-expanded #chat-expand{background:#2a2a2a;border-color:#9f9f9f;color:white}
 @media(max-width:1430px){.right-panel{width:400px}.ultron-chat-toolbar{padding:8px 10px}.ultron-chat-toolbar small{font-size:9px}.ultron-chat-actions button{padding:7px 5px;font-size:8px}.chat-launch{padding:0 12px!important}}
 @media(max-width:1140px){.right-panel{width:360px}.ultron-prompt-host #prompt{min-height:80px}.chat-launch{font-size:9px!important}}
-@media(max-width:800px){.right-panel{top:52px;width:calc(100vw - 44px);right:0;box-shadow:-14px 0 48px #000e}.right-panel.collapsed{width:calc(100vw - 44px)}.right-panel .panel-meta{height:29px}.ultron-chat-toolbar{gap:5px}.ultron-chat-toolbar small{max-width:170px}.ultron-chat-actions{gap:3px}.ultron-chat-actions button{padding:7px 5px}.ultron-prompt-host #prompt{min-height:68px;font-size:14px;max-height:130px}.ultron-prompt-host #prompt-form{padding:7px}.ultron-prompt-host #target-btn{display:none}.ultron-prompt-host .composer-foot span:last-child{display:none}.chat-launch{padding:0 8px!important}.header-action:not(.chat-launch){display:none}.chat-context-controls label{font-size:8px}}
+@media(max-width:800px){.right-panel{top:52px;width:calc(100vw - 44px);right:0;box-shadow:-14px 0 48px #000000ee}.right-panel.collapsed{width:calc(100vw - 44px)}.right-panel .panel-meta{height:29px}.ultron-chat-toolbar{gap:5px}.ultron-chat-toolbar small{max-width:170px}.ultron-chat-actions{gap:3px}.ultron-chat-actions button{padding:7px 5px}.ultron-prompt-host #prompt{min-height:68px;font-size:14px;max-height:130px}.ultron-prompt-host #prompt-form{padding:7px}.ultron-prompt-host #target-btn{display:none}.ultron-prompt-host .composer-foot span:last-child{display:none}.chat-launch{padding:0 8px!important}.header-action:not(.chat-launch){display:none}.chat-context-controls label{font-size:8px}}
 @media(max-width:470px){.ultron-chat-toolbar{display:grid;grid-template-columns:1fr;gap:6px}.ultron-chat-actions{justify-content:space-between}.ultron-prompt-host #prompt{min-height:75px}.ultron-prompt-host .composer-foot{font-size:7px}.chat-activity{margin-left:2px}}
 @media(prefers-reduced-motion:reduce){.right-panel{transition:none}}

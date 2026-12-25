@@ -4,13 +4,14 @@ const api=()=>window.ATLAS_CONVERSATION;
 const notice=t=>{$('av-notice').textContent=t};
 function mode(name,label){state.state=name;root.dataset.state=name;$('av-state').textContent=label;$('av-send').disabled=name==='thinking'||name==='transcribing';}
 let visibleSources=[],lastLog='',lastResearchId='',attachedResearchId='';
-function updateAttach(){ $('av-attach-case').disabled=!lastResearchId||!window.ATLAS_COMMERCIAL?.activeCaseId()||lastResearchId===attachedResearchId }
+function updateAttach(){ $('av-attach-case').disabled=!lastResearchId||!window.ATLAS_COMMERCIAL?.activeCaseId()||lastResearchId===attachedResearchId;const capture=$('av-capture-signal');if(capture)capture.disabled=!lastResearchId||!window.ATLAS_SIGNALS?.available?.() }
 window.addEventListener('atlas:case',updateAttach);
 function memoryStatus(j){if(!j)return;$('av-memory-status').textContent='LOCAL MEMORY / '+j.turn_count+' completed turns'+(Number.isInteger(j.saved_facts)?' · '+j.saved_facts+' saved facts':'')}
 window.addEventListener('atlas:memory-status',e=>memoryStatus(e.detail));memoryStatus(window.ATLAS_MEMORY_STATUS);
 window.addEventListener('atlas:memory',e=>{$('av-memory-status').textContent='LOCAL MEMORY / Context selected for current question'});
 $('av-open-case').onclick=()=>window.ATLAS_COMMERCIAL?.openOperations();
 $('av-attach-case').onclick=async()=>{if(!lastResearchId)return;try{await window.ATLAS_COMMERCIAL.attach(lastResearchId);attachedResearchId=lastResearchId;updateAttach();notice('Source-bearing research attached to active case.')}catch(e){notice(e.message)}};updateAttach();
+$('av-capture-signal').onclick=async()=>{if(!lastResearchId)return;try{await window.ATLAS_SIGNALS.capture(lastResearchId);notice('Captured signal.')}catch(e){notice(e.message)}};
 function note(t){
  lastLog=t;const log=$('av-log');log.replaceChildren();
  const pieces=String(t).split(/(\[\d+\])/g);
@@ -28,7 +29,7 @@ async function request(path,options={}){
  if(!r.ok){const e=await r.json().catch(()=>({}));throw Error(e.error||'Speech service unavailable.')}return r;
 }
 async function refresh(){
- const previous=state.jarvis+'|'+state.tts+'|'+state.asr;const c=api()?.connection();$('av-provider').textContent=c?.connected?(c.provider==='openai'?'ONLINE MODEL · ':'LOCAL MODEL · ')+c.model:'LOCAL EVIDENCE / MODEL NOT CONNECTED';$('av-web-scope').textContent=c?.webScope?'Search scope: '+c.webScope:'Live public search requires the local V29 backend.';
+ const previous=state.jarvis+'|'+state.tts+'|'+state.asr;const c=api()?.connection();$('av-provider').textContent=c?.connected?(c.provider==='openai'?'ONLINE MODEL · ':'LOCAL MODEL · ')+c.model:'LOCAL EVIDENCE / MODEL NOT CONNECTED';$('av-web-scope').textContent=c?.webScope?'Search scope: '+c.webScope:'Live public search requires the local V30 backend.';
  try{if(!c?.api)throw Error('No local API');const health=await(await request('/api/health')).json();if(health.web_scope)$('av-web-scope').textContent='Search scope: '+health.web_scope;const s=await (await request('/api/voice/status')).json();Object.assign(state,{tts:!!s.tts,asr:!!s.asr,jarvis:!!s.jarvis});}catch{state.tts=state.asr=state.jarvis=false}
  $('av-mic').disabled=!state.asr&&!('SpeechRecognition'in window||'webkitSpeechRecognition'in window);
  if(!state.asr&&!state.tts)notice('JARVIS pack not detected. Install it or explicitly choose Instant installed Windows voice.');

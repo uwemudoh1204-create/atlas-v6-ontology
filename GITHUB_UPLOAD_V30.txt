@@ -1,0 +1,1 @@
+Extract this static ZIP. Upload its contents to the existing repository root and commit, replacing matching files. The new public Signals workspace supports filters, watchlist, export and ontology links. For private cases and live AI, install the full Windows package separately. Never upload databases or keys.

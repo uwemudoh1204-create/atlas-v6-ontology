@@ -1,0 +1,462 @@
+{
+  "schema": 1,
+  "snapshot": "2026-12-24",
+  "scope": "UK and EU editorial seed, not a live news feed",
+  "signals": [
+    {
+      "id": "digit-2026-12-21",
+      "date": "2026-12-21",
+      "checked": "2026-12-24",
+      "sector": "Finance & markets",
+      "region": "United Kingdom",
+      "status": "PILOT ANNOUNCED",
+      "title": "UK digital sovereign bond pilot gains trading infrastructure",
+      "fact": "HM Treasury confirmed Bloomberg and Tradeweb will support trading and pricing of DIGIT, with settlement on HSBC Orion or LSEG DSD. The planned issuance was by Q1 2027.",
+      "sources": [
+        {
+          "title": "HM Treasury | DIGIT trading infrastructure",
+          "url": "https://www.gov.uk/government/news/bloomberg-lseg-and-tradeweb-to-support-trading-in-uk-digital-instrument",
+          "provider": "Original public announcement",
+          "date": "2026-12-21"
+        }
+      ],
+      "actors": [
+        {
+          "name": "HM Treasury",
+          "role": "Announcing institution",
+          "entity_id": ""
+        },
+        {
+          "name": "Bloomberg",
+          "role": "Trading and pricing participant",
+          "entity_id": "employer:v13-bloomberg"
+        },
+        {
+          "name": "Tradeweb",
+          "role": "Trading and pricing participant",
+          "entity_id": ""
+        },
+        {
+          "name": "HSBC",
+          "role": "Settlement platform: Orion",
+          "entity_id": "employer:F0453"
+        },
+        {
+          "name": "London Stock Exchange Group",
+          "role": "Settlement platform: DSD",
+          "entity_id": "employer:v133-london-stock-exchange-group"
+        },
+        {
+          "name": "Investment Banking & Capital Markets",
+          "role": "Existing ontology sector — contextual link",
+          "entity_id": "sector:investment-banking-capital-markets"
+        }
+      ],
+      "leads": [
+        {
+          "type": "Business",
+          "title": "Digital asset settlement and interoperability",
+          "mechanism": "A pilot connecting trading and settlement platforms may expose integration, data and control requirements.",
+          "validate": "Read pilot design and look for documented supplier procurement before assuming demand."
+        },
+        {
+          "type": "Career",
+          "title": "Capital markets infrastructure skills",
+          "mechanism": "Existing financial-market workflows may need staff who understand settlement, data operations and regulatory controls.",
+          "validate": "Review participant career pages and actual job descriptions; no roles confirmed."
+        },
+        {
+          "type": "Research",
+          "title": "Digital issuance adoption",
+          "mechanism": "The pilot creates a way to examine how a digitally native instrument interacts with legacy processes.",
+          "validate": "Track issuance, actual participation and independently reported operational outcomes."
+        }
+      ],
+      "uncertainty": "No confirmation of issuance completed, procurement awards beyond named participation, new vacancies, liquidity outcomes or investment returns. This is market-structure research, not investment advice.",
+      "action": "Read the issuer announcement and follow the official Q1 2027 issuance milestone; investigate documented technology roles or integrations.",
+      "trigger": "Government confirms issuance and publishes post-issuance results.",
+      "origin": "Editorial / primary source checked",
+      "themes": [
+        "Data & interoperability",
+        "Regulatory change",
+        "Specialist skills"
+      ]
+    },
+    {
+      "id": "eu-textiles-2026-12-15",
+      "date": "2026-12-15",
+      "checked": "2026-12-24",
+      "sector": "Fashion & circular economy",
+      "region": "European Union",
+      "status": "CONSULTATION",
+      "title": "EU textile ecodesign consultation opens",
+      "fact": "The European Commission opened feedback on prospective apparel textile ecodesign requirements under ESPR. The official notice says feedback remains open until 9 March 2027.",
+      "sources": [
+        {
+          "title": "European Commission | Textile consultation",
+          "url": "https://environment.ec.europa.eu/news/commission-seeks-input-build-more-circular-textile-sector-2026-12-15_en?prefLang=fi",
+          "provider": "Original public announcement",
+          "date": "2026-12-15"
+        }
+      ],
+      "actors": [
+        {
+          "name": "European Commission",
+          "role": "Consultation issuer",
+          "entity_id": ""
+        },
+        {
+          "name": "Fashion & Apparel",
+          "role": "Existing ontology sector — contextual link",
+          "entity_id": "sector:fashion-apparel"
+        },
+        {
+          "name": "Environmental & Sustainability",
+          "role": "Existing ontology sector — contextual link",
+          "entity_id": "sector:environmental-sustainability"
+        }
+      ],
+      "leads": [
+        {
+          "type": "Business",
+          "title": "Product circularity and repair services",
+          "mechanism": "If future requirements emphasise durability, brands may need evidence on wear, care and recovery; repair services could benefit.",
+          "validate": "Read the final delegated act when available and interview actual brand procurement teams."
+        },
+        {
+          "type": "Business",
+          "title": "Materials traceability",
+          "mechanism": "Lifecycle requirements may drive demand for material sourcing records and supplier evidence.",
+          "validate": "Check exact reporting and documentation requirements after consultation; none presumed mandatory."
+        },
+        {
+          "type": "Career",
+          "title": "Circular design and supply-chain skills",
+          "mechanism": "Textile producers may need multidisciplinary design, data and lifecycle expertise.",
+          "validate": "Compare real job specifications and published sustainability plans."
+        }
+      ],
+      "uncertainty": "Consultation is not final law. No final obligations, implementation dates, tenders or hiring are established by this notice. EU scope; not an assumption of UK domestic law.",
+      "action": "Review the consultation and prepare a supplier or skills hypothesis; recheck the outcome after 9 March 2027.",
+      "trigger": "Consultation closes 9 March 2027; subsequent draft and final act.",
+      "origin": "Editorial / primary source checked",
+      "themes": [
+        "Regulatory change",
+        "Data & interoperability",
+        "Circular supply chains",
+        "Specialist skills"
+      ]
+    },
+    {
+      "id": "novo-2026-12-11",
+      "date": "2026-12-11",
+      "checked": "2026-12-24",
+      "sector": "Life sciences & health",
+      "region": "United Kingdom",
+      "status": "PARTNERSHIP ANNOUNCED",
+      "title": "Novo and UK announce £200m-plus research partnership",
+      "fact": "Government reported a five-year partnership worth more than £200m to expand UK metabolic-disease clinical trials, involving Novo, NIHR, NHS England and Our Future Health. The target is for up to roughly one tenth of Novo trial participants in this area to be UK-based from 2029.",
+      "sources": [
+        {
+          "title": "UK Government | Novo research partnership",
+          "url": "https://www.gov.uk/government/news/more-clinical-trials-in-the-uk-to-help-tackle-conditions-like-obesity-and-diabetes",
+          "provider": "Original public announcement",
+          "date": "2026-12-11"
+        }
+      ],
+      "actors": [
+        {
+          "name": "Novo",
+          "role": "Industry partner",
+          "entity_id": ""
+        },
+        {
+          "name": "NIHR",
+          "role": "Clinical trials pathway lead",
+          "entity_id": ""
+        },
+        {
+          "name": "NHS England",
+          "role": "Partner",
+          "entity_id": ""
+        },
+        {
+          "name": "Our Future Health",
+          "role": "Research partner",
+          "entity_id": ""
+        },
+        {
+          "name": "Life Sciences & Pharmaceuticals",
+          "role": "Existing ontology sector — contextual link",
+          "entity_id": "sector:life-sciences-pharmaceuticals"
+        },
+        {
+          "name": "Healthcare & Social Impact",
+          "role": "Existing ontology sector — contextual link",
+          "entity_id": "sector:healthcare-social-impact"
+        }
+      ],
+      "leads": [
+        {
+          "type": "Business",
+          "title": "Clinical research operations",
+          "mechanism": "More trial activity may create needs for site coordination, consent workflows and study logistics.",
+          "validate": "Find published trial protocols and actual competitive supplier opportunities."
+        },
+        {
+          "type": "Business",
+          "title": "Health data and research software",
+          "mechanism": "New trial pathways may require secure collaboration and compliant research data tools.",
+          "validate": "Check published technical and privacy requirements; no access to participant data implied."
+        },
+        {
+          "type": "Career",
+          "title": "Clinical data and trial delivery skills",
+          "mechanism": "Research operations, statistics and study-management capability may become more valuable.",
+          "validate": "Check NIHR and sponsor recruitment pages, not the investment headline."
+        }
+      ],
+      "uncertainty": "Funding commitments are not evidence of actual spending, programme outcomes or specific open jobs. No medical advice or patient data; trials and approvals depend on formal processes.",
+      "action": "Follow NIHR pathway announcements and published studies, then identify relevant service providers and verified roles.",
+      "trigger": "First pathway implementation and trial registrations.",
+      "origin": "Editorial / primary source checked",
+      "themes": [
+        "Data & interoperability",
+        "Specialist skills",
+        "Research partnerships"
+      ]
+    },
+    {
+      "id": "ai-hardware-2026-12-07",
+      "date": "2026-12-07",
+      "checked": "2026-12-24",
+      "sector": "AI & semiconductors",
+      "region": "United Kingdom",
+      "status": "CONTRACTS ANNOUNCED",
+      "title": "£146.8m backing for three British AI hardware firms",
+      "fact": "The Department for Business, Innovation, Science and Trade published a £146.8m advanced market commitment for Fractile, OLIX and Lumai on 7 December. Government anticipates around 450 jobs and integration into the AI Research Resource.",
+      "sources": [
+        {
+          "title": "UK Government | AI hardware contracts",
+          "url": "https://www.gov.uk/government/news/british-ai-hardware-pioneers-backed-with-over-140-million-in-further-support-for-industries-of-the-future",
+          "provider": "Original public announcement",
+          "date": "2026-12-07"
+        }
+      ],
+      "actors": [
+        {
+          "name": "Fractile",
+          "role": "Named contract recipient",
+          "entity_id": ""
+        },
+        {
+          "name": "OLIX",
+          "role": "Named contract recipient",
+          "entity_id": ""
+        },
+        {
+          "name": "Lumai",
+          "role": "Named contract recipient",
+          "entity_id": ""
+        },
+        {
+          "name": "AI Research Resource",
+          "role": "Planned deployment programme",
+          "entity_id": ""
+        },
+        {
+          "name": "Software, AI & Semiconductors",
+          "role": "Existing ontology sector — contextual link",
+          "entity_id": "sector:software-ai-semiconductors"
+        },
+        {
+          "name": "Electronics & Electrical Equipment",
+          "role": "Existing ontology sector — contextual link",
+          "entity_id": "sector:electronics-electrical-equipment"
+        }
+      ],
+      "leads": [
+        {
+          "type": "Business",
+          "title": "Testing and software integration",
+          "mechanism": "Novel accelerator deployment may require validation, compiler and workflow integration services.",
+          "validate": "Check named recipients’ technical materials and verified procurement notices."
+        },
+        {
+          "type": "Business",
+          "title": "Compute deployment support",
+          "mechanism": "Hardware commercialisation could generate demand for technical support and infrastructure integration.",
+          "validate": "Identify verified deployment milestones and supplier requirements, not assumed contracts."
+        },
+        {
+          "type": "Career",
+          "title": "Hardware, systems and product engineering",
+          "mechanism": "The announced employment ambition points towards skills worth researching.",
+          "validate": "Check recipient job boards for live vacancies and entry requirements."
+        }
+      ],
+      "uncertainty": "Contract value is announced commitment, not cash received by each firm or guaranteed employment. No supplier award or vacancy beyond the source is inferred.",
+      "action": "Compare announced participants, review actual published roles and verify upcoming civilian compute deployment milestones.",
+      "trigger": "Official recipient or AIRR deployment update and live job postings.",
+      "origin": "Editorial / primary source checked",
+      "themes": [
+        "Data & interoperability",
+        "Specialist skills",
+        "Commercial procurement",
+        "Research partnerships"
+      ]
+    },
+    {
+      "id": "creative-2026-12-07",
+      "date": "2026-12-07",
+      "checked": "2026-12-24",
+      "sector": "Creative industries",
+      "region": "United Kingdom",
+      "status": "POLICY PLAN",
+      "title": "UK launches creative industries workforce plan",
+      "fact": "The published three-year Creative Industries Jobs Plan covers access and skills; its Creative Places Skills Charter features more than 30 companies and organisations including Amazon, BBC, Rockstar Games and Spotify. The announcement references £9m for Discover Creative Careers.",
+      "sources": [
+        {
+          "title": "UK Government | Creative Industries Jobs Plan",
+          "url": "https://www.gov.uk/government/news/new-jobs-plan-to-open-up-opportunities-in-the-creative-industries",
+          "provider": "Original public announcement",
+          "date": "2026-12-07"
+        }
+      ],
+      "actors": [
+        {
+          "name": "DCMS",
+          "role": "Plan issuer",
+          "entity_id": ""
+        },
+        {
+          "name": "Amazon",
+          "role": "Named charter participant",
+          "entity_id": "employer:v13-amazon"
+        },
+        {
+          "name": "BBC",
+          "role": "Named charter participant",
+          "entity_id": "employer:v133-bbc"
+        },
+        {
+          "name": "Spotify",
+          "role": "Named charter participant",
+          "entity_id": ""
+        },
+        {
+          "name": "Rockstar Games",
+          "role": "Named charter participant",
+          "entity_id": ""
+        },
+        {
+          "name": "Media & Creative Industries",
+          "role": "Existing ontology sector — contextual link",
+          "entity_id": "sector:media-creative-industries"
+        },
+        {
+          "name": "Gaming & Interactive Media",
+          "role": "Existing ontology sector — contextual link",
+          "entity_id": "sector:gaming-interactive-media"
+        }
+      ],
+      "leads": [
+        {
+          "type": "Career",
+          "title": "Creative production and technology pathways",
+          "mechanism": "The plan connects employers and regional skills partners, potentially opening training routes.",
+          "validate": "Verify published placements and programme eligibility, rather than assuming a role."
+        },
+        {
+          "type": "Business",
+          "title": "Training and production services",
+          "mechanism": "Skills delivery may create partnerships with training providers, production studios and technology companies.",
+          "validate": "Look for named partners and documented commissioning rather than speculative leads."
+        },
+        {
+          "type": "Research",
+          "title": "Regional creative clusters",
+          "mechanism": "Regional collaboration can reveal where networks and talent pools are developing.",
+          "validate": "Compare local authority and employer announcements for actual implementation."
+        }
+      ],
+      "uncertainty": "Policy plan and announced funding are not proof of new vacancies or contracts. Individual programme eligibility and deadlines must be verified.",
+      "action": "Check Discover Creative Careers and the named organisations’ official programmes; record confirmed open opportunities separately.",
+      "trigger": "Publication of regional delivery plans and live placement programmes.",
+      "origin": "Editorial / primary source checked",
+      "themes": [
+        "Specialist skills",
+        "Research partnerships"
+      ]
+    },
+    {
+      "id": "energy-2026-12-04",
+      "date": "2026-12-04",
+      "checked": "2026-12-24",
+      "sector": "Energy & storage",
+      "region": "Great Britain",
+      "status": "REGULATORY APPROVAL",
+      "title": "Ofgem approves 16 long-duration storage projects",
+      "fact": "Ofgem confirmed 16 storage projects under the cap-and-floor regime, representing 7.65GW of planned capacity. Access is conditional on required milestones. Technologies include pumped hydro, compressed air and flow or lithium-ion batteries.",
+      "sources": [
+        {
+          "title": "Ofgem | Storage final determination",
+          "url": "https://www.ofgem.gov.uk/press-release/ofgem-gives-green-light-first-wave-long-duration-electricity-storage-projects",
+          "provider": "Original public announcement",
+          "date": "2026-12-04"
+        }
+      ],
+      "actors": [
+        {
+          "name": "Ofgem",
+          "role": "Regulator / decision issuer",
+          "entity_id": ""
+        },
+        {
+          "name": "Energy & Utilities",
+          "role": "Existing ontology sector — contextual link",
+          "entity_id": "sector:energy-utilities"
+        },
+        {
+          "name": "Renewable Energy & Clean Technology",
+          "role": "Existing ontology sector — contextual link",
+          "entity_id": "sector:renewable-energy-clean-technology"
+        },
+        {
+          "name": "Electronics & Electrical Equipment",
+          "role": "Existing ontology sector — contextual link",
+          "entity_id": "sector:electronics-electrical-equipment"
+        }
+      ],
+      "leads": [
+        {
+          "type": "Business",
+          "title": "Grid services and controls",
+          "mechanism": "Deployment can need grid connection planning, grid controls and operational systems.",
+          "validate": "Review project-specific developer procurement and specifications."
+        },
+        {
+          "type": "Business",
+          "title": "Storage technology value chain",
+          "mechanism": "Several technology routes imply different equipment and service supply chains.",
+          "validate": "Identify named project developers and published supplier packages, not speculative awards."
+        },
+        {
+          "type": "Career",
+          "title": "Energy systems and project delivery skills",
+          "mechanism": "The approved pipeline suggests areas to monitor for engineering, digital, planning and commercial skills.",
+          "validate": "Verify actual project dates and employer vacancies before acting."
+        }
+      ],
+      "uncertainty": "Approval is conditional and not proof of funded construction, individual awards, completion dates or hiring. The capacity figure is planned, not installed.",
+      "action": "Read the final determination project list, track milestones and identify documented procurement and training routes.",
+      "trigger": "Project-by-project financing, milestone and procurement disclosures.",
+      "origin": "Editorial / primary source checked",
+      "themes": [
+        "Commercial procurement",
+        "Regulatory change",
+        "Specialist skills"
+      ]
+    }
+  ]
+}

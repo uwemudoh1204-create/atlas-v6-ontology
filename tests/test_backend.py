@@ -194,9 +194,33 @@ class TestAPI(unittest.TestCase):
         self.assertEqual(status,200);self.assertIn('Test User',raw)
         events=chat('Show active case brief','local',case_id=case['id'],case_link=True)
         self.assertIn('Decision question',str(events))
+    def test_v30_signal_http_capture_and_promotion(self):
+        from unittest.mock import patch
+        status,raw=self.req('/data/signal_register.json')
+        self.assertEqual(status,200);self.assertEqual(len(json.loads(raw)['signals']),6)
+        self.assertEqual(self.req('/signal_service.py')[0],404)
+        status,raw=self.req('/api/signals/promote','POST',{'id':'digit-2026-12-21','entity_id':'employer:F0453','lead_index':0})
+        self.assertEqual(status,200,raw);case=json.loads(raw);self.assertEqual(case['entity_id'],'employer:F0453')
+        self.assertEqual(len(case['evidence']),1)
+        status,raw=self.req('/api/chat/stream','POST',{'message':'Show signal brief digit-2026-12-21','research_mode':'local'})
+        self.assertEqual(status,200);self.assertIn('UK digital sovereign bond',raw)
+        fake={'query':'Search public technology news','answer':'Verified tool fixture [1].','sources':[{'title':'Government','url':'https://www.gov.uk'}],'provider':'Test Tavily'}
+        with patch.object(server,'AI_PROVIDER','ollama'),patch.object(server.live_research,'tavily_search',return_value=fake):
+            status,raw=self.req('/api/chat/stream','POST',{'message':'Search public technology news','origin':'avatar','research_mode':'web'})
+            self.assertEqual(status,200);events=[json.loads(l[6:]) for l in raw.splitlines() if l.startswith('data: ')]
+        rid=events[-1]['research_id']
+        status,raw=self.req('/api/signals/capture','POST',{'research_id':rid})
+        self.assertEqual(status,200,raw);capture=json.loads(raw)
+        self.assertEqual(capture['status'],'UNREVIEWED CAPTURE')
+        self.assertEqual(self.req('/api/signals/promote','POST',{'id':capture['id']})[0],400)
+        status,raw=self.req('/api/signals/update','POST',{'id':capture['id'],'title':'Reviewed source','reviewed':True,'leads':[{'type':'Business','title':'Test opportunity','mechanism':'Source example','validate':'Check the notice'}]})
+        self.assertEqual(status,200,raw);self.assertEqual(json.loads(raw)['status'],'USER REVIEWED')
+        status,raw=self.req('/api/signals/promote','POST',{'id':capture['id'],'lead_index':0})
+        self.assertEqual(status,200,raw);self.assertEqual(json.loads(raw)['title'],'Test opportunity')
+        self.assertEqual(self.req('/api/signals/private')[0],200)
     def test_health(self):
         status,text=self.req('/api/health')
-        self.assertEqual(status,200);self.assertEqual(json.loads(text)['version'],'29.0.0')
+        self.assertEqual(status,200);self.assertEqual(json.loads(text)['version'],'30.0.0')
     def test_rendering_assets_are_served(self):
         for asset in ('spectral-renderer.js','spectral.css','cinematic.css','cortex.css','cortex.js','universe.js','engine.js','motion.js','engine-v19.js','motion-v19.js','cortex-v19.js','v12-v19.js','clarity-v20.js','engine-v20.js','cortex-v20.js','v12-v20.js','universe-v20.js'):
             status,body=self.req('/'+asset)

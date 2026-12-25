@@ -1,4 +1,4 @@
-"""ATLAS V29 local Windows launcher. New port, visible errors, optional voice setup."""
+"""ATLAS V30 local Windows launcher. New port, visible errors, optional voice setup."""
 import os, pathlib, shutil, socket, subprocess, sys, time, webbrowser
 import local_model
 ROOT=pathlib.Path(__file__).resolve().parent
@@ -21,11 +21,11 @@ def choose_port(start=8809):
         except OSError:continue
     raise RuntimeError('No free local ATLAS port. Close unused local servers and try again.')
 def main():
-    print('ATLAS V29 / JARVIS — private local intelligence',flush=True)
+    print('ATLAS V30 / JARVIS — private local intelligence',flush=True)
     model=os.environ.get('ATLAS_OLLAMA_MODEL',local_model.LITE_MODEL);local_model.validate_model(model)
     start=int(os.environ.get('ATLAS_PORT','8809'))
     port=choose_port(start)
-    url=f'http://127.0.0.1:{port}/workspace.html?view=operations'
+    url=f'http://127.0.0.1:{port}/workspace.html?view=signals'
     env=os.environ.copy();env.update({'OLLAMA_HOST':'127.0.0.1:11434','OLLAMA_NO_CLOUD':'1','ATLAS_AI_PROVIDER':'ollama','ATLAS_OLLAMA_MODEL':model,'ATLAS_HOST':'127.0.0.1','ATLAS_PORT':str(port),'ATLAS_NO_BROWSER':'1'})
     if os.environ.get('ATLAS_TAVILY_PROMPT')=='1':
         import getpass
@@ -55,7 +55,7 @@ def main():
                     if result.returncode:print('Model download failed; opening evidence-only mode.',flush=True)
         state=local_model.status(model)
         print('Model:',state['detail'],flush=True)
-        print('Opening V29 at '+url+' (not the V24–V27 port).',flush=True)
+        print('Opening V30 at '+url+' (not the V24–V27 port).',flush=True)
         server=subprocess.Popen([sys.executable,'-u',str(ROOT/'server.py')],cwd=ROOT,env=env)
         for _ in range(40):
             if server.poll() is not None:raise RuntimeError('ATLAS server stopped. See error above.')
@@ -64,7 +64,7 @@ def main():
             except OSError:time.sleep(.25)
         webbrowser.open(url)
         print('Keep this terminal open. JARVIS is now available at '+url,flush=True)
-        if os.name=='nt' and os.environ.get('ATLAS_V29')=='1':
+        if os.name=='nt' and os.environ.get('ATLAS_V30')=='1':
             import voice_service
             if not voice_service.jarvis_ready() and yes('Install JARVIS Prime/Classic/Deep offline voice package now? (about 122 MB model + Python dependencies)'):
                 try:

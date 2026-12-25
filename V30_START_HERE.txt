@@ -1,0 +1,35 @@
+ATLAS V30 | OPPORTUNITY INTELLIGENCE / OBSIDIAN
+================================================
+PRIVATE WINDOWS EDITION — preserve your existing data and voice
+1. Stop the older ATLAS terminal (Ctrl+C).
+2. Extract this full ZIP. Run UPGRADE_EXISTING_V29_WINDOWS.bat.
+   It supports a working V28 or V29 folder. Select the folder that has
+   server.py and workspace.html. It backs up code without touching your
+   installed voice models, saved memory, knowledge vault or case database.
+3. Run START_ATLAS_V30_WINDOWS.bat in the upgraded folder. Keep the terminal
+   open. It launches Signals and uses your existing model installation.
+4. In JARVIS, use CONNECT WEB KEY to reconnect your existing Tavily key.
+   The key is held in the running server's memory, not saved in the package.
+
+No previous install? Extract the full folder and run START_ATLAS_V30_WINDOWS.bat.
+
+EXPERIENCE THE NEW WORKFLOW
+Signals opens first. The initial 6 public-source signals are dated 4–21 Dec 2026
+and checked 24 Dec 2026. They contain 18 explicit hypotheses, not confirmed
+contracts, jobs, investment returns, or predictions.
+- Search and filter by sector, opportunity type, cross-industry theme and watchlist.
+- Select a signal. Review source, actors, next trigger and uncertainty.
+- Investigate a hypothesis through JARVIS, or OPEN DECISION CASE to create
+  a local evidence-linked case in Operations. Reopening a lead reuses its case.
+- Use the live discovery field to prepare a public search; review it and send.
+- After JARVIS returns sources, click CAPTURE SIGNAL. This stores the source
+  result as UNREVIEWED CAPTURE in the private database.
+- Review the original sources, edit the development, add opportunity hypotheses,
+  write validation steps, and mark USER REVIEWED. Only then can you create a case.
+  A user review is not independent verification.
+- Watchlist and export also work with the public GitHub version.
+
+Do not upload this private full package or any running installation folder.
+For GitHub, use ATLAS_V30_SIGNALS_GITHUB_STATIC.zip, extract and upload only its
+contents to the repository root. The static site does not run an AI backend.
+No automatic recurring monitoring, paid trades, contract or vacancy guarantees.

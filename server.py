@@ -33,6 +33,7 @@ import jarvis_tools
 import knowledge_vault
 import conversation_memory
 import commercial_cases
+import signal_service
 
 ROOT = pathlib.Path(__file__).resolve().parent
 DATA = json.loads((ROOT / 'data' / 'ontology_public.json').read_text(encoding='utf-8'))
@@ -444,10 +445,12 @@ def answer_product_question(prompt, target=''):
     q=re.sub(r'[^a-z0-9 ]',' ',str(prompt).lower())
     if re.fullmatch(r'(?:hi|hello|hey|good morning|good afternoon|good evening)(?: jarvis)?\s*',q):
         return 'Good day, Uwem. How may I assist?'
+    if re.fullmatch(r'(?:what is atlas|what does atlas do|what is the purpose of atlas|what is atlas for|explain atlas)\s*',q):
+        return 'ATLAS is an opportunity intelligence platform. It connects dated developments, organisations and original evidence across industries to plausible opportunities and decisions. Signals shows observed changes, explicitly labelled hypotheses and validation steps; Operations converts those into private cases. JARVIS can research new public developments and capture results for review. It does not predict outcomes or continuously monitor news without an enabled workflow.'
     if re.fullmatch(r'(?:who are you|what are you|what is your name|are you jarvis)\s*',q):
-        return 'I am JARVIS, your private ATLAS research assistant. I can help with career intelligence, evidence retrieval, company research and general questions.'
+        return 'I am JARVIS, your private ATLAS research assistant. I can help with opportunity signals, evidence retrieval, company research and general questions.'
     if re.fullmatch(r'(?:what can you do|what are your capabilities|what tools do you have|can you search(?: the)? web|can you browse(?: the)? internet|are you connected to the internet)\s*',q):
-        return 'I can perform live public web searches through Tavily, retrieve public pages, check current weather, calculate, read the local clock, query the ATLAS ontology, and save or recall research and imported text in my private knowledge vault. Tavily keyless is rate-limited; a free API key provides a larger allowance. I do not have automatic access to your email, accounts or computer files.'
+        return 'I can perform live public web searches through Tavily, retrieve public pages, check current weather, calculate, read the local clock, query the ATLAS ontology, and save or recall research and imported text in my private knowledge vault. I can also capture source-bearing research as a private opportunity signal for review. Tavily keyless is rate-limited; a free API key provides a larger allowance. I do not have automatic access to your email, accounts or computer files.'
     agents=bool(re.search(r'\bhow many (?:ai )?agents\b|\bnumber of (?:ai )?agents\b|\bhow many (?:ai )?models\b',q))
     avatar=bool(re.search(r'\b(?:physically manifest|physical manifestation|physical body|(?:jarvis|you) manifest|jarvis avatar|your avatar|your own body|physical form)\b',q))
     # This branch is explicitly about ATLAS itself, not a named employer.
@@ -455,7 +458,7 @@ def answer_product_question(prompt, target=''):
     if agents and not re.search(r'\b(?:working|together|jarvis|atlas|you|here|currently|running)\b',q) and not re.match(r'^\s*how many (?:ai )?agents\s*$',q):agents=False
     if not (agents or avatar):return None
     parts=[]
-    if avatar:parts.append('I have no physical body. In ATLAS V29, JARVIS Live is my interactive digital interface: a blue neural core, microphone, and original synthetic voice.')
+    if avatar:parts.append('I have no physical body. In ATLAS V30, JARVIS Live is my interactive digital interface: a blue neural core, microphone, and original synthetic voice.')
     if agents:parts.append('One configured language model runs JARVIS. The Mind displays six workflow roles—research, identity, extraction, geospatial, evidence and synthesis—not six independently running AI models.')
     return '\n\n'.join(parts)
 
@@ -670,6 +673,14 @@ class APIHandler(BaseHTTPRequestHandler):
         mode=str(data.get('research_mode','auto'))
         self._stream_event('memory',turns=len(history)//2,saved_facts=len(personal),case_id=case['id'] if case else None)
         if self.memory_command(prompt,session_id,records,raw_history):return
+        signalmatch=re.fullmatch(r'(?i)show signal brief ([a-z0-9-]{1,100})[?.! ]*',prompt)
+        if signalmatch:
+            with DB_LOCK,db() as cx:
+                try:row=signal_service.get(cx,signalmatch[1].lower())
+                except ValueError:row=None
+            if not row:self.emit_tool_answer('I cannot find that signal. Select a recorded signal in the Signals workspace.',[],'Signal intelligence');return
+            self.emit_tool_answer(signal_service.brief(row),row['sources'],'Signal intelligence');return
+
         if re.fullmatch(r'(?i)(?:show|read|summarize|summarise) (?:the |my |active )?case brief[?.! ]*',prompt):
             with DB_LOCK,db() as cx:
                 cid=int(data.get('case_id') or commercial_cases.active(cx) or 0)
@@ -870,6 +881,9 @@ class APIHandler(BaseHTTPRequestHandler):
             if route=='/api/memory/session':
                 with DB_LOCK,db() as cx:result=conversation_memory.snapshot(cx)
                 self._send(200,result);return
+            if route=='/api/signals/private':
+                with DB_LOCK,db() as cx:result={'signals':signal_service.private_list(cx)}
+                self._send(200,result);return
             if route=='/api/cases':
                 with DB_LOCK,db() as cx:result={'cases':commercial_cases.list_cases(cx),'active_case':commercial_cases.active(cx)}
                 self._send(200,result);return
@@ -881,14 +895,14 @@ class APIHandler(BaseHTTPRequestHandler):
             if route=='/api/health':
                 with DB_LOCK,db() as cx: num=cx.execute('SELECT COUNT(*) FROM records').fetchone()[0]
                 state=model_state()
-                self._send(200,{'ok':True,'service':'ATLAS JARVIS API','version':'29.0.0','ai_connected':state['ready'],'model':state['model'] if state['ready'] else None,'provider':state['provider'],'model_detail':state['detail'],'database':'sqlite','saved_records':num,'public_company_discovery':True,'optional_brave_search':bool(os.environ.get('BRAVE_SEARCH_API_KEY')),'live_research':True,'web_scope':'OpenAI live web' if state['provider']=='openai' and state['ready'] else 'Tavily web / API key configured' if os.environ.get('TAVILY_API_KEY') else 'Tavily broad web / keyless, rate-limited','place_photos_configured':bool(GOOGLE_MAPS_API_KEY),'time':now(),'privacy':'Ollama runs on loopback; OpenAI requests are sent only when the OpenAI provider is selected.'});return
+                self._send(200,{'ok':True,'service':'ATLAS JARVIS API','version':'30.0.0','ai_connected':state['ready'],'model':state['model'] if state['ready'] else None,'provider':state['provider'],'model_detail':state['detail'],'database':'sqlite','saved_records':num,'public_company_discovery':True,'optional_brave_search':bool(os.environ.get('BRAVE_SEARCH_API_KEY')),'live_research':True,'web_scope':'OpenAI live web' if state['provider']=='openai' and state['ready'] else 'Tavily web / API key configured' if os.environ.get('TAVILY_API_KEY') else 'Tavily broad web / keyless, rate-limited','place_photos_configured':bool(GOOGLE_MAPS_API_KEY),'time':now(),'privacy':'Ollama runs on loopback; OpenAI requests are sent only when the OpenAI provider is selected.'});return
             if route=='/api/records':
                 with DB_LOCK,db() as cx: items=[dict(r) for r in cx.execute('SELECT * FROM records ORDER BY id DESC LIMIT 300')]
                 for item in items:item['payload']=json.loads(item['payload'])
                 self._send(200,{'records':items});return
             self._send(404,{'error':'Unknown API route'});return
         rel=route.lstrip('/') or 'index.html'
-        public_assets={'commercial-v29.js','commercial-v29.css','jarvis-v26.js','jarvis-v26.css','jarvis-core-v26.js','jarvis-chat-v26.js','vendor/three/three.module.js','vendor/three/three.core.js','ultron-v24.js','intelligence-v23.js','ultron-v23.js','index.html','workspace.html','product-v22.css','product-v22.js','product-data-v22.js','professional-v22.css','coverage-v22.js','navigation-v22.js','command-v22.js','assets/atlas-network-v22.svg','atlas-data-v21.js','opportunities-data-v21.js','opportunities-v21.js','opportunities-v21.css','render-budget-v21.js','cortex-v21.js','engine-v21.js','v12-v21.js','data/opportunity_register.json','clarity-v20.js','engine-v20.js','cortex-v20.js','v12-v20.js','universe-v20.js','motion-v19.js','engine-v19.js','cortex-v19.js','v12-v19.js','v12.css','v12.js','engine.js','motion.js','atlas-data.js','atlas-offices.js','favicon.svg','assets/uk-geography.svg','data/ontology_public.json','ultron-dialogue.css','ultron-dialogue.js','universe.css','universe.js','celestial-assets.js','workspace.css','workspace.js','company-intelligence.js','company-profiles.js','company-intelligence.css','data/company_intelligence.json','spectral-renderer.js','spectral.css','cinematic.css','cortex.css','cortex.js','assets/spectral-sky.webp'}
+        public_assets={'signals-v30.js','signals-v30.css','data/signal_register.json','commercial-v29.js','commercial-v29.css','jarvis-v26.js','jarvis-v26.css','jarvis-core-v26.js','jarvis-chat-v26.js','vendor/three/three.module.js','vendor/three/three.core.js','ultron-v24.js','intelligence-v23.js','ultron-v23.js','index.html','workspace.html','product-v22.css','product-v22.js','product-data-v22.js','professional-v22.css','coverage-v22.js','navigation-v22.js','command-v22.js','assets/atlas-network-v22.svg','atlas-data-v21.js','opportunities-data-v21.js','opportunities-v21.js','opportunities-v21.css','render-budget-v21.js','cortex-v21.js','engine-v21.js','v12-v21.js','data/opportunity_register.json','clarity-v20.js','engine-v20.js','cortex-v20.js','v12-v20.js','universe-v20.js','motion-v19.js','engine-v19.js','cortex-v19.js','v12-v19.js','v12.css','v12.js','engine.js','motion.js','atlas-data.js','atlas-offices.js','favicon.svg','assets/uk-geography.svg','data/ontology_public.json','ultron-dialogue.css','ultron-dialogue.js','universe.css','universe.js','celestial-assets.js','workspace.css','workspace.js','company-intelligence.js','company-profiles.js','company-intelligence.css','data/company_intelligence.json','spectral-renderer.js','spectral.css','cinematic.css','cortex.css','cortex.js','assets/spectral-sky.webp'}
         if rel not in public_assets:
             self._send(404,{'error':'Not found'});return
         file=(ROOT/rel).resolve()
@@ -910,6 +924,18 @@ class APIHandler(BaseHTTPRequestHandler):
             if route=='/api/memory/new':
                 with DB_LOCK,db() as cx:sid=conversation_memory.new_session(cx)
                 self._send(200,{'session_id':sid,'turn_count':0});return
+            if route=='/api/signals/capture':
+                rid=str(data.get('research_id',''))
+                with knowledge_vault.LOCK:record=knowledge_vault.PENDING.get(rid)
+                if not record:raise ValueError('Search again; this research result is no longer available.')
+                with DB_LOCK,db() as cx:result=signal_service.capture(cx,record,rid)
+                self._send(200,result);return
+            if route=='/api/signals/update':
+                with DB_LOCK,db() as cx:result=signal_service.update(cx,data.get('id'),data)
+                self._send(200,result);return
+            if route=='/api/signals/promote':
+                with DB_LOCK,db() as cx:result=signal_service.promote(cx,data.get('id'),ENTITY_IDS,data.get('entity_id',''),data.get('lead_index'))
+                self._send(200,result);return
             if route=='/api/cases/create':
                 with DB_LOCK,db() as cx:
                     cid=commercial_cases.create(cx,data,ENTITY_IDS);result=commercial_cases.get(cx,cid)
@@ -965,7 +991,7 @@ class APIHandler(BaseHTTPRequestHandler):
                     with DB_LOCK,db() as cx:
                         recent=conversation_memory.turns(cx,str(data.get('session_id','default'))[:80],1)
                     followup_online=bool(recent and recent[-1].get('public_research'))
-                if not followup_online and not live_research.wants_research(str(data.get('message','')),str(data.get('research_mode','auto'))) and not answer_product_question(data.get('message',''),data.get('target','')) and not jarvis_tools.is_request(str(data.get('message',''))) and not re.search(r'(?i)^(?:please )?(?:remember |forget |what do you remember|what have you remembered|what did i |what was my |what did you just |what was your last |what(?: is|\x27s) my name|do you remember my name|what did we |recall (?:our )?(?:conversation|chat)|search (?:my )?(?:conversation|chat) history|show (?:my |your )?saved memor|what (?:sources|references) did you use|show (?:the |your )?(?:last |previous )?sources|(?:show|read|summarize|summarise) (?:the |my |active )?case brief)',str(data.get('message',''))) and not re.search(r'(?i)^\s*(?:search|recall|find|show) (?:my )?(?:saved (?:research|knowledge|notes)|knowledge vault|imported notes)\b',str(data.get('message',''))):
+                if not re.fullmatch(r'(?i)show signal brief [a-z0-9-]{1,100}[?.! ]*',question) and not followup_online and not live_research.wants_research(str(data.get('message','')),str(data.get('research_mode','auto'))) and not answer_product_question(data.get('message',''),data.get('target','')) and not jarvis_tools.is_request(str(data.get('message',''))) and not re.search(r'(?i)^(?:please )?(?:remember |forget |what do you remember|what have you remembered|what did i |what was my |what did you just |what was your last |what(?: is|\x27s) my name|do you remember my name|what did we |recall (?:our )?(?:conversation|chat)|search (?:my )?(?:conversation|chat) history|show (?:my |your )?saved memor|what (?:sources|references) did you use|show (?:the |your )?(?:last |previous )?sources|(?:show|read|summarize|summarise) (?:the |my |active )?case brief)',str(data.get('message',''))) and not re.search(r'(?i)^\s*(?:search|recall|find|show) (?:my )?(?:saved (?:research|knowledge|notes)|knowledge vault|imported notes)\b',str(data.get('message',''))):
                     ensure_model()
                 self.send_response(200)
                 self.send_header('Content-Type','text/event-stream; charset=utf-8')
@@ -1051,9 +1077,9 @@ def main():
         raise SystemExit('Refusing public bind without ATLAS_ACCESS_TOKEN. Set a long random token first.')
     with db():pass
     http=ThreadingHTTPServer((HOST,PORT),APIHandler)
-    print('ATLAS V29.0.0 running at http://'+HOST+':'+str(PORT))
+    print('ATLAS V30.0.0 running at http://'+HOST+':'+str(PORT))
     if HOST in ('127.0.0.1', 'localhost') and os.environ.get('ATLAS_NO_BROWSER') != '1':
-        threading.Timer(1.3, lambda: webbrowser.open('http://127.0.0.1:'+str(PORT)+'/workspace.html?view=operations')).start()
+        threading.Timer(1.3, lambda: webbrowser.open('http://127.0.0.1:'+str(PORT)+'/workspace.html?view=signals')).start()
     print('AI gateway:', model_state()['detail'])
     print('Press Ctrl+C to stop. Never publish the private SQLite database or API key to GitHub.')
     try:http.serve_forever()
